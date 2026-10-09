@@ -1,0 +1,1441 @@
+/* =====================================================================
+   HEAVEN APPAREL: global stylesheet
+   Organised top to bottom: tokens, base, layout, components, pages.
+
+   DESIGN IDEA: this is a cloth shop, so the visual language comes from sewing.
+   - Dashed lines ("stitching") separate things that belong together.
+   - Sale labels are sewn-on ribbons and hanging price tags.
+   - Colour comes from the dye shop: indigo, zari (gold thread), pomegranate.
+   ===================================================================== */
+
+/* ---------- 1. Design tokens (change these and the whole site follows) ---------- */
+:root {
+  --indigo: #18214a; /* deep indigo ink: header, footer, primary buttons */
+  --indigo-2: #2a3768; /* hover state of indigo */
+  --zari: #c8963e; /* gold thread: accents on dark backgrounds */
+  --zari-deep: #8e6417; /* gold dark enough to read as TEXT on light backgrounds */
+  --mist: #eef0f6; /* pale indigo tint: image backdrops, panels */
+  --paper: #fafafc; /* page background */
+  --chalk: #ffffff;
+  --ink: #141a33; /* body text */
+  --muted: #565e80; /* secondary text */
+  --line: #d9ddea; /* hairlines */
+  --pomegranate: #b3263e; /* used ONLY for sale and errors */
+
+  --font-display: 'Gloock', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius: 6px;
+  --gutter: clamp(16px, 4vw, 40px);
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.5em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2rem, 4.6vw, 3.2rem);
+}
+h2 {
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+}
+p {
+  margin: 0 0 1em;
+}
+a {
+  color: inherit;
+}
+img,
+svg {
+  max-width: 100%;
+}
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+s {
+  text-decoration-thickness: 1px;
+}
+
+/* Visible keyboard focus everywhere (never remove outlines without a replacement) */
+:focus-visible {
+  outline: 3px solid var(--indigo-2);
+  outline-offset: 2px;
+}
+.site-footer :focus-visible,
+.sale :focus-visible,
+.announce :focus-visible {
+  outline-color: var(--chalk);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -60px;
+  z-index: 100;
+  background: var(--chalk);
+  padding: 10px 16px;
+  border-radius: var(--radius);
+}
+.skip-link:focus {
+  top: 8px;
+}
+
+.muted {
+  color: var(--muted);
+}
+.small {
+  font-size: 0.875rem;
+}
+
+/* ---------- 3. Layout helpers ---------- */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.narrow {
+  max-width: 640px;
+}
+.section {
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+.section-tight {
+  padding-block: 3rem 4rem;
+}
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.section-head h2 {
+  margin: 0;
+}
+.h-small {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  margin: 1.75rem 0 0.75rem;
+}
+
+/* ---------- 4. Buttons and small controls ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  font: 600 0.95rem/1 var(--font-body);
+  color: var(--chalk);
+  background: var(--indigo);
+  border: 1.5px solid var(--indigo);
+  border-radius: var(--radius);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.btn:hover {
+  background: var(--indigo-2);
+  border-color: var(--indigo-2);
+}
+.btn-small {
+  padding: 9px 14px;
+  font-size: 0.85rem;
+}
+.btn-lg {
+  padding: 15px 28px;
+  font-size: 1rem;
+}
+.btn-block {
+  width: 100%;
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--indigo);
+}
+.btn-ghost:hover {
+  background: var(--mist);
+  color: var(--indigo);
+}
+.btn-gold {
+  background: var(--zari);
+  border-color: var(--zari);
+  color: var(--indigo);
+}
+.btn-gold:hover {
+  background: #d8a752;
+  border-color: #d8a752;
+}
+
+.link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--indigo);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.link-btn:hover {
+  color: var(--zari-deep);
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 50%;
+  position: relative;
+}
+.icon-btn:hover {
+  background: var(--mist);
+}
+.badge-wrap .badge {
+  position: absolute;
+  top: 3px;
+  right: 1px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--indigo);
+  color: var(--chalk);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* ---------- 5. Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--paper);
+  border-bottom: 1.5px dashed var(--line);
+}
+.announce {
+  margin: 0;
+  padding: 8px var(--gutter);
+  background: var(--indigo);
+  color: var(--chalk);
+  font-size: 0.82rem;
+  text-align: center;
+}
+.header-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px 24px;
+  min-height: 64px;
+}
+.menu-btn {
+  display: inline-grid;
+  grid-column: 1;
+  grid-row: 1;
+}
+.brand {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  padding-bottom: 3px;
+  border-bottom: 2px dashed var(--zari); /* the "stitch" under the wordmark */
+}
+/* "Heaven Apparel" is two words, so it gets a smaller size on narrow phones
+   to leave room for the menu button and the three icons beside it */
+@media (max-width: 420px) {
+  .brand {
+    font-size: clamp(1rem, 4.6vw, 1.3rem);
+    white-space: nowrap; /* never wrap the wordmark onto two lines */
+  }
+  .header-row {
+    gap: 4px 6px;
+  }
+}
+.brand-light {
+  color: var(--chalk);
+  display: inline-block;
+  margin: 0 0 1rem;
+}
+.header-actions {
+  grid-column: 3;
+  grid-row: 1;
+  display: flex;
+}
+
+/* Mobile navigation: a panel below the header row */
+.main-nav {
+  display: none;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  padding-bottom: 12px;
+}
+.main-nav.is-open {
+  display: block;
+}
+.nav-list a {
+  display: block;
+  padding: 10px 4px;
+  text-decoration: none;
+  font-weight: 500;
+}
+.subnav {
+  padding-left: 16px;
+}
+.subnav a {
+  font-weight: 400;
+  color: var(--muted);
+  padding: 6px 4px;
+}
+.nav-sale {
+  color: var(--pomegranate);
+  font-weight: 600;
+}
+
+/* Search panel */
+.search-panel {
+  border-top: 1.5px dashed var(--line);
+  background: var(--chalk);
+  padding-block: 14px 18px;
+}
+.search-form {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.search-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  font: inherit;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+.search-results {
+  margin-top: 14px;
+}
+.search-results ul {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.search-results a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px;
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+.search-results a:hover {
+  background: var(--mist);
+}
+.search-thumb {
+  width: 44px;
+  height: 56px;
+  flex: none;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--mist);
+}
+
+/* Desktop navigation */
+@media (min-width: 960px) {
+  .menu-btn {
+    display: none;
+  }
+  .brand {
+    grid-column: 1;
+    justify-self: start;
+  }
+  .main-nav {
+    display: block;
+    grid-column: 2;
+    grid-row: 1;
+    padding: 0;
+    justify-self: center;
+  }
+  .header-actions {
+    grid-column: 3;
+  }
+  .nav-list {
+    display: flex;
+    gap: 6px;
+  }
+  .nav-list > li {
+    position: relative;
+  }
+  .nav-list a {
+    padding: 22px 12px;
+  }
+  .subnav {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    min-width: 220px;
+    padding: 8px;
+    background: var(--chalk);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 24px rgba(20, 26, 51, 0.1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    transition: opacity 0.15s, transform 0.15s, visibility 0s 0.15s;
+  }
+  .has-sub:hover .subnav,
+  .has-sub:focus-within .subnav {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+  .subnav a {
+    padding: 9px 12px;
+    border-radius: 4px;
+    color: var(--ink);
+  }
+  .subnav a:hover {
+    background: var(--mist);
+  }
+}
+
+/* ---------- 6. Home hero: the bolts of cloth ---------- */
+.hero {
+  padding-top: clamp(2rem, 5vw, 4rem);
+}
+.hero-text {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+.hero-text h1 {
+  font-size: clamp(2.5rem, 7vw, 5.6rem);
+  line-height: 1.02;
+  max-width: 14ch;
+  margin: 0;
+}
+.hero-text p {
+  max-width: 50ch;
+  font-size: 1.1rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.bolts {
+  display: flex;
+  gap: 6px;
+  height: clamp(380px, 64vh, 640px);
+  padding-inline: var(--gutter);
+  max-width: 1600px;
+  margin-inline: auto;
+}
+.bolt {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--chalk);
+  background: var(--indigo);
+  transition: flex-grow 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.bolt.is-active {
+  flex-grow: 4.6;
+}
+.bolt .swatch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* Dark gradient at the bottom keeps the white text readable on any cloth colour */
+.bolt::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(20, 26, 51, 0.82), rgba(20, 26, 51, 0.1) 55%, transparent);
+  pointer-events: none;
+}
+.bolt-label {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  gap: 6px;
+  padding: 20px;
+}
+.bolt-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+.bolt-line,
+.bolt-cta {
+  display: none;
+}
+/* Closed bolts show their name running up the cloth, like a label on a roll */
+.bolt:not(.is-active) .bolt-title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 1.25rem;
+  white-space: nowrap;
+}
+.bolt.is-active .bolt-line {
+  display: block;
+  max-width: 34ch;
+  animation: fade-in 0.5s 0.15s both;
+}
+.bolt.is-active .bolt-cta {
+  display: inline-block;
+  justify-self: start;
+  margin-top: 6px;
+  padding: 10px 18px;
+  background: var(--chalk);
+  color: var(--indigo);
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.92rem;
+  animation: fade-in 0.5s 0.25s both;
+}
+.bolt.is-active .bolt-title {
+  font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+}
+
+/* The ONE orchestrated moment on the page: the bolts unroll once on load */
+@keyframes unroll {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bolt {
+    animation: unroll 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i) * 90ms);
+  }
+}
+
+/* Phones: bolts stack as horizontal rolls and the open one gets taller */
+@media (max-width: 719px) {
+  .bolts {
+    flex-direction: column;
+    height: auto;
+  }
+  .bolt {
+    flex: none;
+    height: 72px;
+    transition: height 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .bolt.is-active {
+    height: 300px;
+  }
+  .bolt:not(.is-active) .bolt-title {
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+  .bolt:not(.is-active) .bolt-label {
+    padding: 0 20px;
+    height: 100%;
+    align-content: center;
+  }
+}
+
+/* ---------- 7. Product grid + card ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 32px 20px;
+}
+.grid-shop {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+}
+@media (max-width: 520px) {
+  .grid,
+  .grid-shop {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 12px;
+  }
+}
+
+.pcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.pcard-media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: var(--mist);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.pcard-media a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.swatch {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pcard-media .swatch {
+  transition: transform 0.4s ease;
+}
+.pcard-media:hover .swatch {
+  transform: scale(1.04);
+}
+.pcard-body {
+  /* flex column (not grid) so `margin-top: auto` on the button pins it to the
+     bottom of every card, keeping buttons aligned when names wrap to 2 lines */
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 12px;
+  flex: 1;
+}
+.pcard-name {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.35;
+  margin: 0;
+}
+.pcard-name a {
+  text-decoration: none;
+}
+.pcard-name a:hover {
+  text-decoration: underline;
+}
+.pcard-meta {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 6px 0 10px;
+  font-variant-numeric: tabular-nums;
+}
+.price-now {
+  font-weight: 600;
+}
+.price-was {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.pcard .btn {
+  justify-self: start;
+  margin-top: auto;
+}
+
+/* Labels sewn onto the cloth */
+.tag {
+  position: absolute;
+  left: 0;
+  top: 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.tag-sale {
+  padding: 7px 18px 7px 10px;
+  background: var(--pomegranate);
+  color: var(--chalk);
+  clip-path: polygon(0 0, 100% 0, 88% 50%, 100% 100%, 0 100%); /* ribbon with a notched end */
+}
+.tag-new {
+  padding: 6px 10px;
+  background: var(--chalk);
+  color: var(--indigo);
+  border-radius: 0 4px 4px 0;
+}
+.wish {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--indigo);
+  cursor: pointer;
+}
+.wish.is-on,
+.wish-inline.is-on {
+  color: var(--pomegranate);
+}
+
+/* ---------- 8. Fabric guide ---------- */
+.guide {
+  background: var(--chalk);
+  border-block: 1.5px dashed var(--line);
+}
+.guide-grid {
+  display: grid;
+  gap: 2.5rem;
+}
+.guide-intro p {
+  color: var(--muted);
+  max-width: 44ch;
+}
+.guide-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+.guide-tabs button {
+  padding: 10px 16px;
+  font: 500 0.95rem var(--font-body);
+  color: var(--ink);
+  background: transparent;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.guide-tabs button:hover {
+  border-color: var(--indigo);
+}
+.guide-tabs button.is-on {
+  background: var(--indigo);
+  border-color: var(--indigo);
+  color: var(--chalk);
+}
+.guide-panel {
+  padding: clamp(20px, 3vw, 32px);
+  background: var(--mist);
+  border-radius: var(--radius);
+}
+.guide-panel h3 {
+  font-size: 1.8rem;
+}
+.guide-feel {
+  max-width: 52ch;
+  font-size: 1.05rem;
+}
+.warmth {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 1.25rem;
+}
+.warmth-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.warmth-dots {
+  display: flex;
+  gap: 8px;
+}
+.warmth-dots i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--zari-deep);
+}
+.warmth-dots i.on {
+  background: var(--zari);
+  border-color: var(--zari-deep);
+}
+.guide-facts {
+  display: grid;
+  gap: 0;
+  margin: 0 0 1.5rem;
+}
+.guide-facts div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1.5px dashed var(--line);
+}
+.guide-facts dt {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.guide-facts dd {
+  margin: 0;
+}
+@media (min-width: 900px) {
+  .guide-grid {
+    grid-template-columns: 1fr 1.7fr;
+    gap: 4rem;
+  }
+}
+
+/* ---------- 9. Sale tags ---------- */
+.sale {
+  background: var(--indigo);
+  color: var(--chalk);
+}
+.tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 22px;
+  padding-top: 34px; /* room for the strings */
+}
+.pricetag {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  min-width: 150px;
+  padding: 30px 24px 16px;
+  background: var(--chalk);
+  color: var(--indigo);
+  border-radius: 8px;
+  text-decoration: none;
+  transform-origin: 50% -34px; /* swings from where the string is tied */
+  transform: rotate(var(--tilt));
+}
+.pricetag::before {
+  /* the punched hole */
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--indigo);
+}
+.pricetag::after {
+  /* the string */
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 1.5px;
+  height: 34px;
+  background: var(--zari);
+}
+.pricetag-off {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  line-height: 1.1;
+}
+.pricetag-count {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pricetag {
+    transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+}
+.pricetag:hover,
+.pricetag:focus-visible {
+  transform: rotate(0deg);
+}
+
+/* ---------- 10. Promises ---------- */
+.promises-grid {
+  display: grid;
+  gap: 2rem;
+}
+.promises-grid h2 {
+  font-size: 1.4rem;
+}
+.promises-grid p {
+  color: var(--muted);
+  max-width: 38ch;
+}
+@media (min-width: 800px) {
+  .promises-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  .promises-grid > div {
+    padding-inline: 2rem;
+    border-left: 1.5px dashed var(--line);
+  }
+  .promises-grid > div:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+/* ---------- 11. Footer ---------- */
+.site-footer {
+  background: var(--indigo);
+  color: rgba(255, 255, 255, 0.86);
+  padding-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+.footer-grid {
+  display: grid;
+  gap: 2rem;
+}
+.footer-h {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--chalk);
+  margin-bottom: 0.75rem;
+}
+.site-footer li {
+  margin-bottom: 6px;
+}
+.site-footer a {
+  text-decoration: none;
+}
+.site-footer a:hover {
+  color: var(--zari);
+  text-decoration: underline;
+}
+.footer-brand p {
+  max-width: 34ch;
+}
+.footer-news {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.footer-news input {
+  padding: 12px 14px;
+  font: inherit;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--chalk);
+}
+.footer-news input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+.footer-legal {
+  margin: 0;
+  padding-block: 28px 24px;
+  margin-top: 2.5rem;
+  border-top: 1.5px dashed rgba(255, 255, 255, 0.25);
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+@media (min-width: 820px) {
+  .footer-grid {
+    grid-template-columns: 1.4fr 1fr 1.2fr 1.4fr;
+    gap: 3rem;
+  }
+}
+
+/* ---------- 12. Shop page ---------- */
+.shop {
+  padding-block: 2rem 4rem;
+}
+.shop-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.shop-head h1 {
+  margin: 0;
+}
+.shop-head p {
+  margin: 0;
+}
+.shop-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-block: 16px;
+  margin-block: 14px 8px;
+  border-block: 1.5px dashed var(--line);
+}
+.sort {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  margin-left: auto;
+}
+.sort select {
+  padding: 9px 12px;
+  font: inherit;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--chalk);
+}
+.shop-layout {
+  display: grid;
+  gap: 1.5rem;
+}
+.filters {
+  display: none;
+  gap: 4px;
+  align-content: start;
+}
+.filters.is-open {
+  display: grid;
+}
+.filters fieldset {
+  border: 0;
+  padding: 0 0 16px;
+  margin: 0 0 12px;
+  border-bottom: 1.5px dashed var(--line);
+  min-width: 0;
+}
+.filters legend {
+  font-weight: 600;
+  padding: 0;
+  margin-bottom: 8px;
+}
+.filters label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.filters input[type='radio'],
+.filters input[type='checkbox'] {
+  accent-color: var(--indigo);
+  width: 17px;
+  height: 17px;
+}
+.range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.range input {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 10px;
+  font: inherit;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+}
+.check-row {
+  margin-bottom: 10px;
+}
+.filters .link-btn {
+  justify-self: start;
+}
+.empty {
+  padding: 3rem 0;
+  max-width: 44ch;
+}
+@media (min-width: 900px) {
+  .filters-toggle {
+    display: none;
+  }
+  .shop-layout {
+    grid-template-columns: 230px 1fr;
+    gap: 3rem;
+  }
+  .filters {
+    display: grid;
+    position: sticky;
+    top: 110px;
+    align-self: start;
+  }
+}
+
+/* ---------- 13. Product page ---------- */
+.product {
+  padding-block: 1.25rem 3rem;
+}
+.crumbs {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-bottom: 1.25rem;
+}
+.crumbs a {
+  text-decoration: none;
+}
+.crumbs a:hover {
+  text-decoration: underline;
+}
+.product-grid {
+  display: grid;
+  gap: 2rem;
+}
+.product-media {
+  aspect-ratio: 4 / 5;
+  background: var(--mist);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.price-lg {
+  font-size: 1.4rem;
+  margin: 1rem 0 1.5rem;
+}
+.save {
+  color: var(--pomegranate);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.parts li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1.5px dashed var(--line); /* like a seam between pieces */
+}
+.parts li:first-child {
+  border-top: 1.5px dashed var(--line);
+}
+.buy-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 1.75rem 0 1rem;
+}
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--chalk);
+}
+.stepper button {
+  width: 40px;
+  height: 44px;
+  font-size: 1.2rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.stepper button:hover {
+  background: var(--mist);
+}
+.stepper span {
+  min-width: 34px;
+  text-align: center;
+  font-weight: 600;
+}
+.accordion {
+  margin-top: 2rem;
+}
+.accordion details {
+  padding: 14px 0;
+  border-top: 1.5px dashed var(--line);
+}
+.accordion details:last-child {
+  border-bottom: 1.5px dashed var(--line);
+}
+.accordion summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.accordion p {
+  margin: 10px 0 0;
+  max-width: 60ch;
+}
+@media (min-width: 900px) {
+  .product-grid {
+    grid-template-columns: 1.05fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .product-media {
+    position: sticky;
+    top: 110px;
+  }
+}
+
+/* ---------- 14. Cart drawer ---------- */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(20, 26, 51, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.scrim.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.drawer {
+  position: fixed;
+  z-index: 61;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(440px, 100%);
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.3s ease, visibility 0s 0.3s;
+}
+.drawer.is-open {
+  transform: none;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1.5px dashed var(--line);
+}
+.drawer-head h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+.drawer-count {
+  color: var(--muted);
+}
+.drawer-empty {
+  padding: 28px 20px;
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.shipbar {
+  padding: 14px 20px 6px;
+  font-size: 0.9rem;
+}
+.shipbar p {
+  margin-bottom: 8px;
+}
+.shipbar-track {
+  height: 6px;
+  background: var(--mist);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.shipbar-fill {
+  height: 100%;
+  background: var(--zari);
+  transition: width 0.35s ease;
+}
+.drawer-lines {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 20px;
+}
+.drawer-line {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1.5px dashed var(--line);
+}
+.drawer-thumb {
+  display: block;
+  aspect-ratio: 3 / 4;
+  background: var(--mist);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.drawer-info {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+.drawer-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.drawer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block: 6px;
+}
+.drawer-info .link-btn {
+  justify-self: start;
+  font-size: 0.85rem;
+}
+.drawer-foot {
+  padding: 16px 20px 20px;
+  border-top: 1.5px dashed var(--line);
+  background: var(--chalk);
+}
+.drawer-sub {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+/* ---------- 15. Checkout + contact ---------- */
+.checkout {
+  padding-block: 2rem 4rem;
+}
+.checkout-done {
+  padding-block: 4rem;
+}
+.checkout-grid,
+.contact-grid {
+  display: grid;
+  gap: 2.5rem;
+}
+.field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.field label {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.field input,
+.field textarea {
+  padding: 12px 14px;
+  font: inherit;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--chalk);
+}
+.field.has-error input {
+  border-color: var(--pomegranate);
+}
+.error {
+  margin: 0;
+  color: var(--pomegranate);
+  font-size: 0.88rem;
+}
+.pay-box {
+  padding: 14px 16px;
+  border: 1.5px dashed var(--zari-deep);
+  border-radius: var(--radius);
+  margin-bottom: 1.5rem;
+}
+.summary {
+  align-self: start;
+  padding: 24px;
+  background: var(--mist);
+  border-radius: var(--radius);
+}
+.summary .h-small {
+  margin-top: 0;
+}
+.summary li {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1.5px dashed var(--line);
+}
+.summary-thumb {
+  display: block;
+  width: 52px;
+  height: 66px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--chalk);
+}
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 12px 0 0;
+}
+.summary-total {
+  font-size: 1.15rem;
+  font-weight: 600;
+  padding-top: 12px;
+  border-top: 1.5px solid var(--ink);
+}
+.faq {
+  margin-top: 4rem;
+  max-width: 720px;
+}
+@media (min-width: 900px) {
+  .checkout-grid {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 4rem;
+  }
+  .contact-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+  .summary {
+    position: sticky;
+    top: 110px;
+  }
+}
+.contact {
+  padding-block: 2rem 4rem;
+}
