@@ -115,6 +115,16 @@ export const colors = {
   red: { name: 'Red', hex: '#C0392B' },
 }
 
+// Size chart for stitched (ready to wear) pieces, in inches.
+// The product page's size picker and size chart both read this.
+export const sizes = [
+  { size: 'XS', chest: 17, waist: 15.5, hip: 19, length: 40 },
+  { size: 'S', chest: 18, waist: 16.5, hip: 20, length: 41 },
+  { size: 'M', chest: 19.5, waist: 18, hip: 21.5, length: 42 },
+  { size: 'L', chest: 21, waist: 19.5, hip: 23, length: 43 },
+  { size: 'XL', chest: 23, waist: 21.5, hip: 25, length: 44 },
+]
+
 // One row per product:
 // [category, fabricId, work, pieces, colorKey, price (before discount, Rs.), discount %]
 const rows = [
@@ -190,6 +200,7 @@ function build(row, index) {
     salePrice: Math.round(price * (1 - off / 100)), // what the customer pays
     isNew: off === 0, // sample rule: full-price items are the new arrivals
     stitched,
+    sizes: stitched ? sizes.map((z) => z.size) : [], // only stitched pieces come in sizes
     parts,
     order: index, // keeps the "featured" sort stable
   }

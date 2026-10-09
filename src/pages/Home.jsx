@@ -1,20 +1,14 @@
 // Home page: composes the sections. Each section is its own component,
 // so this file reads like an outline of the page.
 
-import { Link } from 'react-router-dom'
 import BoltHero from '../components/BoltHero'
 import FabricGuide from '../components/FabricGuide'
 import SaleTags from '../components/SaleTags'
-import ProductCard from '../components/ProductCard'
-import { products } from '../data/products'
+import NewInTabs from '../components/NewInTabs'
 import { shipping, site } from '../data/site'
 import { rs } from '../utils/format'
 
 export default function Home() {
-  // The 10 newest items (two full rows in the 5-column desktop grid).
-  // .filter keeps new ones, .slice(0, 10) takes the first 10.
-  const arrivals = products.filter((p) => p.isNew).slice(0, 10)
-
   return (
     <>
       <section className="hero">
@@ -27,22 +21,7 @@ export default function Home() {
         <BoltHero />
       </section>
 
-      <section className="section" aria-labelledby="arrivals-title">
-        <div className="container">
-          <div className="section-head">
-            <h2 id="arrivals-title">New this season</h2>
-            <Link to="/shop?sort=new" className="link-btn">
-              See all new arrivals
-            </Link>
-          </div>
-          <div className="grid">
-            {arrivals.map((p) => (
-              <ProductCard key={p.id} product={p} />
-            ))}
-          </div>
-        </div>
-      </section>
-
+      <NewInTabs />
       <FabricGuide />
       <SaleTags />
 

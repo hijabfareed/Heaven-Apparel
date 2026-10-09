@@ -1439,3 +1439,181 @@ s {
 .contact {
   padding-block: 2rem 4rem;
 }
+
+/* ---------- Category tabs (home "New this season") ---------- */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tab {
+  flex: none;
+  padding: 12px 16px;
+  font: 500 0.95rem var(--font-body);
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  cursor: pointer;
+}
+.tab:hover {
+  color: var(--ink);
+}
+.tab[aria-selected='true'] {
+  color: var(--indigo);
+  border-bottom-color: var(--zari);
+  font-weight: 600;
+}
+
+/* ---------- Active filter chips and "show more" (shop) ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 1.25rem;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font: 500 0.85rem var(--font-body);
+  color: var(--indigo);
+  background: var(--mist);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.chip:hover {
+  border-color: var(--indigo);
+}
+.chip svg {
+  flex: none;
+}
+.more-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2.5rem;
+}
+.more-row progress {
+  width: min(240px, 100%);
+  height: 4px;
+  appearance: none;
+  border: 0;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+.more-row progress::-webkit-progress-bar {
+  background: var(--line);
+}
+.more-row progress::-webkit-progress-value {
+  background: var(--indigo);
+}
+.more-row progress::-moz-progress-bar {
+  background: var(--indigo);
+}
+
+/* ---------- Size chart dialog (product page) ---------- */
+.size-dialog {
+  width: min(560px, calc(100vw - 32px));
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: var(--chalk);
+  box-shadow: 0 24px 60px rgba(20, 26, 51, 0.25);
+}
+.size-dialog::backdrop {
+  background: rgba(20, 26, 51, 0.45);
+}
+.size-dialog-inner {
+  padding: clamp(20px, 4vw, 32px);
+}
+.size-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.size-dialog-head h2 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+.size-table-wrap {
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+.size-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.size-table th,
+.size-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.size-table thead th {
+  font-weight: 600;
+  background: var(--mist);
+}
+.size-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  border: 0;
+}
+.size-picker legend {
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+  padding: 0;
+}
+.size-picker label {
+  position: relative;
+}
+.size-picker input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.size-picker span {
+  display: inline-grid;
+  place-items: center;
+  min-width: 48px;
+  height: 44px;
+  padding: 0 12px;
+  font-weight: 600;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+}
+.size-picker input:checked + span {
+  color: var(--chalk);
+  background: var(--indigo);
+  border-color: var(--indigo);
+}
+.size-picker input:focus-visible + span {
+  outline: 2px solid var(--zari-deep);
+  outline-offset: 2px;
+}
+.size-picker .error {
+  flex-basis: 100%;
+  margin: 0.25rem 0 0;
+}
+.size-picker + .link-btn {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-weight: 500;
+}

@@ -31,7 +31,7 @@ function load(key, fallback) {
 }
 
 export function StoreProvider({ children }) {
-  // Cart is a list of { id, qty }. We store only ids and quantities,
+  // Cart is a list of { id, qty, size? }. We store only ids and quantities,
   // never prices: prices are looked up from the product data each time,
   // so a price change in products.js can never leave stale numbers in a cart.
   const [cart, setCart] = useState(() => load('ha-cart', []))
@@ -57,22 +57,27 @@ export function StoreProvider({ children }) {
   }, [wishlist])
 
   // ---- Cart actions -------------------------------------------------
-  const addToCart = (id, qty = 1) => {
+  // A stitched item in two sizes is two separate lines, so each line is
+  // identified by `key` (id plus size), not by the product id alone.
+  const lineKey = (item) => (item.size ? `${item.id}|${item.size}` : item.id)
+
+  const addToCart = (id, qty = 1, size = '') => {
+    const key = lineKey({ id, size })
     setCart((prev) => {
-      const existing = prev.find((item) => item.id === id)
+      const existing = prev.find((item) => lineKey(item) === key)
       // .map builds a NEW array (React needs new arrays, never mutate the old one)
-      if (existing) return prev.map((item) => (item.id === id ? { ...item, qty: item.qty + qty } : item))
-      return [...prev, { id, qty }]
+      if (existing) return prev.map((item) => (lineKey(item) === key ? { ...item, qty: item.qty + qty } : item))
+      return [...prev, size ? { id, qty, size } : { id, qty }]
     })
     setDrawerOpen(true) // show the user what happened
   }
 
-  const setQty = (id, qty) => {
+  const setQty = (key, qty) => {
     // .filter drops items whose quantity falls to 0 or below
-    setCart((prev) => prev.map((i) => (i.id === id ? { ...i, qty } : i)).filter((i) => i.qty > 0))
+    setCart((prev) => prev.map((i) => (lineKey(i) === key ? { ...i, qty } : i)).filter((i) => i.qty > 0))
   }
 
-  const removeFromCart = (id) => setCart((prev) => prev.filter((i) => i.id !== id))
+  const removeFromCart = (key) => setCart((prev) => prev.filter((i) => lineKey(i) !== key))
   const clearCart = () => setCart([])
 
   // ---- Wishlist actions ---------------------------------------------
@@ -85,7 +90,7 @@ export function StoreProvider({ children }) {
   const lines = useMemo(
     () =>
       cart
-        .map((item) => ({ ...item, product: getProduct(item.id) }))
+        .map((item) => ({ ...item, key: lineKey(item), product: getProduct(item.id) }))
         .filter((line) => line.product), // ignore ids that no longer exist
     [cart]
   )

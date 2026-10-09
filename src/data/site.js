@@ -28,6 +28,9 @@ export const nav = [
       { label: 'Embroidered', to: '/shop?cat=unstitched&work=Embroidered' },
       { label: 'Printed', to: '/shop?cat=unstitched&work=Printed' },
       { label: 'Printed and embroidered', to: '/shop?cat=unstitched&work=Printed%20%26%20Embroidered' },
+      { label: '1 piece', to: '/shop?cat=unstitched&pieces=1' },
+      { label: '2 piece', to: '/shop?cat=unstitched&pieces=2' },
+      { label: '3 piece', to: '/shop?cat=unstitched&pieces=3' },
     ],
   },
   {
@@ -37,6 +40,7 @@ export const nav = [
       { label: 'Embroidered', to: '/shop?cat=pret&work=Embroidered' },
       { label: 'Printed', to: '/shop?cat=pret&work=Printed' },
       { label: 'Solid', to: '/shop?cat=pret&work=Solid' },
+      { label: 'Trousers', to: '/shop?cat=bottom' },
     ],
   },
   { label: 'Formal', to: '/shop?cat=formal' },
@@ -48,7 +52,17 @@ export const nav = [
       { label: 'Karandi and lawn', to: '/shop?cat=shawl&fabric=karandi,lawn' },
     ],
   },
-  { label: 'Sale', to: '/shop?sale=1' },
+  {
+    label: 'Sale',
+    to: '/shop?sale=1',
+    sub: [
+      { label: 'Up to 40% off', to: '/shop?sale=1&sort=discount' },
+      { label: 'Unstitched on sale', to: '/shop?sale=1&cat=unstitched' },
+      { label: 'Ready to wear on sale', to: '/shop?sale=1&cat=pret' },
+      { label: 'Formal on sale', to: '/shop?sale=1&cat=formal' },
+      { label: 'Shawls on sale', to: '/shop?sale=1&cat=shawl' },
+    ],
+  },
 ]
 
 // The five bolts in the home page hero. `swatch` is a tiny fake product

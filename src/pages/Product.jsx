@@ -7,6 +7,7 @@ import { Link, useParams } from 'react-router-dom'
 import FabricSwatch from '../components/FabricSwatch'
 import ProductCard from '../components/ProductCard'
 import QuantityStepper from '../components/QuantityStepper'
+import SizeChart from '../components/SizeChart'
 import { getProduct, products, fabricById, categoryLabel } from '../data/products'
 import { shipping, site } from '../data/site'
 import { useStore } from '../context/StoreContext'
@@ -19,6 +20,8 @@ export default function Product() {
   const { addToCart, toggleWishlist, wishlist } = useStore()
   const [qty, setQty] = useState(1)
   const [added, setAdded] = useState(false)
+  const [size, setSize] = useState('')
+  const [sizeError, setSizeError] = useState(false)
 
   // Guard: a bad URL shouldn't crash the page
   if (!product) return <NotFound />
@@ -28,13 +31,21 @@ export default function Product() {
   const related = products.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 4)
 
   const handleAdd = () => {
-    addToCart(product.id, qty)
+    // Stitched pieces can't go in the bag without a size
+    if (product.sizes.length > 0 && !size) {
+      setSizeError(true)
+      document.getElementById('size-picker')?.querySelector('input')?.focus()
+      return
+    }
+    addToCart(product.id, qty, size)
     setAdded(true)
     setTimeout(() => setAdded(false), 1800) // reset the button label after a moment
   }
 
   // A prefilled WhatsApp message so customers can ask about this exact item
-  const waText = encodeURIComponent(`Hello, I'd like to ask about ${product.name} in ${product.colorName} (${product.sku}).`)
+  const waText = encodeURIComponent(
+    `Hello, I'd like to ask about ${product.name} in ${product.colorName}${size ? `, size ${size}` : ''} (${product.sku}).`
+  )
 
   return (
     <div className="container product">
@@ -76,6 +87,33 @@ export default function Product() {
               ))}
             </ul>
           </section>
+
+          {product.sizes.length > 0 && (
+            <fieldset id="size-picker" className="size-picker" aria-describedby={sizeError ? 'size-error' : undefined}>
+              <legend>Size{size && `: ${size}`}</legend>
+              {product.sizes.map((z) => (
+                <label key={z}>
+                  <input
+                    type="radio"
+                    name="size"
+                    value={z}
+                    checked={size === z}
+                    onChange={() => {
+                      setSize(z)
+                      setSizeError(false)
+                    }}
+                  />
+                  <span>{z}</span>
+                </label>
+              ))}
+              {sizeError && (
+                <p id="size-error" className="error" role="alert">
+                  Choose a size to add this to your bag.
+                </p>
+              )}
+            </fieldset>
+          )}
+          {product.sizes.length > 0 && <SizeChart />}
 
           <div className="buy-row">
             <QuantityStepper value={qty} onChange={(n) => setQty(Math.max(1, n))} />

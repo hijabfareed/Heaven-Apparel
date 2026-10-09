@@ -57,9 +57,16 @@ export default function ProductCard({ product }) {
           <span className="price-now">{rs(product.salePrice)}</span>
           {product.off > 0 && <s className="price-was">{rs(product.price)}</s>}
         </p>
-        <button type="button" className="btn btn-small" onClick={() => addToCart(product.id)}>
-          Add to bag
-        </button>
+        {/* Stitched pieces need a size first, so the card sends people to the product page */}
+        {product.sizes.length > 0 ? (
+          <Link to={url} className="btn btn-small" aria-label={`Choose a size for ${product.name}`}>
+            Choose size
+          </Link>
+        ) : (
+          <button type="button" className="btn btn-small" onClick={() => addToCart(product.id)}>
+            Add to bag
+          </button>
+        )}
       </div>
     </article>
   )

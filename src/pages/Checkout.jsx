@@ -113,8 +113,8 @@ export default function Checkout() {
         <aside className="summary" aria-label="Order summary">
           <h2 className="h-small">Your order</h2>
           <ul>
-            {lines.map(({ product, qty }) => (
-              <li key={product.id}>
+            {lines.map(({ key, product, qty, size }) => (
+              <li key={key}>
                 <span className="summary-thumb">
                   <FabricSwatch product={product} />
                 </span>
@@ -122,7 +122,8 @@ export default function Checkout() {
                   {product.name}
                   <br />
                   <span className="muted small">
-                    {product.colorName}, quantity {qty}
+                    {product.colorName}
+                    {size && `, size ${size}`}, quantity {qty}
                   </span>
                 </span>
                 <strong>{rs(product.salePrice * qty)}</strong>

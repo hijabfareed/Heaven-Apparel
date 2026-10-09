@@ -62,8 +62,8 @@ export default function CartDrawer() {
           <>
             <FreeShipBar />
             <ul className="drawer-lines">
-              {lines.map(({ product, qty }) => (
-                <li key={product.id} className="drawer-line">
+              {lines.map(({ key, product, qty, size }) => (
+                <li key={key} className="drawer-line">
                   <Link to={`/product/${product.id}`} className="drawer-thumb" onClick={closeDrawer}>
                     <FabricSwatch product={product} />
                   </Link>
@@ -71,12 +71,15 @@ export default function CartDrawer() {
                     <Link to={`/product/${product.id}`} onClick={closeDrawer} className="drawer-name">
                       {product.name}
                     </Link>
-                    <p className="pcard-meta">{product.colorName}</p>
+                    <p className="pcard-meta">
+                      {product.colorName}
+                      {size && `, size ${size}`}
+                    </p>
                     <div className="drawer-row">
-                      <QuantityStepper value={qty} onChange={(n) => setQty(product.id, n)} label={`Quantity of ${product.name}`} />
+                      <QuantityStepper value={qty} onChange={(n) => setQty(key, n)} label={`Quantity of ${product.name}`} />
                       <span className="price-now">{rs(product.salePrice * qty)}</span>
                     </div>
-                    <button type="button" className="link-btn" onClick={() => removeFromCart(product.id)}>
+                    <button type="button" className="link-btn" onClick={() => removeFromCart(key)}>
                       Remove
                     </button>
                   </div>

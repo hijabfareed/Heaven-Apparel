@@ -11,13 +11,16 @@
 //   URL query -> read with useSearchParams -> filter + sort `products` -> render grid
 //   user clicks a filter -> we UPDATE the query string -> React Router re-renders this page
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import ProductCard from '../components/ProductCard'
 import { matchesQuery } from '../components/SearchPanel'
-import { products, categories, fabrics, workTypes, categoryLabel } from '../data/products'
+import { products, categories, fabrics, fabricById, workTypes, categoryLabel } from '../data/products'
 import { useStore } from '../context/StoreContext'
 import { toList } from '../utils/format'
+
+// Products shown per "Show more" step. Keeps the first paint light on phones.
+const PAGE = 12
 
 const sorts = [
   { id: 'featured', label: 'Featured' },
@@ -31,6 +34,7 @@ export default function Shop() {
   const [params, setParams] = useSearchParams()
   const { wishlist } = useStore()
   const [filtersOpen, setFiltersOpen] = useState(false) // mobile only
+  const [shown, setShown] = useState(PAGE)
 
   // ---- Read the current filters from the URL ----
   const cat = params.get('cat') || ''
@@ -89,6 +93,30 @@ export default function Shop() {
     if (sort === 'discount') sorted.sort((a, b) => b.off - a.off)
     return sorted
   }, [params.toString(), wishlist]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // New filters mean a new list: start again from the first page
+  useEffect(() => setShown(PAGE), [params.toString()]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // One removable chip per active filter, so people can see and undo what they picked
+  const chips = [
+    cat && { label: categoryLabel(cat), remove: () => setParam('cat', '') },
+    ...selectedFabrics.map((f) => ({ label: fabricById[f]?.short ?? f, remove: () => toggleInList('fabric', f) })),
+    ...selectedWorks.map((w) => ({ label: w, remove: () => toggleInList('work', w) })),
+    pieces && { label: `${pieces} piece`, remove: () => setParam('pieces', '') },
+    onSale && { label: 'On sale', remove: () => setParam('sale', '') },
+    off && { label: `${off}% off`, remove: () => setParam('off', '') },
+    (min || max) && {
+      label: `Rs. ${min || 0} to ${max || 'any'}`,
+      remove: () => {
+        const next = new URLSearchParams(params)
+        next.delete('min')
+        next.delete('max')
+        setParams(next, { replace: true })
+      },
+    },
+    q && { label: `"${q}"`, remove: () => setParam('q', '') },
+    saved && { label: 'Wishlist', remove: () => setParam('saved', '') },
+  ].filter(Boolean)
 
   const activeCount = [cat, pieces, onSale && '1', off && '1', min, max, q, saved && '1', ...selectedWorks, ...selectedFabrics].filter(Boolean).length
 
@@ -189,6 +217,20 @@ export default function Shop() {
         </aside>
 
         <div className="shop-results">
+          {chips.length > 0 && (
+            <ul className="chips" aria-label="Active filters">
+              {chips.map((c) => (
+                <li key={c.label}>
+                  <button type="button" className="chip" onClick={c.remove} aria-label={`Remove filter: ${c.label}`}>
+                    {c.label}
+                    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                      <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                    </svg>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
           {results.length === 0 ? (
             // Empty state: explain and offer the way out
             <div className="empty">
@@ -205,11 +247,24 @@ export default function Shop() {
               )}
             </div>
           ) : (
-            <div className="grid grid-shop">
-              {results.map((p) => (
-                <ProductCard key={p.id} product={p} />
-              ))}
-            </div>
+            <>
+              <div className="grid grid-shop">
+                {results.slice(0, shown).map((p) => (
+                  <ProductCard key={p.id} product={p} />
+                ))}
+              </div>
+              {results.length > shown && (
+                <div className="more-row">
+                  <p className="muted small">
+                    Showing {shown} of {results.length}
+                  </p>
+                  <progress value={shown} max={results.length} aria-hidden="true" />
+                  <button type="button" className="btn btn-ghost" onClick={() => setShown((n) => n + PAGE)}>
+                    Show more
+                  </button>
+                </div>
+              )}
+            </>
           )}
         </div>
       </div>
