@@ -14,9 +14,6 @@ import { heroSlides } from '../data/site'
 
 const INTERVAL = 6000
 
-// Unsplash serves any width we ask for; the browser picks the right one from srcSet
-const photo = (id, w) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=75`
-
 export default function Hero() {
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
@@ -52,9 +49,7 @@ export default function Hero() {
         >
           <img
             className="hero-img"
-            src={photo(s.photo, 1600)}
-            srcSet={[800, 1200, 1600, 2400].map((w) => `${photo(s.photo, w)} ${w}w`).join(', ')}
-            sizes="100vw"
+            src={s.image}
             alt={s.alt}
             style={{ objectPosition: s.focus }}
             // All slides load up front (hidden ones too) so each is ready before it fades in

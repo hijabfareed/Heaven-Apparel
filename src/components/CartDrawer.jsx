@@ -3,7 +3,7 @@
 
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import FabricSwatch from './FabricSwatch'
+import ProductImage from './ProductImage'
 import QuantityStepper from './QuantityStepper'
 import FreeShipBar from './FreeShipBar'
 import { useStore } from '../context/StoreContext'
@@ -65,7 +65,7 @@ export default function CartDrawer() {
               {lines.map(({ key, product, qty, size }) => (
                 <li key={key} className="drawer-line">
                   <Link to={`/product/${product.id}`} className="drawer-thumb" onClick={closeDrawer}>
-                    <FabricSwatch product={product} />
+                    <ProductImage product={product} />
                   </Link>
                   <div className="drawer-info">
                     <Link to={`/product/${product.id}`} onClick={closeDrawer} className="drawer-name">

@@ -4,7 +4,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import FabricSwatch from './FabricSwatch'
+import ProductImage from './ProductImage'
 import { products, fabricById, categoryLabel } from '../data/products'
 import { rs } from '../utils/format'
 
@@ -81,7 +81,7 @@ export default function SearchPanel({ onClose }) {
                   <li key={p.id}>
                     <Link to={`/product/${p.id}`} onClick={onClose}>
                       <span className="search-thumb">
-                        <FabricSwatch product={p} />
+                        <ProductImage product={p} />
                       </span>
                       <span>
                         <strong>{p.name}</strong>

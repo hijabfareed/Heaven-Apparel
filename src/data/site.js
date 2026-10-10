@@ -65,15 +65,14 @@ export const nav = [
   },
 ]
 
-// Slides in the home page hero. `photo` is an Unsplash photo id (free to use
-// under the Unsplash licence); replace them with the brand's own campaign shots.
+// Slides in the home page hero. `image` is a file in public/assets/hero/
+// (see public/assets/CREDITS.md); replace them with the brand's own campaign shots.
 // `align` puts the text on the left or right, away from the model.
 // `focus` is the part of the photo to keep in view when a phone crops it.
-// Photos: bridal by Naeem Ad, the other two by Muneeb Malhotra, on unsplash.com.
 export const heroSlides = [
   {
     id: 'formal',
-    photo: 'photo-1750164871195-e7d59d2ebd98',
+    image: '/assets/hero/bridal.jpg',
     alt: 'A bride in a red and gold embroidered bridal outfit at sunset',
     focus: '35% 30%',
     title: 'Noor-e-Shaam',
@@ -83,7 +82,7 @@ export const heroSlides = [
   },
   {
     id: 'unstitched',
-    photo: 'photo-1773439878067-4cdadc0b1124',
+    image: '/assets/hero/winter-blue.jpg',
     alt: 'A woman in a royal blue embroidered suit with a beige shawl',
     focus: '62% 30%',
     title: 'Winter Tales',
@@ -93,7 +92,7 @@ export const heroSlides = [
   },
   {
     id: 'pret',
-    photo: 'photo-1773439878124-62c684385ab4',
+    image: '/assets/hero/pret-pink.jpg',
     alt: 'A woman in a magenta embroidered kurta with a matching dupatta',
     focus: '57% 30%',
     title: 'Gulnaar',
@@ -103,42 +102,42 @@ export const heroSlides = [
   },
 ]
 
-// The five bolts in the home page collections section. `swatch` is a tiny fake product
-// that tells the fabric drawing which colour and print to use.
+// The five panels in the home page collections section. `image` is a photo
+// from public/assets/products/; `focus` keeps the outfit in view when cropped.
 export const bolts = [
   {
     id: 'unstitched',
     title: 'Unstitched',
     line: 'Cloth by the suit, for your own tailor.',
     to: '/shop?cat=unstitched',
-    swatch: { id: 'bolt-unstitched', work: 'Embroidered', color: 'navy', category: 'unstitched' },
+    image: '/assets/products/unstitched-teal-embroidered.jpg',
   },
   {
     id: 'pret',
     title: 'Ready to wear',
     line: 'Stitched and ready for tomorrow.',
     to: '/shop?cat=pret',
-    swatch: { id: 'bolt-pret', work: 'Printed', color: 'rust', category: 'pret' },
+    image: '/assets/products/pret-red-embroidered.jpg',
   },
   {
     id: 'formal',
     title: 'Formal',
     line: 'Chiffon and embellishment for the evening.',
     to: '/shop?cat=formal',
-    swatch: { id: 'bolt-formal', work: 'Embroidered', color: 'dpink', category: 'formal' },
+    image: '/assets/products/formal-dpink-embroidered.jpg',
   },
   {
     id: 'shawl',
     title: 'Shawls',
     line: 'Wool, pashmina and karandi for the cold months.',
     to: '/shop?cat=shawl',
-    swatch: { id: 'bolt-shawl', work: 'Plain', color: 'maroon', category: 'shawl' },
+    image: '/assets/products/shawl-navy-embroidered.jpg',
   },
   {
     id: 'sale',
     title: 'Sale',
     line: 'Up to 40% off winter and summer cloth.',
     to: '/shop?sale=1',
-    swatch: { id: 'bolt-sale', work: 'Printed', color: 'mustard', category: 'unstitched' },
+    image: '/assets/products/unstitched-pink-printed.jpg',
   },
 ]

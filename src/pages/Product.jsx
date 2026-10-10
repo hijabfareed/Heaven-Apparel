@@ -4,7 +4,7 @@
 
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import FabricSwatch from '../components/FabricSwatch'
+import ProductImage from '../components/ProductImage'
 import ProductCard from '../components/ProductCard'
 import QuantityStepper from '../components/QuantityStepper'
 import SizeChart from '../components/SizeChart'
@@ -55,7 +55,7 @@ export default function Product() {
 
       <div className="product-grid">
         <div className="product-media">
-          <FabricSwatch product={product} label={`${product.colorName} ${product.work.toLowerCase()} ${fabric.label}, all pieces shown`} />
+          <ProductImage product={product} eager sizes="(max-width: 900px) 100vw, 50vw" />
         </div>
 
         <div className="product-info">

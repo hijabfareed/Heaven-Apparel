@@ -9,7 +9,7 @@
 
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import FabricSwatch from '../components/FabricSwatch'
+import ProductImage from '../components/ProductImage'
 import { useStore } from '../context/StoreContext'
 import { shipping, site } from '../data/site'
 import { rs } from '../utils/format'
@@ -116,7 +116,7 @@ export default function Checkout() {
             {lines.map(({ key, product, qty, size }) => (
               <li key={key}>
                 <span className="summary-thumb">
-                  <FabricSwatch product={product} />
+                  <ProductImage product={product} />
                 </span>
                 <span>
                   {product.name}

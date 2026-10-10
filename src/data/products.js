@@ -126,50 +126,52 @@ export const sizes = [
 ]
 
 // One row per product:
-// [category, fabricId, work, pieces, colorKey, price (before discount, Rs.), discount %]
+// [category, fabricId, work, pieces, colorKey, price (before discount, Rs.), discount %, photo, photo focus]
+// `photo` is a file in public/assets/products/ (see public/assets/CREDITS.md).
+// `photo focus` is optional: which part of the photo to keep when the card crops it.
 const rows = [
-  ['unstitched', 'karandi', 'Embroidered', 3, 'mustard', 11500, 0],
-  ['unstitched', 'khaddar', 'Embroidered', 3, 'lime', 11500, 0],
-  ['unstitched', 'karandi', 'Embroidered', 3, 'beige', 12500, 0],
-  ['unstitched', 'karandi', 'Embroidered', 2, 'navy', 7800, 0],
-  ['unstitched', 'karandi', 'Embroidered', 3, 'teal', 12900, 0],
-  ['unstitched', 'khaddar', 'Printed', 3, 'olive', 5400, 25],
-  ['unstitched', 'khaddar', 'Printed', 2, 'rust', 4900, 30],
-  ['unstitched', 'khaddar', 'Printed', 1, 'grey', 1800, 25],
-  ['unstitched', 'linen', 'Printed', 2, 'black', 4400, 40],
-  ['unstitched', 'linen', 'Printed', 3, 'pink', 7700, 30],
-  ['unstitched', 'lawn', 'Printed', 3, 'blue', 6400, 20],
-  ['unstitched', 'lawn', 'Embroidered', 3, 'purple', 11400, 20],
-  ['unstitched', 'lawn', 'Printed', 2, 'lilac', 5500, 20],
-  ['unstitched', 'khaddar', 'Printed & Embroidered', 3, 'maroon', 8900, 15],
-  ['pret', 'khaddar', 'Printed', 3, 'green', 11900, 0],
-  ['pret', 'karandi', 'Embroidered', 3, 'mustard', 14500, 0],
-  ['pret', 'karandi', 'Embroidered', 2, 'brown', 8400, 0],
-  ['pret', 'khaddar', 'Embroidered', 3, 'beige', 12400, 0],
-  ['pret', 'khaddar', 'Embroidered', 2, 'rust', 10400, 0],
-  ['pret', 'khaddar', 'Solid', 2, 'red', 7400, 20],
-  ['pret', 'linen', 'Printed', 2, 'blue', 7200, 30],
-  ['pret', 'karandi', 'Solid', 2, 'lgreen', 7400, 20],
-  ['formal', 'chiffon', 'Embroidered', 3, 'dpink', 13900, 20],
-  ['formal', 'chiffon', 'Embroidered', 3, 'yellow', 17900, 20],
-  ['formal', 'chiffon', 'Embroidered', 3, 'purple', 14900, 20],
-  ['formal', 'chiffon', 'Embroidered', 3, 'grey', 13800, 20],
-  ['formal', 'chiffon', 'Embroidered', 3, 'navy', 15900, 0],
-  ['shawl', 'wool', 'Plain', 1, 'maroon', 4400, 20],
-  ['shawl', 'wool', 'Plain', 1, 'brown', 4400, 20],
-  ['shawl', 'wool', 'Plain', 1, 'rust', 5500, 20],
-  ['shawl', 'karandi', 'Embroidered', 1, 'beige', 11400, 0],
-  ['shawl', 'karandi', 'Embroidered', 1, 'blue', 12400, 0],
-  ['shawl', 'lawn', 'Embroidered', 1, 'white', 4900, 10],
-  ['shawl', 'lawn', 'Embroidered', 1, 'black', 4400, 10],
-  ['bottom', 'khaddar', 'Plain', 1, 'black', 2300, 20],
-  ['bottom', 'khaddar', 'Plain', 1, 'beige', 2300, 20],
-  ['bottom', 'karandi', 'Embroidered', 1, 'black', 2900, 10],
+  ['unstitched', 'karandi', 'Embroidered', 3, 'yellow', 11500, 0, 'unstitched-mustard-embroidered.jpg'],
+  ['unstitched', 'khaddar', 'Embroidered', 3, 'yellow', 11500, 0, 'unstitched-yellow-embroidered.jpg'],
+  ['unstitched', 'karandi', 'Embroidered', 3, 'beige', 12500, 0, 'unstitched-beige-embroidered.jpg'],
+  ['unstitched', 'karandi', 'Embroidered', 2, 'navy', 7800, 0, 'unstitched-navy-embroidered.jpg'],
+  ['unstitched', 'karandi', 'Embroidered', 3, 'teal', 12900, 0, 'unstitched-teal-embroidered.jpg'],
+  ['unstitched', 'khaddar', 'Printed', 3, 'green', 5400, 25, 'unstitched-green-printed.jpg'],
+  ['unstitched', 'khaddar', 'Printed', 2, 'rust', 4900, 30, 'unstitched-rust-printed.jpg'],
+  ['unstitched', 'khaddar', 'Printed', 1, 'grey', 1800, 25, 'unstitched-grey-printed.jpg'],
+  ['unstitched', 'linen', 'Printed', 2, 'black', 4400, 40, 'unstitched-black-printed.jpg'],
+  ['unstitched', 'linen', 'Printed', 3, 'pink', 7700, 30, 'unstitched-pink-printed.jpg'],
+  ['unstitched', 'lawn', 'Printed', 3, 'blue', 6400, 20, 'unstitched-blue-printed.jpg'],
+  ['unstitched', 'lawn', 'Embroidered', 3, 'purple', 11400, 20, 'unstitched-purple-embroidered.jpg'],
+  ['unstitched', 'lawn', 'Printed', 2, 'lilac', 5500, 20, 'unstitched-lilac-printed.jpg'],
+  ['unstitched', 'khaddar', 'Printed & Embroidered', 3, 'maroon', 8900, 15, 'unstitched-maroon-printed-embroidered.jpg'],
+  ['pret', 'khaddar', 'Printed', 3, 'green', 11900, 0, 'pret-green-printed.jpg'],
+  ['pret', 'karandi', 'Embroidered', 3, 'mustard', 14500, 0, 'pret-mustard-embroidered.jpg'],
+  ['pret', 'karandi', 'Embroidered', 2, 'maroon', 8400, 0, 'pret-maroon-embroidered.jpg'],
+  ['pret', 'khaddar', 'Embroidered', 3, 'beige', 12400, 0, 'pret-beige-embroidered.jpg'],
+  ['pret', 'khaddar', 'Embroidered', 2, 'red', 10400, 0, 'pret-red-embroidered.jpg'],
+  ['pret', 'khaddar', 'Solid', 2, 'pink', 7400, 20, 'pret-pink-solid.jpg'],
+  ['pret', 'linen', 'Printed', 2, 'blue', 7200, 30, 'pret-blue-printed.jpg'],
+  ['pret', 'karandi', 'Solid', 2, 'lgreen', 7400, 20, 'pret-lgreen-solid.jpg'],
+  ['formal', 'chiffon', 'Embroidered', 3, 'dpink', 13900, 20, 'formal-dpink-embroidered.jpg'],
+  ['formal', 'chiffon', 'Embroidered', 3, 'mustard', 17900, 20, 'formal-gold-embroidered.jpg'],
+  ['formal', 'chiffon', 'Embroidered', 3, 'lilac', 14900, 20, 'formal-lilac-embroidered.jpg'],
+  ['formal', 'chiffon', 'Embroidered', 3, 'grey', 13800, 20, 'formal-grey-embroidered.jpg'],
+  ['formal', 'chiffon', 'Embroidered', 3, 'teal', 15900, 0, 'formal-teal-embroidered.jpg'],
+  ['shawl', 'wool', 'Plain', 1, 'dpink', 4400, 20, 'shawl-dpink-wool.jpg'],
+  ['shawl', 'wool', 'Plain', 1, 'grey', 4400, 20, 'shawl-brown-wool.jpg'],
+  ['shawl', 'wool', 'Plain', 1, 'rust', 5500, 20, 'shawl-rust-wool.jpg'],
+  ['shawl', 'karandi', 'Embroidered', 1, 'beige', 11400, 0, 'shawl-beige-embroidered.jpg', '75% 50%'],
+  ['shawl', 'karandi', 'Embroidered', 1, 'navy', 12400, 0, 'shawl-navy-embroidered.jpg'],
+  ['shawl', 'lawn', 'Embroidered', 1, 'beige', 4900, 10, 'shawl-white-lawn.jpg'],
+  ['shawl', 'lawn', 'Embroidered', 1, 'black', 4400, 10, 'shawl-black-embroidered.jpg'],
+  ['bottom', 'khaddar', 'Plain', 1, 'black', 2300, 20, 'trouser-black-plain.jpg', '50% 85%'],
+  ['bottom', 'khaddar', 'Plain', 1, 'white', 2300, 20, 'trouser-white-plain.jpg', '50% 90%'],
+  ['bottom', 'karandi', 'Embroidered', 1, 'black', 2900, 10, 'trouser-black-embroidered.jpg', '50% 85%'],
 ]
 
 // Turn a compact row into a full product object the UI can use.
 function build(row, index) {
-  const [category, fabric, work, pieces, color, price, off] = row
+  const [category, fabric, work, pieces, color, price, off, photo, photoFocus] = row
   const f = fabricById[fabric]
   const isSuit = category !== 'shawl' && category !== 'bottom'
   const noun = category === 'shawl' ? 'Shawl' : category === 'bottom' ? 'Trouser' : `${pieces}-Piece`
@@ -203,6 +205,8 @@ function build(row, index) {
     sizes: stitched ? sizes.map((z) => z.size) : [], // only stitched pieces come in sizes
     parts,
     order: index, // keeps the "featured" sort stable
+    image: `/assets/products/${photo}`,
+    imageFocus: photoFocus ?? '50% 20%', // keep the face and neckline in view
   }
 }
 

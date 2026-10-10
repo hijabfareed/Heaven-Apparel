@@ -3,7 +3,7 @@
 // Reusable component = one place to change how every product looks.
 
 import { Link } from 'react-router-dom'
-import FabricSwatch from './FabricSwatch'
+import ProductImage from './ProductImage'
 import { useStore } from '../context/StoreContext'
 import { fabricById, categoryLabel } from '../data/products'
 import { rs } from '../utils/format'
@@ -17,7 +17,7 @@ export default function ProductCard({ product }) {
     <article className="pcard">
       <div className="pcard-media">
         <Link to={url} aria-label={`View ${product.name} in ${product.colorName}`}>
-          <FabricSwatch product={product} />
+          <ProductImage product={product} />
         </Link>
 
         {/* Sale tag is a sewn-on label shape; "New" is a quiet text tag */}
