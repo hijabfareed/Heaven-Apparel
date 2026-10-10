@@ -26,6 +26,7 @@
   --sale: #9f2a2a; /* deep garnet, used ONLY for sale and errors */
 
   --font-display: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  --font-script: 'Pinyon Script', 'Snell Roundhand', cursive;
   --font-body: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --radius: 0px;
@@ -301,6 +302,28 @@ s {
   backdrop-filter: saturate(140%) blur(10px);
   border-bottom: 1px solid var(--line);
 }
+/* Home page: the header floats over the slideshow, see-through until scroll */
+.site-header.is-home {
+  position: fixed;
+  left: 0;
+  right: 0;
+  transition: background 0.35s, border-color 0.35s, color 0.35s;
+}
+.site-header.is-clear {
+  background: transparent;
+  backdrop-filter: none;
+  border-bottom-color: rgba(255, 255, 255, 0.22);
+  color: var(--chalk);
+}
+.site-header.is-clear .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.site-header.is-clear .nav-list > li > a::after {
+  background: var(--chalk);
+}
+.site-header.is-clear .nav-sale {
+  color: #ffb4a8;
+}
 .announce {
   margin: 0;
   padding: 9px var(--gutter);
@@ -520,152 +543,174 @@ s {
   }
 }
 
-/* ---------- 6. Home hero: a fashion-house campaign screen ---------- */
+/* ---------- 6. Home hero: full-screen photo slideshow ---------- */
 .hero {
   position: relative;
+  height: max(560px, 100svh);
   overflow: hidden;
-  background:
-    radial-gradient(60% 70% at 78% 40%, rgba(201, 169, 110, 0.16), transparent 70%),
-    radial-gradient(50% 60% at 10% 100%, rgba(122, 31, 51, 0.22), transparent 70%),
-    var(--noir);
+  background: var(--noir);
   color: var(--chalk);
 }
-.hero-grid {
-  display: grid;
-  align-items: center;
-  gap: 3rem;
-  min-height: min(calc(100svh - 110px), 820px);
-  padding-block: clamp(3rem, 7vw, 5.5rem);
-}
-.hero .eyebrow {
-  color: var(--gold);
-}
-.hero h1 {
-  font-size: clamp(2.9rem, 6.2vw, 5.6rem);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.015em;
-  max-width: 13ch;
-  margin: 0 0 1.5rem;
-}
-.hero h1 em {
-  font-style: italic;
-  color: var(--gold);
-}
-.hero-lede {
-  max-width: 44ch;
-  margin: 0 0 2.25rem;
-  font-size: 1.08rem;
-  font-weight: 300;
-  color: rgba(255, 255, 255, 0.76);
-}
-.hero-cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.hero-trust {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 28px;
-  margin-top: 2.75rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.62);
-}
-.hero-trust li {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-.hero-trust li::before {
-  content: '';
-  width: 5px;
-  height: 5px;
-  transform: rotate(45deg);
-  background: var(--gold);
-}
-
-/* The art: two arched frames of cloth, a rotating seal and a caption */
-.hero-art {
-  position: relative;
-  justify-self: center;
-  width: min(100%, 520px);
-  aspect-ratio: 5 / 6;
-}
-.arch {
-  position: absolute;
-  overflow: hidden;
-  border-radius: 999px 999px 0 0;
-  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.45);
-}
-/* A fine gold line inset inside each arch, like a frame mount */
-.arch::after {
-  content: '';
-  position: absolute;
-  inset: 10px;
-  border: 1px solid rgba(232, 210, 160, 0.55);
-  border-radius: inherit;
-  pointer-events: none;
-}
-.arch .swatch {
+.hero-slide {
   position: absolute;
   inset: 0;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.2s ease, visibility 0s 1.2s;
 }
-.arch-main {
-  right: 0;
-  top: 0;
-  width: 68%;
-  height: 90%;
+.hero-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
 }
-.arch-side {
-  left: 0;
-  bottom: 0;
-  width: 44%;
-  height: 58%;
-  border: 6px solid var(--noir);
-}
-.seal {
+.hero-img {
   position: absolute;
-  left: 14%;
-  top: 8%;
-  width: clamp(92px, 12vw, 128px);
-  fill: var(--gold);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
-.seal text {
-  font: 500 9.6px var(--font-body);
-  letter-spacing: 0.1em;
-}
-.hero-caption {
+/* Shade the side the text sits on, plus the top (for the header) */
+.hero-slide::before {
+  content: '';
   position: absolute;
-  right: 0;
-  top: calc(90% + 14px);
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent 26%),
+    linear-gradient(var(--shade-dir, to right), rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.15) 50%, transparent 75%);
+  pointer-events: none;
+}
+.hero-slide-right::before {
+  --shade-dir: to left;
+}
+/* Thin rounded frame inset from the edges, like a campaign poster */
+.hero-slide::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: clamp(132px, 18vh, 150px) clamp(16px, 3vw, 40px) clamp(28px, 5vh, 48px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 28px;
+  pointer-events: none;
+}
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 640px);
+  margin-inline: clamp(36px, 8vw, 140px);
+  padding-top: 90px;
+  text-align: center;
+}
+.hero-slide-right .hero-copy {
+  margin-left: auto;
+}
+.hero-title {
   margin: 0;
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
+  font: 400 clamp(3.2rem, 7vw, 6.4rem) / 1.1 var(--font-script);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+}
+@media (min-width: 720px) {
+  .hero-title {
+    white-space: nowrap;
+  }
+}
+.hero-sub {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 0.4rem 0 1.4rem;
+  font-size: clamp(0.7rem, 1.2vw, 0.85rem);
+  letter-spacing: 0.4em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.6);
 }
-.hero-caption span {
-  color: var(--gold);
-  margin-right: 8px;
+.hero-sub::before,
+.hero-sub::after {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.7);
 }
-@media (min-width: 900px) {
-  .hero-grid {
-    grid-template-columns: 1.1fr 1fr;
-    gap: 4rem;
+.hero-shop {
+  display: inline-block;
+  font: 300 clamp(2.6rem, 6vw, 5rem) / 1 var(--font-body);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--chalk);
+  padding-bottom: 6px;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.5s var(--ease);
+}
+.hero-shop:hover,
+.hero-shop:focus-visible {
+  background-size: 100% 1px;
+}
+.hero-arrow {
+  position: absolute;
+  z-index: 3;
+  top: 55%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.15);
+  color: var(--chalk);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.3s, background 0.3s;
+}
+.hero:hover .hero-arrow,
+.hero-arrow:focus-visible {
+  opacity: 1;
+}
+.hero-arrow:hover {
+  background: rgba(0, 0, 0, 0.4);
+}
+.hero-prev {
+  left: clamp(24px, 4vw, 60px);
+}
+.hero-next {
+  right: clamp(24px, 4vw, 60px);
+}
+.hero-dots {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: clamp(44px, 7vh, 64px);
+  display: flex;
+  gap: 10px;
+  transform: translateX(-50%);
+}
+.hero-dots button {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 1px solid var(--chalk);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: width 0.3s, background 0.3s, border-radius 0.3s;
+}
+.hero-dots button.is-active {
+  width: 28px;
+  border-radius: 5px;
+  background: var(--chalk);
+}
+/* Slow zoom on the visible photo, and the words rise in with each slide */
+@keyframes kenburns {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
   }
 }
-@media (max-width: 899px) {
-  .hero-art {
-    width: min(100%, 420px);
-  }
-}
-
-/* Entrance: copy rises in, arches open from the bottom, the seal turns slowly */
 @keyframes rise {
   from {
     opacity: 0;
@@ -676,35 +721,50 @@ s {
     transform: none;
   }
 }
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
+@media (prefers-reduced-motion: no-preference) {
+  .hero-slide.is-active .hero-img {
+    animation: kenburns 7s ease-out both;
+  }
+  .hero-slide.is-active .hero-copy > * {
+    animation: rise 1s var(--ease) both;
+  }
+  .hero-slide.is-active .hero-sub {
+    animation-delay: 0.15s;
+  }
+  .hero-slide.is-active .hero-shop {
+    animation-delay: 0.3s;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .hero-copy > * {
-    animation: rise 0.9s var(--ease) both;
+/* Phones: the text drops to the bottom, under the model's face */
+@media (max-width: 719px) {
+  .hero-slide {
+    align-items: flex-end;
   }
-  .hero-copy > :nth-child(2) {
-    animation-delay: 0.08s;
+  .hero-slide::before {
+    background:
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.45), transparent 25%),
+      linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent 55%);
   }
-  .hero-copy > :nth-child(3) {
-    animation-delay: 0.16s;
+  .hero-slide::after {
+    inset: 120px 14px 22px;
+    border-radius: 20px;
   }
-  .hero-copy > :nth-child(4) {
-    animation-delay: 0.24s;
+  .hero-copy,
+  .hero-slide-right .hero-copy {
+    margin: 0 auto 110px;
+    padding: 0 24px;
   }
-  .hero-copy > :nth-child(5) {
-    animation-delay: 0.32s;
+  .hero-arrow {
+    display: none;
   }
-  .arch {
-    animation: unroll 1.2s var(--ease) both;
+  .hero-sub {
+    gap: 10px;
+    letter-spacing: 0.24em;
+    white-space: nowrap;
   }
-  .arch-side {
-    animation-delay: 0.25s;
-  }
-  .seal {
-    animation: spin 26s linear infinite;
+  .hero-sub::before,
+  .hero-sub::after {
+    width: 24px;
   }
 }
 

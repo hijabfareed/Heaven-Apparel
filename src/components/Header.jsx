@@ -20,8 +20,20 @@ export default function Header() {
     setSearchOpen(false)
   }, [location.pathname, location.search])
 
+  // On the home page the header floats over the photo slideshow and stays
+  // see-through until the visitor scrolls (or opens the menu or search).
+  const isHome = location.pathname === '/'
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+  const clear = isHome && !scrolled && !menuOpen && !searchOpen
+
   return (
-    <header className="site-header">
+    <header className={`site-header ${isHome ? 'is-home' : ''} ${clear ? 'is-clear' : ''}`}>
       <p className="announce">
         Free delivery on orders above {rs(shipping.freeOver)}. Cash on delivery across Pakistan.
       </p>

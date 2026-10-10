@@ -65,7 +65,45 @@ export const nav = [
   },
 ]
 
-// The five bolts in the home page hero. `swatch` is a tiny fake product
+// Slides in the home page hero. `photo` is an Unsplash photo id (free to use
+// under the Unsplash licence); replace them with the brand's own campaign shots.
+// `align` puts the text on the left or right, away from the model.
+// `focus` is the part of the photo to keep in view when a phone crops it.
+// Photos: bridal by Naeem Ad, the other two by Muneeb Malhotra, on unsplash.com.
+export const heroSlides = [
+  {
+    id: 'formal',
+    photo: 'photo-1750164871195-e7d59d2ebd98',
+    alt: 'A bride in a red and gold embroidered bridal outfit at sunset',
+    focus: '35% 30%',
+    title: 'Noor-e-Shaam',
+    sub: 'Bridal & Formals',
+    to: '/shop?cat=formal',
+    align: 'right',
+  },
+  {
+    id: 'unstitched',
+    photo: 'photo-1773439878067-4cdadc0b1124',
+    alt: 'A woman in a royal blue embroidered suit with a beige shawl',
+    focus: '62% 30%',
+    title: 'Winter Tales',
+    sub: 'Embroidered unstitched',
+    to: '/shop?cat=unstitched',
+    align: 'left',
+  },
+  {
+    id: 'pret',
+    photo: 'photo-1773439878124-62c684385ab4',
+    alt: 'A woman in a magenta embroidered kurta with a matching dupatta',
+    focus: '57% 30%',
+    title: 'Gulnaar',
+    sub: 'Ready to wear',
+    to: '/shop?cat=pret',
+    align: 'left',
+  },
+]
+
+// The five bolts in the home page collections section. `swatch` is a tiny fake product
 // that tells the fabric drawing which colour and print to use.
 export const bolts = [
   {
