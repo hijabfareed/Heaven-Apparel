@@ -599,8 +599,8 @@ s {
 .hero-copy {
   position: relative;
   z-index: 2;
-  width: min(100%, 640px);
-  margin-inline: clamp(36px, 8vw, 140px);
+  width: min(100%, 520px);
+  margin-inline: clamp(36px, 6vw, 110px);
   padding-top: 90px;
   text-align: center;
 }
@@ -609,7 +609,7 @@ s {
 }
 .hero-title {
   margin: 0;
-  font: 400 clamp(3.2rem, 7vw, 6.4rem) / 1.1 var(--font-script);
+  font: 400 clamp(3.2rem, 6vw, 5.6rem) / 1.1 var(--font-script);
   text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
 }
 @media (min-width: 720px) {

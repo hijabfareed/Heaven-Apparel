@@ -35,6 +35,6 @@ products/shawl-black-embroidered.jpg photo-1762344351870-65e3b1f2ea36 Zulfugar K
 products/trouser-black-plain.jpg photo-1704119142483-1269733bcedb Muneeb Malhotra
 products/trouser-white-plain.jpg photo-1733209590486-4ed0bfcbc52a Shireen Lakdawala
 products/trouser-black-embroidered.jpg photo-1773439878258-3c5fa24afa75 Muneeb Malhotra
-hero/formal-green.jpg pexels-19956431 Muneeb Malhotra (Pexels)
-hero/lawn-aqua.jpg pexels-36104905 Muneeb Malhotra (Pexels)
-hero/pret-red.jpg pexels-33210505 Muneeb Malhotra (Pexels)
+hero/bridal-red.jpg pexels-36308142 Gaurav Vishwakarma (Pexels)
+hero/formal-green-wall.jpg pexels-31750721 Nurul Sheikh (Pexels)
+hero/red-autumn.jpg pexels-13155751 Gursher Gill (Pexels)
