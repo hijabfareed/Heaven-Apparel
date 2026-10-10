@@ -165,7 +165,7 @@ export default function FabricSwatch({ product, variant = 'kit', label }) {
         </pattern>
 
         <filter id={shadow} x="-10%" y="-10%" width="125%" height="125%">
-          <feDropShadow dx="1" dy="3" stdDeviation="3" floodColor="#141A33" floodOpacity=".28" />
+          <feDropShadow dx="1" dy="3" stdDeviation="3" floodColor="#141210" floodOpacity=".28" />
         </filter>
       </defs>
 

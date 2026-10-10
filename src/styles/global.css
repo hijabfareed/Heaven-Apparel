@@ -2,31 +2,35 @@
    HEAVEN APPAREL: global stylesheet
    Organised top to bottom: tokens, base, layout, components, pages.
 
-   DESIGN IDEA: this is a cloth shop, so the visual language comes from sewing.
-   - Dashed lines ("stitching") separate things that belong together.
-   - Sale labels are sewn-on ribbons and hanging price tags.
-   - Colour comes from the dye shop: indigo, zari (gold thread), pomegranate.
+   DESIGN IDEA: a quiet luxury fashion house, in the spirit of international
+   fashion sites. Ivory paper, near-black ink and one accent: champagne gold.
+   - Display type is a high-contrast serif; labels and buttons are small,
+     uppercase and widely spaced.
+   - Square corners and 1px hairlines everywhere; nothing rounded or loud.
+   - Colour comes from the cloth itself (the fabric drawings), not the chrome.
    ===================================================================== */
 
 /* ---------- 1. Design tokens (change these and the whole site follows) ---------- */
 :root {
-  --indigo: #18214a; /* deep indigo ink: header, footer, primary buttons */
-  --indigo-2: #2a3768; /* hover state of indigo */
-  --zari: #c8963e; /* gold thread: accents on dark backgrounds */
-  --zari-deep: #8e6417; /* gold dark enough to read as TEXT on light backgrounds */
-  --mist: #eef0f6; /* pale indigo tint: image backdrops, panels */
-  --paper: #fafafc; /* page background */
+  --primary: #1c1917; /* near-black: buttons, active states */
+  --primary-2: #3a332d; /* hover state of primary */
+  --noir: #141210; /* the darkest surface: hero, sale band, footer */
+  --gold: #c9a96e; /* champagne gold: accents on dark backgrounds */
+  --gold-deep: #8a6a33; /* gold dark enough to read as TEXT on light backgrounds */
+  --tint: #efe9e1; /* warm sand: image backdrops, panels */
+  --paper: #faf7f2; /* ivory page background */
   --chalk: #ffffff;
-  --ink: #141a33; /* body text */
-  --muted: #565e80; /* secondary text */
-  --line: #d9ddea; /* hairlines */
-  --pomegranate: #b3263e; /* used ONLY for sale and errors */
+  --ink: #1c1917; /* body text */
+  --muted: #6b625a; /* secondary text */
+  --line: #e4ddd3; /* hairlines */
+  --sale: #9f2a2a; /* deep garnet, used ONLY for sale and errors */
 
-  --font-display: 'Gloock', 'Iowan Old Style', Georgia, serif;
-  --font-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --radius: 6px;
-  --gutter: clamp(16px, 4vw, 40px);
+  --radius: 0px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 /* ---------- 2. Base ---------- */
@@ -45,26 +49,28 @@ body {
   margin: 0;
   font-family: var(--font-body);
   font-size: 1rem;
-  line-height: 1.6;
+  font-weight: 400;
+  line-height: 1.65;
   color: var(--ink);
   background: var(--paper);
+  -webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 400;
-  line-height: 1.12;
-  letter-spacing: -0.01em;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.005em;
   margin: 0 0 0.5em;
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(2rem, 4.6vw, 3.2rem);
+  font-size: clamp(2.3rem, 5vw, 3.6rem);
 }
 h2 {
-  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  font-size: clamp(1.9rem, 3.4vw, 2.8rem);
 }
 p {
   margin: 0 0 1em;
@@ -87,7 +93,7 @@ s {
 
 /* Visible keyboard focus everywhere (never remove outlines without a replacement) */
 :focus-visible {
-  outline: 3px solid var(--indigo-2);
+  outline: 3px solid var(--primary-2);
   outline-offset: 2px;
 }
 .site-footer :focus-visible,
@@ -122,6 +128,24 @@ s {
 }
 .small {
   font-size: 0.875rem;
+}
+
+/* Small uppercase label: eyebrows above headings, nav links, buttons */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 1rem;
+  font: 500 0.74rem/1.2 var(--font-body);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+.eyebrow::before {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: currentColor;
 }
 
 /* ---------- 3. Layout helpers ---------- */
@@ -164,47 +188,61 @@ s {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 12px 22px;
-  font: 600 0.95rem/1 var(--font-body);
+  padding: 15px 28px;
+  font: 500 0.76rem/1 var(--font-body);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   color: var(--chalk);
-  background: var(--indigo);
-  border: 1.5px solid var(--indigo);
+  background: var(--primary);
+  border: 1px solid var(--primary);
   border-radius: var(--radius);
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
 }
 .btn:hover {
-  background: var(--indigo-2);
-  border-color: var(--indigo-2);
+  background: var(--primary-2);
+  border-color: var(--primary-2);
 }
 .btn-small {
-  padding: 9px 14px;
-  font-size: 0.85rem;
+  padding: 11px 16px;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
 }
 .btn-lg {
-  padding: 15px 28px;
-  font-size: 1rem;
+  padding: 18px 36px;
+  font-size: 0.78rem;
 }
 .btn-block {
   width: 100%;
 }
 .btn-ghost {
   background: transparent;
-  color: var(--indigo);
+  color: var(--primary);
 }
 .btn-ghost:hover {
-  background: var(--mist);
-  color: var(--indigo);
+  background: var(--tint);
+  color: var(--primary);
 }
 .btn-gold {
-  background: var(--zari);
-  border-color: var(--zari);
-  color: var(--indigo);
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--noir);
 }
 .btn-gold:hover {
-  background: #d8a752;
-  border-color: #d8a752;
+  background: #dcc08a;
+  border-color: #dcc08a;
+}
+/* Outline button for dark backgrounds (hero, sale band) */
+.btn-light {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.55);
+  color: var(--chalk);
+}
+.btn-light:hover {
+  background: var(--chalk);
+  border-color: var(--chalk);
+  color: var(--noir);
 }
 
 .link-btn {
@@ -212,14 +250,15 @@ s {
   border: 0;
   padding: 0;
   font: inherit;
-  font-weight: 600;
-  color: var(--indigo);
+  font-weight: 500;
+  color: var(--primary);
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
   cursor: pointer;
 }
 .link-btn:hover {
-  color: var(--zari-deep);
+  color: var(--gold-deep);
 }
 
 .icon-btn {
@@ -235,7 +274,7 @@ s {
   position: relative;
 }
 .icon-btn:hover {
-  background: var(--mist);
+  background: var(--tint);
 }
 .badge-wrap .badge {
   position: absolute;
@@ -245,7 +284,7 @@ s {
   height: 18px;
   padding: 0 5px;
   border-radius: 9px;
-  background: var(--indigo);
+  background: var(--gold-deep);
   color: var(--chalk);
   font-size: 0.7rem;
   font-weight: 600;
@@ -258,15 +297,18 @@ s {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: var(--paper);
-  border-bottom: 1.5px dashed var(--line);
+  background: rgba(250, 247, 242, 0.94);
+  backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid var(--line);
 }
 .announce {
   margin: 0;
-  padding: 8px var(--gutter);
-  background: var(--indigo);
-  color: var(--chalk);
-  font-size: 0.82rem;
+  padding: 9px var(--gutter);
+  background: var(--noir);
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
   text-align: center;
 }
 .header-row {
@@ -274,7 +316,7 @@ s {
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 8px 24px;
-  min-height: 64px;
+  min-height: 72px;
 }
 .menu-btn {
   display: inline-grid;
@@ -286,18 +328,20 @@ s {
   grid-row: 1;
   justify-self: center;
   font-family: var(--font-display);
-  font-size: 1.7rem;
+  font-size: 1.55rem;
+  font-weight: 500;
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
   text-decoration: none;
-  padding-bottom: 3px;
-  border-bottom: 2px dashed var(--zari); /* the "stitch" under the wordmark */
+  white-space: nowrap;
 }
 /* "Heaven Apparel" is two words, so it gets a smaller size on narrow phones
    to leave room for the menu button and the three icons beside it */
 @media (max-width: 420px) {
   .brand {
-    font-size: clamp(1rem, 4.6vw, 1.3rem);
+    font-size: clamp(0.9rem, 4.2vw, 1.15rem);
+    letter-spacing: 0.14em;
     white-space: nowrap; /* never wrap the wordmark onto two lines */
   }
   .header-row {
@@ -329,7 +373,10 @@ s {
   display: block;
   padding: 10px 4px;
   text-decoration: none;
+  font-size: 0.78rem;
   font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 .subnav {
   padding-left: 16px;
@@ -338,15 +385,18 @@ s {
   font-weight: 400;
   color: var(--muted);
   padding: 6px 4px;
+  font-size: 0.9rem;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .nav-sale {
-  color: var(--pomegranate);
+  color: var(--sale);
   font-weight: 600;
 }
 
 /* Search panel */
 .search-panel {
-  border-top: 1.5px dashed var(--line);
+  border-top: 1px solid var(--line);
   background: var(--chalk);
   padding-block: 14px 18px;
 }
@@ -360,7 +410,7 @@ s {
   min-width: 0;
   padding: 12px 14px;
   font: inherit;
-  border: 1.5px solid var(--line);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--paper);
 }
@@ -381,7 +431,7 @@ s {
   text-decoration: none;
 }
 .search-results a:hover {
-  background: var(--mist);
+  background: var(--tint);
 }
 .search-thumb {
   width: 44px;
@@ -389,7 +439,7 @@ s {
   flex: none;
   border-radius: 4px;
   overflow: hidden;
-  background: var(--mist);
+  background: var(--tint);
 }
 
 /* Desktop navigation */
@@ -419,7 +469,24 @@ s {
     position: relative;
   }
   .nav-list a {
-    padding: 22px 12px;
+    position: relative;
+    padding: 28px 14px;
+  }
+  /* A thin gold rule draws in under the hovered top-level link */
+  .nav-list > li > a::after {
+    content: '';
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 20px;
+    height: 1px;
+    background: var(--gold-deep);
+    transform: scaleX(0);
+    transition: transform 0.3s var(--ease);
+  }
+  .nav-list > li:hover > a::after,
+  .nav-list > li > a:focus-visible::after {
+    transform: scaleX(1);
   }
   .subnav {
     position: absolute;
@@ -430,7 +497,7 @@ s {
     background: var(--chalk);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    box-shadow: 0 10px 24px rgba(20, 26, 51, 0.1);
+    box-shadow: 0 18px 40px rgba(23, 20, 17, 0.08);
     opacity: 0;
     visibility: hidden;
     transform: translateY(-4px);
@@ -449,36 +516,259 @@ s {
     color: var(--ink);
   }
   .subnav a:hover {
-    background: var(--mist);
+    background: var(--tint);
   }
 }
 
-/* ---------- 6. Home hero: the bolts of cloth ---------- */
+/* ---------- 6. Home hero: a fashion-house campaign screen ---------- */
 .hero {
-  padding-top: clamp(2rem, 5vw, 4rem);
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 70% at 78% 40%, rgba(201, 169, 110, 0.16), transparent 70%),
+    radial-gradient(50% 60% at 10% 100%, rgba(122, 31, 51, 0.22), transparent 70%),
+    var(--noir);
+  color: var(--chalk);
 }
-.hero-text {
+.hero-grid {
   display: grid;
-  gap: 1rem;
-  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: center;
+  gap: 3rem;
+  min-height: min(calc(100svh - 110px), 820px);
+  padding-block: clamp(3rem, 7vw, 5.5rem);
 }
-.hero-text h1 {
-  font-size: clamp(2.5rem, 7vw, 5.6rem);
-  line-height: 1.02;
-  max-width: 14ch;
+.hero .eyebrow {
+  color: var(--gold);
+}
+.hero h1 {
+  font-size: clamp(2.9rem, 6.2vw, 5.6rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  max-width: 13ch;
+  margin: 0 0 1.5rem;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--gold);
+}
+.hero-lede {
+  max-width: 44ch;
+  margin: 0 0 2.25rem;
+  font-size: 1.08rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.76);
+}
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.hero-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin-top: 2.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+}
+.hero-trust li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-trust li::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: var(--gold);
+}
+
+/* The art: two arched frames of cloth, a rotating seal and a caption */
+.hero-art {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 520px);
+  aspect-ratio: 5 / 6;
+}
+.arch {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 999px 999px 0 0;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.45);
+}
+/* A fine gold line inset inside each arch, like a frame mount */
+.arch::after {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(232, 210, 160, 0.55);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.arch .swatch {
+  position: absolute;
+  inset: 0;
+}
+.arch-main {
+  right: 0;
+  top: 0;
+  width: 68%;
+  height: 90%;
+}
+.arch-side {
+  left: 0;
+  bottom: 0;
+  width: 44%;
+  height: 58%;
+  border: 6px solid var(--noir);
+}
+.seal {
+  position: absolute;
+  left: 14%;
+  top: 8%;
+  width: clamp(92px, 12vw, 128px);
+  fill: var(--gold);
+}
+.seal text {
+  font: 500 9.6px var(--font-body);
+  letter-spacing: 0.1em;
+}
+.hero-caption {
+  position: absolute;
+  right: 0;
+  top: calc(90% + 14px);
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+.hero-caption span {
+  color: var(--gold);
+  margin-right: 8px;
+}
+@media (min-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 4rem;
+  }
+}
+@media (max-width: 899px) {
+  .hero-art {
+    width: min(100%, 420px);
+  }
+}
+
+/* Entrance: copy rises in, arches open from the bottom, the seal turns slowly */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > * {
+    animation: rise 0.9s var(--ease) both;
+  }
+  .hero-copy > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .hero-copy > :nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  .hero-copy > :nth-child(4) {
+    animation-delay: 0.24s;
+  }
+  .hero-copy > :nth-child(5) {
+    animation-delay: 0.32s;
+  }
+  .arch {
+    animation: unroll 1.2s var(--ease) both;
+  }
+  .arch-side {
+    animation-delay: 0.25s;
+  }
+  .seal {
+    animation: spin 26s linear infinite;
+  }
+}
+
+/* Marquee: the collection names scroll slowly across a thin band */
+.marquee {
+  overflow: hidden;
+  background: var(--tint);
+  border-bottom: 1px solid var(--line);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+.marquee-track span {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.25rem;
+  padding: 18px 0 18px 2.25rem;
+  font: italic 400 1.5rem/1 var(--font-display);
+  color: var(--primary);
+  white-space: nowrap;
+}
+.marquee-track span::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: var(--gold-deep);
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    animation: marquee 40s linear infinite;
+  }
+}
+
+/* Centred heading block used above home sections */
+.section-intro {
+  text-align: center;
+  margin-bottom: clamp(1.75rem, 3vw, 2.75rem);
+}
+.section-intro h2 {
   margin: 0;
 }
-.hero-text p {
-  max-width: 50ch;
-  font-size: 1.1rem;
-  color: var(--muted);
-  margin: 0;
+.section-intro .eyebrow {
+  justify-content: center;
 }
+.section-intro .eyebrow::after {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+}
+
+/* ---------- Collections: the bolts of cloth ---------- */
 
 .bolts {
   display: flex;
-  gap: 6px;
-  height: clamp(380px, 64vh, 640px);
+  gap: 10px;
+  height: clamp(380px, 62vh, 600px);
   padding-inline: var(--gutter);
   max-width: 1600px;
   margin-inline: auto;
@@ -491,7 +781,7 @@ s {
   border-radius: var(--radius);
   text-decoration: none;
   color: var(--chalk);
-  background: var(--indigo);
+  background: var(--primary);
   transition: flex-grow 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .bolt.is-active {
@@ -508,7 +798,7 @@ s {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(20, 26, 51, 0.82), rgba(20, 26, 51, 0.1) 55%, transparent);
+  background: linear-gradient(to top, rgba(20, 18, 16, 0.85), rgba(20, 18, 16, 0.12) 55%, transparent);
   pointer-events: none;
 }
 .bolt-label {
@@ -523,7 +813,8 @@ s {
 }
 .bolt-title {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.6rem;
+  font-weight: 500;
   line-height: 1.1;
 }
 .bolt-line,
@@ -545,13 +836,15 @@ s {
 .bolt.is-active .bolt-cta {
   display: inline-block;
   justify-self: start;
-  margin-top: 6px;
-  padding: 10px 18px;
+  margin-top: 10px;
+  padding: 13px 22px;
   background: var(--chalk);
-  color: var(--indigo);
+  color: var(--noir);
   border-radius: var(--radius);
-  font-weight: 600;
-  font-size: 0.92rem;
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   animation: fade-in 0.5s 0.25s both;
 }
 .bolt.is-active .bolt-title {
@@ -612,8 +905,8 @@ s {
 /* ---------- 7. Product grid + card ---------- */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
-  gap: 32px 20px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: 44px 24px;
 }
 .grid-shop {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
@@ -634,7 +927,7 @@ s {
 .pcard-media {
   position: relative;
   aspect-ratio: 3 / 4;
-  background: var(--mist);
+  background: var(--tint);
   border-radius: var(--radius);
   overflow: hidden;
 }
@@ -649,10 +942,10 @@ s {
   height: 100%;
 }
 .pcard-media .swatch {
-  transition: transform 0.4s ease;
+  transition: transform 0.9s var(--ease);
 }
 .pcard-media:hover .swatch {
-  transform: scale(1.04);
+  transform: scale(1.06);
 }
 .pcard-body {
   /* flex column (not grid) so `margin-top: auto` on the button pins it to the
@@ -660,15 +953,15 @@ s {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding-top: 12px;
+  padding-top: 16px;
   flex: 1;
 }
 .pcard-name {
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
   letter-spacing: 0;
-  line-height: 1.35;
+  line-height: 1.2;
   margin: 0;
 }
 .pcard-name a {
@@ -678,8 +971,10 @@ s {
   text-decoration: underline;
 }
 .pcard-meta {
-  margin: 0;
-  font-size: 0.85rem;
+  margin: 2px 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--muted);
 }
 .price {
@@ -691,37 +986,44 @@ s {
   font-variant-numeric: tabular-nums;
 }
 .price-now {
-  font-weight: 600;
+  font-weight: 500;
 }
 .price-was {
   color: var(--muted);
   font-size: 0.9rem;
 }
 .pcard .btn {
-  justify-self: start;
+  align-self: start;
   margin-top: auto;
+  background: transparent;
+  color: var(--primary);
+}
+.pcard .btn:hover {
+  background: var(--primary);
+  color: var(--chalk);
 }
 
 /* Labels sewn onto the cloth */
 .tag {
   position: absolute;
   left: 0;
-  top: 14px;
-  font-size: 0.8rem;
-  font-weight: 600;
+  left: 12px;
+  top: 12px;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   line-height: 1;
 }
 .tag-sale {
-  padding: 7px 18px 7px 10px;
-  background: var(--pomegranate);
+  padding: 7px 10px;
+  background: var(--sale);
   color: var(--chalk);
-  clip-path: polygon(0 0, 100% 0, 88% 50%, 100% 100%, 0 100%); /* ribbon with a notched end */
 }
 .tag-new {
-  padding: 6px 10px;
+  padding: 7px 10px;
   background: var(--chalk);
-  color: var(--indigo);
-  border-radius: 0 4px 4px 0;
+  color: var(--primary);
 }
 .wish {
   position: absolute;
@@ -734,18 +1036,18 @@ s {
   border: 0;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.92);
-  color: var(--indigo);
+  color: var(--primary);
   cursor: pointer;
 }
 .wish.is-on,
 .wish-inline.is-on {
-  color: var(--pomegranate);
+  color: var(--sale);
 }
 
 /* ---------- 8. Fabric guide ---------- */
 .guide {
   background: var(--chalk);
-  border-block: 1.5px dashed var(--line);
+  border-block: 1px solid var(--line);
 }
 .guide-grid {
   display: grid;
@@ -762,29 +1064,31 @@ s {
   margin-bottom: 1rem;
 }
 .guide-tabs button {
-  padding: 10px 16px;
-  font: 500 0.95rem var(--font-body);
+  padding: 11px 18px;
+  font: 500 0.74rem var(--font-body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--ink);
   background: transparent;
-  border: 1.5px solid var(--line);
-  border-radius: 999px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   cursor: pointer;
 }
 .guide-tabs button:hover {
-  border-color: var(--indigo);
+  border-color: var(--primary);
 }
 .guide-tabs button.is-on {
-  background: var(--indigo);
-  border-color: var(--indigo);
+  background: var(--primary);
+  border-color: var(--primary);
   color: var(--chalk);
 }
 .guide-panel {
   padding: clamp(20px, 3vw, 32px);
-  background: var(--mist);
+  background: var(--tint);
   border-radius: var(--radius);
 }
 .guide-panel h3 {
-  font-size: 1.8rem;
+  font-size: 2.2rem;
 }
 .guide-feel {
   max-width: 52ch;
@@ -808,11 +1112,11 @@ s {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  border: 1.5px solid var(--zari-deep);
+  border: 1px solid var(--gold-deep);
 }
 .warmth-dots i.on {
-  background: var(--zari);
-  border-color: var(--zari-deep);
+  background: var(--gold);
+  border-color: var(--gold-deep);
 }
 .guide-facts {
   display: grid;
@@ -824,7 +1128,7 @@ s {
   grid-template-columns: 110px 1fr;
   gap: 12px;
   padding: 10px 0;
-  border-bottom: 1.5px dashed var(--line);
+  border-bottom: 1px solid var(--line);
 }
 .guide-facts dt {
   font-weight: 600;
@@ -842,8 +1146,11 @@ s {
 
 /* ---------- 9. Sale tags ---------- */
 .sale {
-  background: var(--indigo);
+  background: var(--noir);
   color: var(--chalk);
+}
+.sale h2 {
+  font-weight: 400;
 }
 .tags-row {
   display: flex;
@@ -857,9 +1164,9 @@ s {
   gap: 2px;
   min-width: 150px;
   padding: 30px 24px 16px;
-  background: var(--chalk);
-  color: var(--indigo);
-  border-radius: 8px;
+  background: var(--paper);
+  color: var(--noir);
+  border-radius: 2px;
   text-decoration: none;
   transform-origin: 50% -34px; /* swings from where the string is tied */
   transform: rotate(var(--tilt));
@@ -874,7 +1181,7 @@ s {
   height: 12px;
   margin-left: -6px;
   border-radius: 50%;
-  background: var(--indigo);
+  background: var(--noir);
 }
 .pricetag::after {
   /* the string */
@@ -884,11 +1191,12 @@ s {
   left: 50%;
   width: 1.5px;
   height: 34px;
-  background: var(--zari);
+  background: var(--gold);
 }
 .pricetag-off {
   font-family: var(--font-display);
-  font-size: 1.9rem;
+  font-size: 2.1rem;
+  font-weight: 500;
   line-height: 1.1;
 }
 .pricetag-count {
@@ -911,7 +1219,13 @@ s {
   gap: 2rem;
 }
 .promises-grid h2 {
-  font-size: 1.4rem;
+  font-size: 1.7rem;
+}
+.promise-num {
+  display: block;
+  margin-bottom: 0.9rem;
+  font: italic 400 1.1rem var(--font-display);
+  color: var(--gold-deep);
 }
 .promises-grid p {
   color: var(--muted);
@@ -924,7 +1238,7 @@ s {
   }
   .promises-grid > div {
     padding-inline: 2rem;
-    border-left: 1.5px dashed var(--line);
+    border-left: 1px solid var(--line);
   }
   .promises-grid > div:first-child {
     padding-left: 0;
@@ -934,8 +1248,8 @@ s {
 
 /* ---------- 11. Footer ---------- */
 .site-footer {
-  background: var(--indigo);
-  color: rgba(255, 255, 255, 0.86);
+  background: var(--noir);
+  color: rgba(255, 255, 255, 0.72);
   padding-top: clamp(2.5rem, 6vw, 4.5rem);
 }
 .footer-grid {
@@ -944,11 +1258,12 @@ s {
 }
 .footer-h {
   font-family: var(--font-body);
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 0;
-  color: var(--chalk);
-  margin-bottom: 0.75rem;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.1rem;
 }
 .site-footer li {
   margin-bottom: 6px;
@@ -957,7 +1272,7 @@ s {
   text-decoration: none;
 }
 .site-footer a:hover {
-  color: var(--zari);
+  color: var(--gold);
   text-decoration: underline;
 }
 .footer-brand p {
@@ -971,7 +1286,7 @@ s {
 .footer-news input {
   padding: 12px 14px;
   font: inherit;
-  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: var(--radius);
   background: transparent;
   color: var(--chalk);
@@ -980,12 +1295,12 @@ s {
   color: rgba(255, 255, 255, 0.6);
 }
 .footer-legal {
-  margin: 0;
+  margin: 2.5rem auto 0; /* auto keeps the .container centring */
   padding-block: 28px 24px;
-  margin-top: 2.5rem;
-  border-top: 1.5px dashed rgba(255, 255, 255, 0.25);
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.7);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.55);
 }
 @media (min-width: 820px) {
   .footer-grid {
@@ -1018,7 +1333,7 @@ s {
   gap: 12px;
   padding-block: 16px;
   margin-block: 14px 8px;
-  border-block: 1.5px dashed var(--line);
+  border-block: 1px solid var(--line);
 }
 .sort {
   display: flex;
@@ -1030,7 +1345,7 @@ s {
 .sort select {
   padding: 9px 12px;
   font: inherit;
-  border: 1.5px solid var(--line);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--chalk);
 }
@@ -1050,7 +1365,7 @@ s {
   border: 0;
   padding: 0 0 16px;
   margin: 0 0 12px;
-  border-bottom: 1.5px dashed var(--line);
+  border-bottom: 1px solid var(--line);
   min-width: 0;
 }
 .filters legend {
@@ -1068,7 +1383,7 @@ s {
 }
 .filters input[type='radio'],
 .filters input[type='checkbox'] {
-  accent-color: var(--indigo);
+  accent-color: var(--primary);
   width: 17px;
   height: 17px;
 }
@@ -1082,7 +1397,7 @@ s {
   min-width: 0;
   padding: 9px 10px;
   font: inherit;
-  border: 1.5px solid var(--line);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
 }
 .check-row {
@@ -1132,7 +1447,7 @@ s {
 }
 .product-media {
   aspect-ratio: 4 / 5;
-  background: var(--mist);
+  background: var(--tint);
   border-radius: var(--radius);
   overflow: hidden;
 }
@@ -1141,7 +1456,7 @@ s {
   margin: 1rem 0 1.5rem;
 }
 .save {
-  color: var(--pomegranate);
+  color: var(--sale);
   font-size: 0.95rem;
   font-weight: 600;
 }
@@ -1150,10 +1465,10 @@ s {
   justify-content: space-between;
   gap: 16px;
   padding: 10px 0;
-  border-bottom: 1.5px dashed var(--line); /* like a seam between pieces */
+  border-bottom: 1px solid var(--line); /* like a seam between pieces */
 }
 .parts li:first-child {
-  border-top: 1.5px dashed var(--line);
+  border-top: 1px solid var(--line);
 }
 .buy-row {
   display: flex;
@@ -1165,7 +1480,7 @@ s {
 .stepper {
   display: inline-flex;
   align-items: center;
-  border: 1.5px solid var(--line);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--chalk);
 }
@@ -1178,7 +1493,7 @@ s {
   cursor: pointer;
 }
 .stepper button:hover {
-  background: var(--mist);
+  background: var(--tint);
 }
 .stepper span {
   min-width: 34px;
@@ -1190,10 +1505,10 @@ s {
 }
 .accordion details {
   padding: 14px 0;
-  border-top: 1.5px dashed var(--line);
+  border-top: 1px solid var(--line);
 }
 .accordion details:last-child {
-  border-bottom: 1.5px dashed var(--line);
+  border-bottom: 1px solid var(--line);
 }
 .accordion summary {
   cursor: pointer;
@@ -1220,7 +1535,7 @@ s {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: rgba(20, 26, 51, 0.5);
+  background: rgba(23, 20, 17, 0.5);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s;
@@ -1253,7 +1568,7 @@ s {
   align-items: center;
   justify-content: space-between;
   padding: 14px 20px;
-  border-bottom: 1.5px dashed var(--line);
+  border-bottom: 1px solid var(--line);
 }
 .drawer-head h2 {
   margin: 0;
@@ -1277,13 +1592,13 @@ s {
 }
 .shipbar-track {
   height: 6px;
-  background: var(--mist);
+  background: var(--tint);
   border-radius: 3px;
   overflow: hidden;
 }
 .shipbar-fill {
   height: 100%;
-  background: var(--zari);
+  background: var(--gold);
   transition: width 0.35s ease;
 }
 .drawer-lines {
@@ -1296,12 +1611,12 @@ s {
   grid-template-columns: 76px 1fr;
   gap: 14px;
   padding: 16px 0;
-  border-bottom: 1.5px dashed var(--line);
+  border-bottom: 1px solid var(--line);
 }
 .drawer-thumb {
   display: block;
   aspect-ratio: 3 / 4;
-  background: var(--mist);
+  background: var(--tint);
   border-radius: 4px;
   overflow: hidden;
 }
@@ -1329,7 +1644,7 @@ s {
 }
 .drawer-foot {
   padding: 16px 20px 20px;
-  border-top: 1.5px dashed var(--line);
+  border-top: 1px solid var(--line);
   background: var(--chalk);
 }
 .drawer-sub {
@@ -1364,28 +1679,28 @@ s {
 .field textarea {
   padding: 12px 14px;
   font: inherit;
-  border: 1.5px solid var(--line);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--chalk);
 }
 .field.has-error input {
-  border-color: var(--pomegranate);
+  border-color: var(--sale);
 }
 .error {
   margin: 0;
-  color: var(--pomegranate);
+  color: var(--sale);
   font-size: 0.88rem;
 }
 .pay-box {
   padding: 14px 16px;
-  border: 1.5px dashed var(--zari-deep);
+  border: 1px solid var(--gold-deep);
   border-radius: var(--radius);
   margin-bottom: 1.5rem;
 }
 .summary {
   align-self: start;
   padding: 24px;
-  background: var(--mist);
+  background: var(--tint);
   border-radius: var(--radius);
 }
 .summary .h-small {
@@ -1397,7 +1712,7 @@ s {
   gap: 12px;
   align-items: center;
   padding: 10px 0;
-  border-bottom: 1.5px dashed var(--line);
+  border-bottom: 1px solid var(--line);
 }
 .summary-thumb {
   display: block;
@@ -1416,7 +1731,7 @@ s {
   font-size: 1.15rem;
   font-weight: 600;
   padding-top: 12px;
-  border-top: 1.5px solid var(--ink);
+  border-top: 1px solid var(--ink);
 }
 .faq {
   margin-top: 4rem;
@@ -1451,8 +1766,10 @@ s {
 }
 .tab {
   flex: none;
-  padding: 12px 16px;
-  font: 500 0.95rem var(--font-body);
+  padding: 14px 18px;
+  font: 500 0.74rem var(--font-body);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--muted);
   background: none;
   border: 0;
@@ -1464,9 +1781,8 @@ s {
   color: var(--ink);
 }
 .tab[aria-selected='true'] {
-  color: var(--indigo);
-  border-bottom-color: var(--zari);
-  font-weight: 600;
+  color: var(--primary);
+  border-bottom-color: var(--primary);
 }
 
 /* ---------- Active filter chips and "show more" (shop) ---------- */
@@ -1482,14 +1798,14 @@ s {
   gap: 6px;
   padding: 6px 12px;
   font: 500 0.85rem var(--font-body);
-  color: var(--indigo);
-  background: var(--mist);
+  color: var(--primary);
+  background: var(--tint);
   border: 1px solid transparent;
   border-radius: 999px;
   cursor: pointer;
 }
 .chip:hover {
-  border-color: var(--indigo);
+  border-color: var(--primary);
 }
 .chip svg {
   flex: none;
@@ -1514,10 +1830,10 @@ s {
   background: var(--line);
 }
 .more-row progress::-webkit-progress-value {
-  background: var(--indigo);
+  background: var(--primary);
 }
 .more-row progress::-moz-progress-bar {
-  background: var(--indigo);
+  background: var(--primary);
 }
 
 /* ---------- Size chart dialog (product page) ---------- */
@@ -1528,10 +1844,10 @@ s {
   border-radius: var(--radius);
   color: var(--ink);
   background: var(--chalk);
-  box-shadow: 0 24px 60px rgba(20, 26, 51, 0.25);
+  box-shadow: 0 24px 60px rgba(23, 20, 17, 0.25);
 }
 .size-dialog::backdrop {
-  background: rgba(20, 26, 51, 0.45);
+  background: rgba(23, 20, 17, 0.45);
 }
 .size-dialog-inner {
   padding: clamp(20px, 4vw, 32px);
@@ -1564,7 +1880,7 @@ s {
 }
 .size-table thead th {
   font-weight: 600;
-  background: var(--mist);
+  background: var(--tint);
 }
 .size-picker {
   display: flex;
@@ -1596,16 +1912,16 @@ s {
   height: 44px;
   padding: 0 12px;
   font-weight: 600;
-  border: 1.5px solid var(--line);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
 }
 .size-picker input:checked + span {
   color: var(--chalk);
-  background: var(--indigo);
-  border-color: var(--indigo);
+  background: var(--primary);
+  border-color: var(--primary);
 }
 .size-picker input:focus-visible + span {
-  outline: 2px solid var(--zari-deep);
+  outline: 2px solid var(--gold-deep);
   outline-offset: 2px;
 }
 .size-picker .error {
