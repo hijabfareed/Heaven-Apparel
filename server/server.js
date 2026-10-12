@@ -6,15 +6,25 @@
 import app from './app.js';
 import { config } from './config/env.js';
 import { connectDB } from './config/db.js';
+import { seedDatabase } from './seed/seedRunner.js';
 
 const start = async () => {
   try {
     await connectDB();
+
+    // In-memory mode starts empty every time, so fill it automatically
+    if (config.useMemoryDb) await seedDatabase();
+
+    if (!process.env.JWT_SECRET) {
+      console.warn('JWT_SECRET is empty: using an insecure development secret. Set it in server/.env.');
+    }
+
     app.listen(config.port, () => {
       console.log(`Heaven Apparel API running on http://localhost:${config.port}`);
     });
-  } catch {
-    process.exit(1); // connectDB already printed what to fix
+  } catch (err) {
+    console.error('Server failed to start:', err.message);
+    process.exit(1);
   }
 };
 
