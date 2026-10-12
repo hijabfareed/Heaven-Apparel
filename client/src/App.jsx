@@ -10,9 +10,13 @@ import { CartProvider } from './context/CartContext.jsx';
 import Layout from './components/layout/Layout.jsx';
 import { ProtectedRoute, AdminRoute } from './components/layout/ProtectedRoute.jsx';
 import Container from './components/ui/Container.jsx';
+import Home from './pages/Home.jsx';
 import Login from './pages/Login.jsx';
 import Signup from './pages/Signup.jsx';
-import Home from './pages/Home.jsx';
+import ProductListing from './pages/ProductListing.jsx';
+import ProductDetail from './pages/ProductDetail.jsx';
+import InfoPage from './pages/InfoPage.jsx';
+import NotFound from './pages/NotFound.jsx';
 
 // Temporary page used until each real page is built on its day
 const Placeholder = ({ title }) => (
@@ -34,6 +38,13 @@ export default function App() {
                 <Route path="/login" element={<Login />} />
                 <Route path="/signup" element={<Signup />} />
 
+                {/* Catalogue */}
+                <Route path="/category/:slug" element={<ProductListing mode="category" />} />
+                <Route path="/collection/:slug" element={<ProductListing mode="collection" />} />
+                <Route path="/product/:slug" element={<ProductDetail />} />
+                <Route path="/info/:slug" element={<InfoPage />} />
+                <Route path="/wishlist" element={<Placeholder title="Wishlist" />} />
+
                 {/* Logged-in customers only */}
                 <Route element={<ProtectedRoute />}>
                   <Route path="/orders" element={<Placeholder title="My Orders" />} />
@@ -44,7 +55,7 @@ export default function App() {
                   <Route path="/admin" element={<Placeholder title="Admin" />} />
                 </Route>
 
-                <Route path="*" element={<Placeholder title="Page not found" />} />
+                <Route path="*" element={<NotFound />} />
               </Route>
             </Routes>
           </CartProvider>
