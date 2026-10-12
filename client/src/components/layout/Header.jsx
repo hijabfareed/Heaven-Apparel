@@ -5,9 +5,10 @@
 //   category navigation row (desktop)
 // Auth state is added on Day 5; the cart counter becomes live on Day 12.
 // ---------------------------------------------------------------------------
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { navLinks, brand } from '../../data/site.js';
+import { useAuth } from '../../context/AuthContext.jsx';
 import { useWishlist } from '../../context/WishlistContext.jsx';
 import { useCart } from '../../context/CartContext.jsx';
 import { formatPrice } from '../../utils/format.js';
@@ -35,9 +36,46 @@ function IconLink({ to, onClick, label, count, children }) {
   );
 }
 
-export default function Header({ user = null, onLogout = () => {} }) {
+// Account icon: link to /login for guests, small dropdown (orders, admin, logout) when signed in
+function AccountMenu({ user, isAdmin, onLogout }) {
+  // useState: dropdown open/closed
+  const [open, setOpen] = useState(false);
+  // useRef: points at the wrapper so we can detect clicks outside of it
+  const wrapRef = useRef(null);
+
+  // useEffect: close the dropdown when the user clicks anywhere else
+  useEffect(() => {
+    const onDocClick = (e) => wrapRef.current && !wrapRef.current.contains(e.target) && setOpen(false);
+    document.addEventListener('mousedown', onDocClick);
+    return () => document.removeEventListener('mousedown', onDocClick);
+  }, []);
+
+  if (!user) return <IconLink to="/login" label="Login"><UserIcon /></IconLink>;
+
+  return (
+    <div ref={wrapRef} className="relative">
+      <button onClick={() => setOpen((o) => !o)} aria-label="My account" className="flex items-center gap-2 p-2 hover:text-gold">
+        <UserIcon />
+        <span className="hidden max-w-[90px] truncate text-xs xl:inline">{user.name.split(' ')[0]}</span>
+      </button>
+      {open && (
+        <div className="absolute right-0 top-full z-10 w-48 border border-ivory-200 bg-white py-2 text-sm shadow-soft">
+          <p className="truncate px-4 py-2 text-xs text-ink-muted">{user.email}</p>
+          <Link to="/orders" onClick={() => setOpen(false)} className="block px-4 py-2 hover:bg-ivory-100">My orders</Link>
+          {isAdmin && <Link to="/admin" onClick={() => setOpen(false)} className="block px-4 py-2 hover:bg-ivory-100">Admin panel</Link>}
+          <button onClick={() => { setOpen(false); onLogout(); }} className="block w-full px-4 py-2 text-left text-sale hover:bg-ivory-100">
+            Logout
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function Header() {
   // useState: whether the mobile drawer is open
   const [menuOpen, setMenuOpen] = useState(false);
+  const { user, isAdmin, logout } = useAuth();
   const { count: wishlistCount } = useWishlist();
   const { itemCount, subtotal, openCart } = useCart();
 
@@ -71,7 +109,7 @@ export default function Header({ user = null, onLogout = () => {} }) {
           {/* Right: icons */}
           <div className="flex items-center justify-end gap-0.5 sm:gap-1">
             <div className="lg:hidden"><IconLink to="/search" label="Search"><SearchIcon /></IconLink></div>
-            <IconLink to={user ? '/orders' : '/login'} label={user ? 'My account' : 'Login'}><UserIcon /></IconLink>
+            <AccountMenu user={user} isAdmin={isAdmin} onLogout={logout} />
             <IconLink to="/wishlist" label="Wishlist" count={wishlistCount}><HeartIcon /></IconLink>
             <button
               onClick={openCart}
@@ -108,7 +146,7 @@ export default function Header({ user = null, onLogout = () => {} }) {
         </nav>
       </div>
 
-      <MobileDrawer open={menuOpen} onClose={closeMenu} user={user} onLogout={onLogout} />
+      <MobileDrawer open={menuOpen} onClose={closeMenu} user={user} onLogout={logout} />
     </header>
   );
 }
