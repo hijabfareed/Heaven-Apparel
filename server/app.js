@@ -1,0 +1,31 @@
+// ---------------------------------------------------------------------------
+// app.js
+// Builds the Express application (middleware + routes) WITHOUT starting it.
+// server.js starts it; the test script imports it directly.
+// ---------------------------------------------------------------------------
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import morgan from 'morgan';
+import { config } from './config/env.js';
+import { notFound, errorHandler } from './middleware/errorHandler.js';
+import healthRoutes from './routes/healthRoutes.js';
+
+const app = express();
+
+// Security headers (XSS protection, no sniffing, etc.)
+app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+// Only our frontend origin may call the API from a browser
+app.use(cors({ origin: config.clientUrl, credentials: true }));
+// Parse JSON bodies (limit stops huge payloads)
+app.use(express.json({ limit: '1mb' }));
+if (config.nodeEnv !== 'test') app.use(morgan('dev'));
+
+// ---- Routes ----
+app.use('/api/health', healthRoutes);
+
+// ---- Fallbacks (must be LAST) ----
+app.use(notFound);
+app.use(errorHandler);
+
+export default app;
