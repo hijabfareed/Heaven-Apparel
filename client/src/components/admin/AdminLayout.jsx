@@ -1,0 +1,67 @@
+// ---------------------------------------------------------------------------
+// AdminLayout.jsx
+// Frame for every /admin page: a sidebar (collapses into a top bar on small
+// screens) and the page content on the right (<Outlet />). It is rendered
+// INSIDE <AdminRoute>, so only admins ever see it.
+// ---------------------------------------------------------------------------
+import { NavLink, Link, Outlet } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext.jsx';
+
+const links = [
+  { to: '/admin', label: 'Dashboard', end: true },
+  { to: '/admin/products', label: 'Products' },
+  { to: '/admin/orders', label: 'Orders' },
+  { to: '/admin/categories', label: 'Categories' },
+];
+
+export default function AdminLayout() {
+  const { user, logout } = useAuth();
+
+  return (
+    <div className="min-h-screen bg-ivory-100 md:flex">
+      <aside className="bg-emerald text-ivory md:sticky md:top-0 md:h-screen md:w-60 md:shrink-0">
+        <div className="flex items-center justify-between px-5 py-4 md:block md:py-8">
+          <Link to="/admin" className="block">
+            <span className="block font-serif text-xl uppercase tracking-luxe">Heaven</span>
+            <span className="text-[10px] uppercase tracking-[0.4em] text-gold-400">Admin</span>
+          </Link>
+        </div>
+
+        <nav className="flex gap-1 overflow-x-auto px-3 pb-3 md:block md:space-y-1 md:px-3" aria-label="Admin">
+          {/* links.map: one sidebar link per admin section */}
+          {links.map((l) => (
+            <NavLink
+              key={l.to}
+              to={l.to}
+              end={l.end}
+              className={({ isActive }) =>
+                `block shrink-0 px-4 py-2.5 text-xs uppercase tracking-widest transition-colors ${
+                  isActive ? 'bg-ivory text-emerald' : 'text-ivory/80 hover:bg-emerald-600'
+                }`
+              }
+            >
+              {l.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="hidden border-t border-ivory/15 p-5 text-xs md:absolute md:bottom-0 md:block md:w-60">
+          <p className="truncate text-ivory/80">{user?.name}</p>
+          <div className="mt-3 flex gap-4 uppercase tracking-widest">
+            <Link to="/" className="text-gold-400 hover:text-white">View store</Link>
+            <button onClick={logout} className="hover:text-white">Logout</button>
+          </div>
+        </div>
+      </aside>
+
+      <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-10">
+        {/* Mobile-only account bar (sidebar footer is hidden on small screens) */}
+        <div className="mb-4 flex items-center justify-between text-xs uppercase tracking-widest md:hidden">
+          <Link to="/" className="text-emerald">View store</Link>
+          <button onClick={logout}>Logout</button>
+        </div>
+        <Outlet />
+      </main>
+    </div>
+  );
+}

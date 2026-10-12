@@ -3,6 +3,7 @@
 // Root component: wraps the app in its context providers and declares every
 // route. Three route groups:
 //   1. Public + customer pages inside the storefront <Layout>
+//   2. /admin pages inside <AdminRoute> (admins only) with <AdminLayout>
 //   3. everything else -> 404
 // ---------------------------------------------------------------------------
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
@@ -10,6 +11,8 @@ import { AuthProvider } from './context/AuthContext.jsx';
 import { WishlistProvider } from './context/WishlistContext.jsx';
 import { CartProvider } from './context/CartContext.jsx';
 import Layout from './components/layout/Layout.jsx';
+import { ProtectedRoute, AdminRoute } from './components/layout/ProtectedRoute.jsx';
+import AdminLayout from './components/admin/AdminLayout.jsx';
 import Container from './components/ui/Container.jsx';
 import Home from './pages/Home.jsx';
 import Login from './pages/Login.jsx';
@@ -22,6 +25,8 @@ import Checkout from './pages/Checkout.jsx';
 import OrderConfirmation from './pages/OrderConfirmation.jsx';
 import Orders from './pages/Orders.jsx';
 import OrderDetail from './pages/OrderDetail.jsx';
+import Dashboard from './pages/admin/Dashboard.jsx';
+import AdminPlaceholder from './pages/admin/AdminPlaceholder.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 // Placeholder for features scheduled for later days (wishlist page = Day 21)
@@ -64,6 +69,15 @@ export default function App() {
                 <Route path="*" element={<NotFound />} />
               </Route>
 
+              {/* Admins only: own layout (sidebar), no storefront header/footer */}
+              <Route element={<AdminRoute />}>
+                <Route path="/admin" element={<AdminLayout />}>
+                  <Route index element={<Dashboard />} />
+                  <Route path="products" element={<AdminPlaceholder title="Products" day="Day 18" />} />
+                  <Route path="orders" element={<AdminPlaceholder title="Orders" day="Day 19" />} />
+                  <Route path="categories" element={<AdminPlaceholder title="Categories" day="Day 20" />} />
+                </Route>
+              </Route>
             </Routes>
           </CartProvider>
         </WishlistProvider>
