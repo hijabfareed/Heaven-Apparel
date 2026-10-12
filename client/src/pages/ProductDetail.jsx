@@ -80,16 +80,19 @@ export default function ProductDetail() {
   const wished = has(product._id);
 
   const onAdd = async () => {
-    if (needsSize && !size) return setMessage('Please select a size');
+    if (needsSize && !size) {
+      setMessage('Please select a size');
+      return;
+    }
     setMessage('');
-    try {
-      await addItem(product, { size, color, quantity });
+    // addItem never throws: it resolves to { ok, message }
+    const result = await addItem(product, { size, color, quantity });
+    if (result.ok) {
       setJustAdded(true);
       setTimeout(() => setJustAdded(false), 2000);
-    } catch (err) {
-      setMessage(err?.response?.data?.message || 'Could not add to cart');
+    } else {
+      setMessage(result.message || 'Could not add to cart');
     }
-    return undefined;
   };
 
   return (
