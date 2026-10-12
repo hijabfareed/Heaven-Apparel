@@ -11,8 +11,8 @@ export const brand = {
 
 // Text shown in the thin announcement bar above the header
 export const announcement = {
-  text: 'Free delivery across Pakistan on orders above Rs. 15,000',
-  linkLabel: 'Shop Noor Winter \'26',
+  text: 'Free delivery over Rs. 15,000',
+  linkLabel: 'Shop Now!',
   linkTo: '/collection/noor-winter-26',
 };
 

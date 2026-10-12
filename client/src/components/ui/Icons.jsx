@@ -10,7 +10,7 @@ const Svg = ({ className = 'h-5 w-5', children, fill = 'none' }) => (
     viewBox="0 0 24 24"
     fill={fill}
     stroke="currentColor"
-    strokeWidth="1.5"
+    strokeWidth="1.25"
     strokeLinecap="round"
     strokeLinejoin="round"
     className={className}
@@ -24,6 +24,14 @@ export const MenuIcon = (p) => <Svg {...p}><path d="M4 7h16M4 12h16M4 17h16" /><
 export const CloseIcon = (p) => <Svg {...p}><path d="M6 6l12 12M18 6L6 18" /></Svg>;
 export const SearchIcon = (p) => <Svg {...p}><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4-4" /></Svg>;
 export const UserIcon = (p) => <Svg {...p}><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4 4-6 8-6s7 2 8 6" /></Svg>;
+// Shopping cart (trolley) outline used in the header
+export const CartIcon = (p) => (
+  <Svg {...p}>
+    <path d="M2.5 4h2.6l2.1 10.2a1 1 0 001 .8h9.1a1 1 0 001-.76L20 7.5H6.2" />
+    <circle cx="9.5" cy="19" r="1.3" />
+    <circle cx="17" cy="19" r="1.3" />
+  </Svg>
+);
 export const BagIcon = (p) => <Svg {...p}><path d="M5 8h14l-1 12H6L5 8z" /><path d="M9 8V6a3 3 0 016 0v2" /></Svg>;
 export const ChevronLeft = (p) => <Svg {...p}><path d="M15 5l-7 7 7 7" /></Svg>;
 export const ChevronRight = (p) => <Svg {...p}><path d="M9 5l7 7-7 7" /></Svg>;

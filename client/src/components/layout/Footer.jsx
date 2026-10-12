@@ -22,8 +22,7 @@ export default function Footer() {
     <footer className="bg-maroon-700 text-ivory">
       <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p className="font-serif text-3xl uppercase leading-none tracking-luxe">Heaven</p>
-          <p className="font-script text-2xl leading-none text-gold-400">Apparel</p>
+          <p className="font-logo text-2xl uppercase leading-none tracking-[0.2em]">Heaven Apparel</p>
           <p className="mt-3 max-w-xs text-sm text-ivory/70">{brand.tagline}. Crafted in Pakistan, delivered to your door.</p>
           <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs uppercase tracking-widest">
             {/* socialLinks.map: one external link per network */}

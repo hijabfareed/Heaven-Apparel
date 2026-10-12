@@ -7,8 +7,8 @@
 //   maroon -> primary brand colour (buttons, links, footer)
 //   gold   -> soft accent (highlights, ornaments, hover states)
 //   ink    -> warm dark text colours
-// Fonts: Bodoni Moda (fashion-editorial serif headings), Jost (clean modern
-// body) and Great Vibes (handwritten accent used sparingly).
+// Fonts: Cinzel (brand name), Marcellus (headings), Tenor Sans (hero text),
+// Jost (body) and Allura (handwritten accents).
 // ---------------------------------------------------------------------------
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -24,9 +24,11 @@ export default {
         sale: '#B8322A',
       },
       fontFamily: {
-        serif: ['"Bodoni Moda"', 'Georgia', 'serif'],
-        sans: ['Jost', 'system-ui', 'sans-serif'],
-        script: ['"Great Vibes"', 'cursive'],
+        serif: ['Marcellus', 'Georgia', 'serif'], // headings, product names
+        sans: ['Jost', 'system-ui', 'sans-serif'], // body text
+        logo: ['Cinzel', 'Georgia', 'serif'], // brand name (Roman capitals)
+        hero: ['"Tenor Sans"', 'system-ui', 'sans-serif'], // big "SHOP NOW" text
+        script: ['Allura', 'cursive'], // handwritten accents
       },
       letterSpacing: { luxe: '0.14em' },
       boxShadow: {
@@ -39,12 +41,14 @@ export default {
         shimmer: { '100%': { transform: 'translateX(100%)' } },
         slideLeft: { '0%': { transform: 'translateX(100%)' }, '100%': { transform: 'translateX(0)' } },
         slideRight: { '0%': { transform: 'translateX(-100%)' }, '100%': { transform: 'translateX(0)' } },
+        kenBurns: { '0%': { transform: 'scale(1.1)' }, '100%': { transform: 'scale(1)' } },
       },
       animation: {
         'fade-up': 'fadeUp 0.7s ease-out both',
         'fade-in': 'fadeIn 0.4s ease-out both',
         'slide-left': 'slideLeft 0.3s ease-out both',
         'slide-right': 'slideRight 0.3s ease-out both',
+        'ken-burns': 'kenBurns 7s ease-out both',
       },
     },
   },
