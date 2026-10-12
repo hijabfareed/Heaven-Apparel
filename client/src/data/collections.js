@@ -10,6 +10,7 @@ export const collections = [
     name: "Noor Winter '26",
     tagline: 'Warm khaddar, wool and velvet in full-sleeve silhouettes',
     image: '/assets/hero/festive-luxury.jpg',
+    imagePosition: '58% 30%',
     cardImage: '/assets/products/shawl-rust-wool.jpg',
   },
   {
@@ -17,6 +18,7 @@ export const collections = [
     name: "Gul Bahar '26",
     tagline: 'Soft florals, lawn and cotton for easy everyday wear',
     image: '/assets/hero/pret-luxury.jpg',
+    imagePosition: '38% 30%',
     cardImage: '/assets/products/pret-pink-solid.jpg',
   },
   {
@@ -24,6 +26,7 @@ export const collections = [
     name: "Shabnam Formals '26",
     tagline: 'Hand-embellished chiffon and silk for the wedding season',
     image: '/assets/hero/bridal-luxury.jpg',
+    imagePosition: '50% 30%',
     cardImage: '/assets/products/formal-dpink-embroidered.jpg',
   },
 ];

@@ -56,5 +56,13 @@ export const cities = [
   'Quetta', 'Sialkot', 'Gujranwala', 'Hyderabad', 'Bahawalpur', 'Sargodha', 'Abbottabad', 'Other',
 ];
 
-// Placeholder tiles for the Instagram-style section (uses product photos)
+// Instagram-style section: handle + square tiles (placeholder product photos)
 export const instagramHandle = '@heavenapparel.pk';
+export const instagramTiles = [
+  '/assets/products/pret-maroon-embroidered.jpg',
+  '/assets/products/shawl-rust-wool.jpg',
+  '/assets/products/formal-teal-embroidered.jpg',
+  '/assets/products/unstitched-mustard-embroidered.jpg',
+  '/assets/products/pret-pink-solid.jpg',
+  '/assets/products/formal-lilac-embroidered.jpg',
+];

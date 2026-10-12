@@ -1,0 +1,51 @@
+// ---------------------------------------------------------------------------
+// NewArrivalsTabs.jsx
+// "NEW ARRIVALS" section: one tab per seasonal collection. Choosing a tab
+// loads that collection's newest products from the API into a slider.
+// ---------------------------------------------------------------------------
+import { useState } from 'react';
+import { collections } from '../../data/collections.js';
+import { fetchProducts } from '../../services/productService.js';
+import useFetch from '../../hooks/useFetch.js';
+import Container from '../ui/Container.jsx';
+import SectionHeading from '../ui/SectionHeading.jsx';
+import ProductSlider from '../product/ProductSlider.jsx';
+import Reveal from '../product/Reveal.jsx';
+
+export default function NewArrivalsTabs() {
+  // useState: slug of the selected collection tab
+  const [active, setActive] = useState(collections[0].slug);
+
+  // useFetch: reloads whenever the active tab changes
+  const { data, loading, error } = useFetch(
+    () => fetchProducts({ collection: active, limit: 8, sort: 'newest' }),
+    [active]
+  );
+
+  return (
+    <Reveal className="py-14 sm:py-20">
+      <Container>
+        <SectionHeading title="New Arrivals" linkTo={`/collection/${active}`} />
+
+        {/* Tabs: horizontally scrollable on small screens */}
+        <div className="mb-8 flex justify-start gap-6 overflow-x-auto sm:justify-center" role="tablist">
+          {collections.map((c) => (
+            <button
+              key={c.slug}
+              role="tab"
+              aria-selected={active === c.slug}
+              onClick={() => setActive(c.slug)}
+              className={`shrink-0 border-b-2 pb-1 text-xs font-medium uppercase tracking-widest transition-colors ${
+                active === c.slug ? 'border-gold text-gold' : 'border-transparent text-ink-soft hover:text-ink'
+              }`}
+            >
+              {c.name}
+            </button>
+          ))}
+        </div>
+
+        <ProductSlider products={data?.products} loading={loading} error={error} emptyText="New pieces arriving soon." />
+      </Container>
+    </Reveal>
+  );
+}

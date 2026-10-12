@@ -12,6 +12,7 @@ import { ProtectedRoute, AdminRoute } from './components/layout/ProtectedRoute.j
 import Container from './components/ui/Container.jsx';
 import Login from './pages/Login.jsx';
 import Signup from './pages/Signup.jsx';
+import Home from './pages/Home.jsx';
 
 // Temporary page used until each real page is built on its day
 const Placeholder = ({ title }) => (
@@ -29,7 +30,7 @@ export default function App() {
           <CartProvider>
             <Routes>
               <Route element={<Layout />}>
-                <Route path="/" element={<Placeholder title="Heaven Apparel" />} />
+                <Route path="/" element={<Home />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/signup" element={<Signup />} />
 
