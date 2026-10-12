@@ -13,6 +13,7 @@ import {
   getServerCart, addServerItem, updateServerItem, removeServerItem, clearServerCart, mergeServerCart,
 } from '../services/cartService.js';
 import { FREE_SHIPPING_THRESHOLD, SHIPPING_FEE } from '../data/constants.js';
+import { TOKEN_KEY } from '../services/api.js';
 import { errorMessage } from '../utils/format.js';
 
 const CartContext = createContext(null);
@@ -44,6 +45,9 @@ export function CartProvider({ children }) {
   const [serverTotals, setServerTotals] = useState(null);
   const [isOpen, setIsOpen] = useState(false);
   const [busy, setBusy] = useState(false);
+  // useState: false while a logged-in user's server cart is still being fetched,
+  // so pages (checkout) do not treat the temporary empty list as an empty cart
+  const [ready, setReady] = useState(() => !localStorage.getItem(TOKEN_KEY));
   // useRef: remembers which user id the cart was last synced for (avoids double merges)
   const syncedFor = useRef(null);
 
@@ -64,6 +68,7 @@ export function CartProvider({ children }) {
     if (!userId) {
       setServerTotals(null);
       setItems(readGuest());
+      setReady(true);
       return;
     }
     (async () => {
@@ -78,6 +83,8 @@ export function CartProvider({ children }) {
         setServerTotals(next.totals);
       } catch {
         // keep whatever we had; the next action will surface any problem
+      } finally {
+        setReady(true);
       }
     })();
   }, [user, authLoading]);
@@ -180,12 +187,12 @@ export function CartProvider({ children }) {
     const itemCount = items.reduce((s, l) => s + l.quantity, 0);
     const shipping = serverTotals?.shipping ?? (subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE);
     return {
-      items, itemCount, subtotal, shipping, total: subtotal + shipping, busy, isOpen,
+      items, itemCount, subtotal, shipping, total: subtotal + shipping, busy, isOpen, ready,
       openCart: () => setIsOpen(true),
       closeCart: () => setIsOpen(false),
       addItem, updateQuantity, removeItem, clearCart, resetLocal,
     };
-  }, [items, serverTotals, busy, isOpen, addItem, updateQuantity, removeItem, clearCart, resetLocal]);
+  }, [items, serverTotals, busy, isOpen, ready, addItem, updateQuantity, removeItem, clearCart, resetLocal]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

@@ -17,6 +17,8 @@ import ProductListing from './pages/ProductListing.jsx';
 import ProductDetail from './pages/ProductDetail.jsx';
 import InfoPage from './pages/InfoPage.jsx';
 import Cart from './pages/Cart.jsx';
+import Checkout from './pages/Checkout.jsx';
+import OrderConfirmation from './pages/OrderConfirmation.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 // Temporary page used until each real page is built on its day
@@ -49,7 +51,8 @@ export default function App() {
 
                 {/* Logged-in customers only */}
                 <Route element={<ProtectedRoute />}>
-                  <Route path="/orders" element={<Placeholder title="My Orders" />} />
+                  <Route path="/checkout" element={<Checkout />} />
+                  <Route path="/order-confirmation/:id" element={<OrderConfirmation />} />
                 </Route>
 
                 {/* Admins only */}
