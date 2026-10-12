@@ -12,6 +12,8 @@ import { notFound, errorHandler } from './middleware/errorHandler.js';
 import { apiLimiter } from './middleware/rateLimiters.js';
 import healthRoutes from './routes/healthRoutes.js';
 import authRoutes from './routes/authRoutes.js';
+import categoryRoutes from './routes/categoryRoutes.js';
+import productRoutes from './routes/productRoutes.js';
 
 const app = express();
 
@@ -27,6 +29,8 @@ if (config.nodeEnv !== 'test') app.use(morgan('dev'));
 app.use('/api', apiLimiter); // gentle global rate limit on every API route
 app.use('/api/health', healthRoutes);
 app.use('/api/auth', authRoutes);
+app.use('/api/categories', categoryRoutes);
+app.use('/api/products', productRoutes);
 
 // ---- Fallbacks (must be LAST) ----
 app.use(notFound);
