@@ -9,6 +9,7 @@ import {
   getProducts,
   getProduct,
   getRelatedProducts,
+  getSuggestions,
   createProduct,
   updateProduct,
   deleteProduct,
@@ -21,6 +22,8 @@ import { productCreateRules, productUpdateRules } from '../middleware/validators
 const router = Router();
 
 router.get('/', getProducts);
+// "suggestions" must be declared before "/:idOrSlug" or it would be read as a slug
+router.get('/suggestions', getSuggestions);
 router.get('/:idOrSlug/related', getRelatedProducts);
 router.get('/:idOrSlug', getProduct);
 

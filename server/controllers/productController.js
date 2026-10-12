@@ -77,14 +77,67 @@ export const buildProductFilter = async (query) => {
   return filter;
 };
 
+// ---------------------------------------------------------------------------
+// SEARCH (Day 16)
+// Two strategies are combined so results feel natural while typing:
+//   1. MongoDB full-text search ($text on the name+description text index):
+//      understands whole words and word stems ("embroidered" ~ "embroidery"),
+//      and ranks by relevance.
+//   2. A case-insensitive "contains" match on name and fabric, so partial
+//      words ("zar" -> Zarmeen) and fabric names ("silk") also match.
+// Text matches come first (best score first), then the partial matches.
+// ---------------------------------------------------------------------------
+export const searchProductIds = async (rawQuery) => {
+  const q = String(rawQuery || '').trim().slice(0, 60);
+  if (q.length < 2) return [];
+
+  const [textHits, partialHits] = await Promise.all([
+    Product.find({ $text: { $search: q } }, { score: { $meta: 'textScore' } })
+      .sort({ score: { $meta: 'textScore' } })
+      .select('_id')
+      .limit(200),
+    Product.find({ $or: [{ name: new RegExp(escapeRegex(q), 'i') }, { fabric: new RegExp(escapeRegex(q), 'i') }] })
+      .select('_id')
+      .limit(200),
+  ]);
+
+  // Set keeps insertion order and removes duplicates (text hits first)
+  const ordered = new Set([...textHits, ...partialHits].map((d) => String(d._id)));
+  return [...ordered];
+};
+
 // Runs a filtered, sorted, paginated query and returns { products, pagination }
 export const runProductQuery = async (query, extraFilter = {}, defaultSort = 'newest', extraSort = null) => {
   const page = Math.max(parseInt(query.page, 10) || 1, 1);
   const limit = Math.min(Math.max(parseInt(query.limit, 10) || 12, 1), 48);
+  const empty = { products: [], pagination: { page, limit, total: 0, pages: 0 } };
 
   const base = await buildProductFilter(query);
-  if (base === null) return { products: [], pagination: { page, limit, total: 0, pages: 0 } };
+  if (base === null) return empty;
   const filter = { ...base, ...extraFilter };
+
+  // ---- optional search term ----
+  let rank = null; // product id -> relevance position
+  const hasSearch = typeof query.q === 'string' && query.q.trim().length > 0;
+  if (hasSearch) {
+    const ids = await searchProductIds(query.q);
+    if (!ids.length) return empty;
+    filter._id = { $in: ids };
+    rank = new Map(ids.map((id, i) => [id, i]));
+  }
+
+  // Relevance ordering is the default for searches (unless another sort is chosen)
+  const wantsRelevance = rank && (!query.sort || query.sort === 'relevance');
+  if (wantsRelevance) {
+    const all = await Product.find(filter).populate('category', 'name slug');
+    // sort: by position in the relevance list; slice: the requested page
+    all.sort((a, b) => rank.get(String(a._id)) - rank.get(String(b._id)));
+    const total = all.length;
+    return {
+      products: all.slice((page - 1) * limit, page * limit),
+      pagination: { page, limit, total, pages: Math.ceil(total / limit) },
+    };
+  }
 
   const sort = extraSort || SORTS[query.sort] || SORTS[defaultSort];
   const [products, total] = await Promise.all([
@@ -98,6 +151,27 @@ export const runProductQuery = async (query, extraFilter = {}, defaultSort = 'ne
 
   return { products, pagination: { page, limit, total, pages: Math.ceil(total / limit) } };
 };
+
+// GET /api/products/suggestions?q=zar  -> up to 6 lightweight results for the
+// header search dropdown (just what the dropdown needs)
+export const getSuggestions = asyncHandler(async (req, res) => {
+  const ids = await searchProductIds(req.query.q);
+  if (!ids.length) return sendSuccess(res, { suggestions: [] });
+
+  const docs = await Product.find({ _id: { $in: ids.slice(0, 12) } })
+    .populate('category', 'name slug')
+    .select('name slug fabric price oldPrice images category');
+  const order = new Map(ids.map((id, i) => [id, i]));
+  // sort by relevance then take the first 6; map: keep only the fields the dropdown shows
+  const suggestions = docs
+    .sort((a, b) => order.get(String(a._id)) - order.get(String(b._id)))
+    .slice(0, 6)
+    .map((p) => ({
+      _id: p._id, name: p.name, slug: p.slug, fabric: p.fabric, price: p.price, oldPrice: p.oldPrice,
+      image: p.images[0], category: p.category?.name,
+    }));
+  return sendSuccess(res, { suggestions });
+});
 
 export const getProducts = asyncHandler(async (req, res) => {
   const result = await runProductQuery(req.query);

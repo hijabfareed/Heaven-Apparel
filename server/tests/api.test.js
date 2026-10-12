@@ -366,6 +366,53 @@ test('Day 17: admin stats are admin-only and report totals', async () => {
   assert.equal(body.data.recentOrders.length, 1);
 });
 
+// ============================ DAY 16 ========================================
+test('Day 16: full-text search matches words in names and descriptions', async () => {
+  // "jacquard" appears in descriptions and fabric labels
+  const { status, body } = await api('GET', '/products?q=jacquard&limit=48');
+  assert.equal(status, 200);
+  assert.ok(body.data.products.length >= 2);
+
+  // a name search
+  const byName = await api('GET', '/products?q=mehr');
+  assert.equal(byName.body.data.products[0].name, 'Mehr');
+});
+
+test('Day 16: partial words and fabric names are found; unknown terms return nothing', async () => {
+  const partial = await api('GET', '/products?q=zar');
+  const names = partial.body.data.products.map((p) => p.name);
+  assert.ok(names.includes('Zarmeen'));
+  assert.ok(names.includes('Zarlish'));
+
+  const fabric = await api('GET', '/products?q=velvet');
+  assert.ok(fabric.body.data.products.some((p) => p.fabric === 'Velvet'));
+
+  const none = await api('GET', '/products?q=xyzxyzxyz');
+  assert.equal(none.body.data.products.length, 0);
+  assert.equal(none.body.data.pagination.total, 0);
+});
+
+test('Day 16: search supports the same filters and sorting', async () => {
+  const { body } = await api('GET', '/products?q=embroidery&maxPrice=15000&sort=price-asc&limit=48');
+  const prices = body.data.products.map((p) => p.price);
+  assert.ok(prices.every((p) => p <= 15000));
+  assert.deepEqual(prices, [...prices].sort((a, b) => a - b));
+
+  const sized = await api('GET', '/products?q=shirt&size=XL&limit=48');
+  assert.ok(sized.body.data.products.every((p) => p.sizes.includes('XL')));
+});
+
+test('Day 16: suggestions endpoint returns at most 6 light results', async () => {
+  const { status, body } = await api('GET', '/products/suggestions?q=sil');
+  assert.equal(status, 200);
+  assert.ok(body.data.suggestions.length > 0 && body.data.suggestions.length <= 6);
+  const first = body.data.suggestions[0];
+  assert.ok(first.name && first.slug && first.image && first.price);
+
+  const tooShort = await api('GET', '/products/suggestions?q=a');
+  assert.deepEqual(tooShort.body.data.suggestions, []);
+});
+
 // Keep this LAST among auth tests: it deliberately exhausts the rate limit
 test('Day 4: auth routes are rate limited (429 after too many attempts)', async () => {
   let hit429 = false;
