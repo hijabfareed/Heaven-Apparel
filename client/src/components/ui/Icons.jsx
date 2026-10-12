@@ -1,0 +1,46 @@
+// ---------------------------------------------------------------------------
+// Icons.jsx
+// Small inline SVG icons (no icon library needed). Each takes an optional
+// className so size/colour are controlled with Tailwind (`h-5 w-5`).
+// ---------------------------------------------------------------------------
+
+// Shared wrapper: all icons are 24x24 line icons that inherit text colour
+const Svg = ({ className = 'h-5 w-5', children, fill = 'none' }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill={fill}
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+    aria-hidden="true"
+  >
+    {children}
+  </svg>
+);
+
+export const MenuIcon = (p) => <Svg {...p}><path d="M4 7h16M4 12h16M4 17h16" /></Svg>;
+export const CloseIcon = (p) => <Svg {...p}><path d="M6 6l12 12M18 6L6 18" /></Svg>;
+export const SearchIcon = (p) => <Svg {...p}><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4-4" /></Svg>;
+export const UserIcon = (p) => <Svg {...p}><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4 4-6 8-6s7 2 8 6" /></Svg>;
+export const BagIcon = (p) => <Svg {...p}><path d="M5 8h14l-1 12H6L5 8z" /><path d="M9 8V6a3 3 0 016 0v2" /></Svg>;
+export const ChevronLeft = (p) => <Svg {...p}><path d="M15 5l-7 7 7 7" /></Svg>;
+export const ChevronRight = (p) => <Svg {...p}><path d="M9 5l7 7-7 7" /></Svg>;
+export const ChevronDown = (p) => <Svg {...p}><path d="M5 9l7 7 7-7" /></Svg>;
+export const FilterIcon = (p) => <Svg {...p}><path d="M4 6h16M7 12h10M10 18h4" /></Svg>;
+export const TrashIcon = (p) => <Svg {...p}><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13" /></Svg>;
+export const CheckIcon = (p) => <Svg {...p}><path d="M5 12.5l4.5 4.5L19 7.5" /></Svg>;
+export const WhatsAppIcon = (p) => (
+  <Svg {...p}>
+    <path d="M4 20l1.3-4.2A8 8 0 118.3 18.8L4 20z" />
+    <path d="M9 9.5c.3 2 2.5 4.2 4.7 4.7l1.2-1.1-1.8-1-.8.6c-.9-.4-1.5-1-1.9-1.9l.6-.8-1-1.8L9 9.5z" />
+  </Svg>
+);
+
+// Heart: `filled` shows the wishlisted state
+export const HeartIcon = ({ filled = false, ...p }) => (
+  <Svg {...p} fill={filled ? 'currentColor' : 'none'}>
+    <path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" />
+  </Svg>
+);
