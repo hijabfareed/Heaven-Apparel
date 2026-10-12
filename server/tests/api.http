@@ -1,0 +1,60 @@
+### ---------------------------------------------------------------------------
+### api.http: manual API requests. Open this file in VS Code with the
+### "REST Client" extension and click "Send Request" above each block.
+### Start the server first (npm run dev in /server).
+### ---------------------------------------------------------------------------
+@base = http://localhost:5000/api
+
+### Health check
+GET {{base}}/health
+
+### Signup (creates a customer)
+POST {{base}}/auth/signup
+Content-Type: application/json
+
+{ "name": "Ayesha Khan", "email": "ayesha@example.com", "password": "Secret123" }
+
+### Login (copy the token from the response into @token below)
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "ayesha@example.com", "password": "Secret123" }
+
+### Admin login (created by `npm run seed`)
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "admin@heavenapparel.pk", "password": "Admin@12345" }
+
+###
+@token = PASTE_TOKEN_HERE
+
+### Who am I? (protected)
+GET {{base}}/auth/me
+Authorization: Bearer {{token}}
+
+### Admin dashboard stats (admin token only, customers get 403)
+GET {{base}}/admin/stats
+Authorization: Bearer {{token}}
+
+### Categories
+GET {{base}}/categories
+
+### Products with filters
+GET {{base}}/products?category=unstitched&size=M&minPrice=5000&maxPrice=15000&sort=price-asc&page=1&limit=8
+
+### Product by slug
+GET {{base}}/products/mehr
+
+### Search + suggestions
+GET {{base}}/products?q=silk
+###
+GET {{base}}/products/suggestions?q=mehr
+
+### Cart (protected)
+GET {{base}}/cart
+Authorization: Bearer {{token}}
+
+### Orders (protected)
+GET {{base}}/orders/mine
+Authorization: Bearer {{token}}

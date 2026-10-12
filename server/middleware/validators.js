@@ -1,0 +1,78 @@
+// ---------------------------------------------------------------------------
+// validators.js
+// express-validator rule lists, one per endpoint. Each list is followed by the
+// `validate` middleware in the route file.
+// ---------------------------------------------------------------------------
+import { body } from 'express-validator';
+
+const PK_PHONE = /^(\+92|0092|92|0)3\d{9}$/;
+
+export const signupRules = [
+  body('name').isString().trim().isLength({ min: 2, max: 60 }).withMessage('Name must be 2 to 60 characters'),
+  body('email').isString().trim().isEmail().withMessage('Enter a valid email').normalizeEmail({ gmail_remove_dots: false }),
+  body('password')
+    .isString()
+    .isLength({ min: 8, max: 72 })
+    .withMessage('Password must be at least 8 characters')
+    .matches(/[A-Za-z]/)
+    .withMessage('Password needs at least one letter')
+    .matches(/\d/)
+    .withMessage('Password needs at least one number'),
+];
+
+export const loginRules = [
+  body('email').isString().trim().isEmail().withMessage('Enter a valid email').normalizeEmail({ gmail_remove_dots: false }),
+  body('password').isString().notEmpty().withMessage('Password is required'),
+];
+
+// ---- Cart ----
+export const cartAddRules = [
+  body('productId').isMongoId().withMessage('Invalid product'),
+  body('quantity').optional().isInt({ min: 1, max: 10 }).withMessage('Quantity must be 1 to 10'),
+  body('size').optional({ values: 'falsy' }).isString().trim().isLength({ max: 10 }),
+  body('color').optional({ values: 'falsy' }).isString().trim().isLength({ max: 30 }),
+];
+export const cartUpdateRules = [
+  body('quantity').isInt({ min: 1, max: 10 }).withMessage('Quantity must be 1 to 10'),
+];
+
+// ---- Orders ----
+export const orderRules = [
+  body('shippingAddress.fullName').isString().trim().isLength({ min: 2, max: 80 }).withMessage('Full name is required'),
+  body('shippingAddress.phone')
+    .isString()
+    .customSanitizer((v) => v.replace(/[\s-]/g, ''))
+    .matches(PK_PHONE)
+    .withMessage('Enter a valid Pakistani mobile number, e.g. 03001234567'),
+  body('shippingAddress.email').optional({ values: 'falsy' }).isEmail().withMessage('Enter a valid email'),
+  body('shippingAddress.city').isString().trim().isLength({ min: 2, max: 40 }).withMessage('City is required'),
+  body('shippingAddress.address').isString().trim().isLength({ min: 8, max: 250 }).withMessage('Enter your full address'),
+  body('shippingAddress.postalCode').optional({ values: 'falsy' }).isString().trim().isLength({ max: 10 }),
+  body('paymentMethod').optional().equals('COD').withMessage('Only Cash on Delivery is available right now'),
+  body('notes').optional({ values: 'falsy' }).isString().trim().isLength({ max: 300 }),
+  // Guests are not allowed; items come from the server cart, but the client may
+  // also send items (used when the cart has not synced yet).
+];
+
+// ---- Products (admin) ----
+// Fields arrive as strings (multipart/form-data), so we check them as strings.
+export const productCreateRules = [
+  body('name').isString().trim().isLength({ min: 2, max: 80 }).withMessage('Product name is required (2 to 80 characters)'),
+  body('fabric').isString().trim().notEmpty().withMessage('Fabric label is required'),
+  body('description').isString().trim().isLength({ min: 10 }).withMessage('Description must be at least 10 characters'),
+  body('category').isMongoId().withMessage('Choose a valid category'),
+  body('price').isFloat({ min: 0 }).withMessage('Price must be a positive number'),
+  body('oldPrice').optional({ values: 'falsy' }).isFloat({ min: 0 }).withMessage('Old price must be a positive number'),
+  body('stock').optional().isInt({ min: 0 }).withMessage('Stock must be 0 or more'),
+];
+
+// Same rules, but every field is optional on update
+export const productUpdateRules = [
+  body('name').optional().isString().trim().isLength({ min: 2, max: 80 }),
+  body('fabric').optional().isString().trim().notEmpty(),
+  body('description').optional().isString().trim().isLength({ min: 10 }),
+  body('category').optional().isMongoId().withMessage('Choose a valid category'),
+  body('price').optional().isFloat({ min: 0 }).withMessage('Price must be a positive number'),
+  body('oldPrice').optional({ values: 'falsy' }).isFloat({ min: 0 }),
+  body('stock').optional().isInt({ min: 0 }),
+];

@@ -9,7 +9,9 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import { config } from './config/env.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
+import { apiLimiter } from './middleware/rateLimiters.js';
 import healthRoutes from './routes/healthRoutes.js';
+import authRoutes from './routes/authRoutes.js';
 
 const app = express();
 
@@ -22,7 +24,9 @@ app.use(express.json({ limit: '1mb' }));
 if (config.nodeEnv !== 'test') app.use(morgan('dev'));
 
 // ---- Routes ----
+app.use('/api', apiLimiter); // gentle global rate limit on every API route
 app.use('/api/health', healthRoutes);
+app.use('/api/auth', authRoutes);
 
 // ---- Fallbacks (must be LAST) ----
 app.use(notFound);
