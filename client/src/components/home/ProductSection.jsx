@@ -11,14 +11,14 @@ import SectionHeading from '../ui/SectionHeading.jsx';
 import ProductSlider from '../product/ProductSlider.jsx';
 import Reveal from '../product/Reveal.jsx';
 
-export default function ProductSection({ title, subtitle, query, linkTo, className = '' }) {
+export default function ProductSection({ title, eyebrow, subtitle, query, linkTo, className = '' }) {
   // The query object is turned into a string so useFetch only re-runs when its CONTENT changes
   const { data, loading, error } = useFetch(() => fetchProducts({ limit: 8, ...query }), [JSON.stringify(query)]);
 
   return (
-    <Reveal className={`py-14 sm:py-20 ${className}`}>
+    <Reveal className={`py-16 sm:py-24 ${className}`}>
       <Container>
-        <SectionHeading title={title} subtitle={subtitle} linkTo={linkTo} />
+        <SectionHeading title={title} eyebrow={eyebrow} subtitle={subtitle} linkTo={linkTo} />
         <ProductSlider products={data?.products} loading={loading} error={error} />
       </Container>
     </Reveal>

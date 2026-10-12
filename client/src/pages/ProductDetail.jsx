@@ -127,7 +127,7 @@ export default function ProductDetail() {
               />
               <div className="absolute left-3 top-3 flex flex-col gap-1">
                 {off > 0 && <Badge tone="sale">-{off}%</Badge>}
-                {product.isNewArrival && <Badge tone="emerald">New</Badge>}
+                {product.isNewArrival && <Badge tone="maroon">New</Badge>}
               </div>
             </div>
           </div>
@@ -175,7 +175,7 @@ export default function ProductDetail() {
                       onClick={() => setSize(s)}
                       aria-pressed={size === s}
                       className={`min-w-12 border px-4 py-2.5 text-sm transition-colors ${
-                        size === s ? 'border-emerald bg-emerald text-ivory' : 'border-ivory-200 bg-white hover:border-emerald'
+                        size === s ? 'border-maroon bg-maroon text-ivory' : 'border-ivory-200 bg-white hover:border-maroon'
                       }`}
                     >
                       {s}

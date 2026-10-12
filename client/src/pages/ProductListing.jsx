@@ -134,7 +134,7 @@ export default function ProductListing({ mode }) {
           <select
             value={sort}
             onChange={(e) => update({ sort: e.target.value === 'newest' ? '' : e.target.value })}
-            className="border border-ivory-200 bg-white px-3 py-2 text-xs normal-case tracking-normal focus:border-emerald focus:outline-none"
+            className="border border-ivory-200 bg-white px-3 py-2 text-xs normal-case tracking-normal focus:border-maroon focus:outline-none"
           >
             {mode === 'search' && q && <option value="relevance">Most relevant</option>}
             {SORT_OPTIONS.map((o) => (
@@ -186,7 +186,7 @@ export default function ProductListing({ mode }) {
               <p className="font-serif text-xl">No pieces match your selection.</p>
               <p className="mt-2 text-sm text-ink-soft">Try removing a filter to see more.</p>
               {hasFilters && (
-                <button onClick={clearFilters} className="mt-5 border border-emerald px-6 py-3 text-xs uppercase tracking-widest text-emerald">
+                <button onClick={clearFilters} className="mt-5 border border-maroon px-6 py-3 text-xs uppercase tracking-widest text-maroon">
                   Clear filters
                 </button>
               )}
@@ -218,7 +218,7 @@ export default function ProductListing({ mode }) {
             <div className="flex-1 overflow-y-auto px-5">{filterPanel}</div>
             <div className="border-t border-ivory-200 p-4">
               <button onClick={() => setDrawerOpen(false)}
-                className="w-full bg-emerald py-3 text-xs font-medium uppercase tracking-widest text-ivory">
+                className="w-full bg-maroon py-3 text-xs font-medium uppercase tracking-widest text-ivory">
                 Show {pagination ? pagination.total : ''} results
               </button>
             </div>

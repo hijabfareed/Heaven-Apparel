@@ -17,15 +17,16 @@ export default function NewsletterSection() {
   };
 
   return (
-    <Reveal className="bg-gold-50 py-14 sm:py-16">
+    <Reveal className="bg-jaali py-16 text-ivory sm:py-20">
       <Container className="text-center">
-        <h2 className="text-2xl uppercase tracking-luxe sm:text-3xl">Join the Heaven Circle</h2>
+        <p className="font-script text-3xl leading-none text-gold-400 sm:text-4xl">Stay in touch</p>
+        <h2 className="mt-1 text-2xl uppercase tracking-luxe sm:text-4xl">Join the Heaven Circle</h2>
         <span className="gold-rule" />
-        <p className="mx-auto mt-3 max-w-md text-sm text-ink-soft">
+        <p className="mx-auto mt-4 max-w-md text-sm text-ivory/85">
           Be the first to hear about new collections, private sales and styling notes.
         </p>
         {state === 'done' ? (
-          <p className="mt-6 text-emerald">Thank you. You are on the list.</p>
+          <p className="mt-6 text-gold-400">Thank you. You are on the list.</p>
         ) : (
           <form onSubmit={onSubmit} noValidate className="mx-auto mt-6 flex max-w-md">
             <input
@@ -34,14 +35,14 @@ export default function NewsletterSection() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Your email address"
               aria-label="Email address"
-              className="min-w-0 flex-1 border border-ivory-200 bg-white px-4 py-3 text-sm focus:border-emerald focus:outline-none"
+              className="min-w-0 flex-1 border border-gold/60 bg-ivory px-4 py-3 text-sm text-ink focus:border-gold-400 focus:outline-none"
             />
-            <button className="bg-emerald px-6 text-xs font-medium uppercase tracking-widest text-ivory hover:bg-emerald-700">
+            <button className="bg-gold px-6 text-xs font-medium uppercase tracking-widest text-white hover:bg-gold-600">
               Subscribe
             </button>
           </form>
         )}
-        {state === 'error' && <p className="mt-2 text-xs text-sale">Please enter a valid email address.</p>}
+        {state === 'error' && <p className="mt-2 text-xs text-gold-400">Please enter a valid email address.</p>}
       </Container>
     </Reveal>
   );

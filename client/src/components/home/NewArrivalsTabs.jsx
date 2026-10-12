@@ -23,9 +23,9 @@ export default function NewArrivalsTabs() {
   );
 
   return (
-    <Reveal className="py-14 sm:py-20">
+    <Reveal className="py-16 sm:py-24">
       <Container>
-        <SectionHeading title="New Arrivals" linkTo={`/collection/${active}`} />
+        <SectionHeading eyebrow="Just in" title="New Arrivals" linkTo={`/collection/${active}`} />
 
         {/* Tabs: horizontally scrollable on small screens */}
         <div className="mb-8 flex justify-start gap-6 overflow-x-auto sm:justify-center" role="tablist">

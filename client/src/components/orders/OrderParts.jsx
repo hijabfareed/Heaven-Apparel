@@ -11,7 +11,7 @@ import { CheckIcon } from '../ui/Icons.jsx';
 import { formatDate, formatPrice } from '../../utils/format.js';
 
 export const STATUSES = ['Pending', 'Processing', 'Shipped', 'Delivered'];
-const TONES = { Pending: 'warning', Processing: 'gold', Shipped: 'emerald', Delivered: 'success' };
+const TONES = { Pending: 'warning', Processing: 'gold', Shipped: 'maroon', Delivered: 'success' };
 
 export const StatusBadge = ({ status }) => <Badge tone={TONES[status] || 'neutral'}>{status}</Badge>;
 
@@ -29,11 +29,11 @@ export function StatusTimeline({ order }) {
           <li key={s} className="relative text-center">
             {/* connector line to the previous step */}
             {i > 0 && (
-              <span className={`absolute right-1/2 top-4 -z-0 h-0.5 w-full ${i <= current ? 'bg-emerald' : 'bg-ivory-200'}`} />
+              <span className={`absolute right-1/2 top-4 -z-0 h-0.5 w-full ${i <= current ? 'bg-maroon' : 'bg-ivory-200'}`} />
             )}
             <span
               className={`relative z-10 mx-auto flex h-8 w-8 items-center justify-center rounded-full border-2 ${
-                done ? 'border-emerald bg-emerald text-ivory' : 'border-ivory-200 bg-white text-ink-muted'
+                done ? 'border-maroon bg-maroon text-ivory' : 'border-ivory-200 bg-white text-ink-muted'
               }`}
             >
               {done ? <CheckIcon className="h-4 w-4" /> : i + 1}

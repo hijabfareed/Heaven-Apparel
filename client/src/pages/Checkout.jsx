@@ -105,7 +105,7 @@ export default function Checkout() {
               <label htmlFor="city" className="mb-1.5 block text-xs font-medium uppercase tracking-widest text-ink-soft">City</label>
               <select
                 id="city" name="city" value={form.city} onChange={onChange}
-                className={`w-full border bg-white px-4 py-3 text-sm focus:border-emerald focus:outline-none ${errors.city ? 'border-sale' : 'border-ivory-200'}`}
+                className={`w-full border bg-white px-4 py-3 text-sm focus:border-maroon focus:outline-none ${errors.city ? 'border-sale' : 'border-ivory-200'}`}
               >
                 <option value="">Select city</option>
                 {/* map: one option per city from data/site.js */}
@@ -121,7 +121,7 @@ export default function Checkout() {
           <div className="border border-ivory-200 bg-white p-4">
             <p className="text-xs font-semibold uppercase tracking-widest">Payment</p>
             <label className="mt-3 flex items-center gap-3 text-sm">
-              <input type="radio" checked readOnly className="accent-emerald" />
+              <input type="radio" checked readOnly className="accent-maroon" />
               Cash on Delivery (pay when your order arrives)
             </label>
           </div>

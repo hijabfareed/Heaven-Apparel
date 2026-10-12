@@ -8,9 +8,9 @@ import { Link } from 'react-router-dom';
 
 // Lookup tables keep the class names in one place (easy to restyle).
 const variants = {
-  primary: 'bg-emerald text-ivory hover:bg-emerald-700 border border-emerald',
+  primary: 'bg-maroon text-ivory hover:bg-maroon-700 border border-maroon',
   gold: 'bg-gold text-white hover:bg-gold-600 border border-gold',
-  outline: 'bg-transparent text-emerald border border-emerald hover:bg-emerald hover:text-ivory',
+  outline: 'bg-transparent text-maroon border border-maroon hover:bg-maroon hover:text-ivory',
   light: 'bg-ivory text-ink border border-ivory hover:bg-white',
   ghost: 'bg-transparent text-ink border border-transparent hover:bg-ivory-100',
   whatsapp: 'bg-[#1F8A4C] text-white border border-[#1F8A4C] hover:bg-[#17703c]',

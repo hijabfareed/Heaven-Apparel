@@ -4,10 +4,10 @@
 // ---------------------------------------------------------------------------
 const tones = {
   neutral: 'bg-ivory-100 text-ink-soft',
-  emerald: 'bg-emerald text-ivory',
+  maroon: 'bg-maroon text-ivory',
   gold: 'bg-gold-50 text-gold-600',
   sale: 'bg-sale text-white',
-  success: 'bg-emerald-50 text-emerald',
+  success: 'bg-maroon-50 text-maroon',
   warning: 'bg-amber-100 text-amber-800',
   danger: 'bg-red-100 text-red-800',
 };

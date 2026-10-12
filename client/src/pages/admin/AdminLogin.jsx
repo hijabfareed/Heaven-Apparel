@@ -55,10 +55,10 @@ export default function AdminLogin() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-emerald px-4 py-10">
+    <div className="flex min-h-screen items-center justify-center bg-jaali px-4 py-10">
       <div className="w-full max-w-md bg-ivory p-8 shadow-soft sm:p-10">
         <div className="text-center">
-          <p className="font-serif text-2xl uppercase tracking-luxe text-emerald">Heaven</p>
+          <p className="font-serif text-2xl uppercase tracking-luxe text-maroon">Heaven</p>
           <p className="text-[10px] uppercase tracking-[0.45em] text-gold">Admin panel</p>
         </div>
         <h1 className="mt-6 text-center text-xl uppercase tracking-luxe">Admin login</h1>

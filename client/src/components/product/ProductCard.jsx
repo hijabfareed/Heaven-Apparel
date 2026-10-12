@@ -32,7 +32,7 @@ export default function ProductCard({ product }) {
 
   return (
     <article className="group">
-      <div className="relative aspect-[3/4] overflow-hidden bg-ivory-100">
+      <div className="relative aspect-[3/4] overflow-hidden bg-ivory-100 ring-1 ring-gold/30 transition group-hover:ring-gold">
         <Link to={`/product/${product.slug}`} aria-label={product.name}>
           <img
             src={first}
@@ -53,7 +53,7 @@ export default function ProductCard({ product }) {
         {/* Badges */}
         <div className="pointer-events-none absolute left-2 top-2 flex flex-col items-start gap-1">
           {off > 0 && <Badge tone="sale">-{off}%</Badge>}
-          {product.isNewArrival && off === 0 && <Badge tone="emerald">New</Badge>}
+          {product.isNewArrival && off === 0 && <Badge tone="maroon">New</Badge>}
           {outOfStock && <Badge tone="neutral">Sold out</Badge>}
         </div>
 
@@ -70,7 +70,7 @@ export default function ProductCard({ product }) {
 
       <div className="pt-3 text-center">
         <p className="text-[10px] uppercase tracking-widest text-gold-600">{product.fabric}</p>
-        <h3 className="mt-1 font-serif text-lg leading-snug">
+        <h3 className="mt-1 font-serif text-xl leading-snug text-maroon">
           <Link to={`/product/${product.slug}`} className="hover:text-gold">{product.name}</Link>
         </h3>
         {product.category?.name && (
@@ -108,14 +108,14 @@ export default function ProductCard({ product }) {
           ) : needsSize ? (
             <Link
               to={`/product/${product.slug}`}
-              className="block border border-emerald px-3 py-2.5 text-[11px] font-medium uppercase tracking-widest text-emerald transition hover:bg-emerald hover:text-ivory"
+              className="block border border-maroon px-3 py-2.5 text-[11px] font-medium uppercase tracking-widest text-maroon transition hover:bg-maroon hover:text-ivory"
             >
               Select size
             </Link>
           ) : (
             <button
               onClick={() => addItem(product, { quantity: 1, size: product.sizes?.[0] || '' })}
-              className="block w-full border border-emerald px-3 py-2.5 text-[11px] font-medium uppercase tracking-widest text-emerald transition hover:bg-emerald hover:text-ivory"
+              className="block w-full border border-maroon px-3 py-2.5 text-[11px] font-medium uppercase tracking-widest text-maroon transition hover:bg-maroon hover:text-ivory"
             >
               Add to cart
             </button>

@@ -1,8 +1,8 @@
 // ---------------------------------------------------------------------------
 // CategoryGrid.jsx
-// Large image tiles for the shop categories with a title and "View All".
-// Categories come from the API (name, slug, image). Sale has its own section
-// on the home page, so it is left out of this grid.
+// Category tiles shaped like arches (a nod to Mughal architecture) with the
+// title and "View All" underneath. Categories come from the API (name, slug,
+// image). Sale has its own section on the home page, so it is left out here.
 // ---------------------------------------------------------------------------
 import { Link } from 'react-router-dom';
 import { fetchCategories } from '../../services/productService.js';
@@ -18,27 +18,28 @@ export default function CategoryGrid() {
   const tiles = (categories || []).filter((c) => c.slug !== 'sale');
 
   return (
-    <Reveal className="bg-ivory-100 py-14 sm:py-20">
+    <Reveal className="bg-blush-dots py-16 sm:py-24">
       <Container>
-        <SectionHeading title="Shop by Category" />
-        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+        <SectionHeading eyebrow="Explore" title="Shop by Category" subtitle="From everyday lawn to wedding couture, find your occasion." />
+        <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-8 lg:grid-cols-3">
           {loading
-            ? Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="aspect-[4/5]" />)
+            ? Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="arch aspect-[3/4]" />)
             : tiles.map((c) => (
-                <Link key={c._id} to={`/category/${c.slug}`} className="group relative block aspect-[4/5] overflow-hidden bg-ivory-200">
-                  <img
-                    src={c.image}
-                    alt={c.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-4 text-center text-white sm:p-6">
-                    <h3 className="font-serif text-lg uppercase tracking-luxe sm:text-2xl">{c.name}</h3>
-                    <span className="mt-2 inline-block border-b border-gold-400 pb-0.5 text-[11px] uppercase tracking-widest">
-                      View All
-                    </span>
+                <Link key={c._id} to={`/category/${c.slug}`} className="group block text-center">
+                  {/* Gold outline offset behind the arch gives a framed look */}
+                  <div className="arch relative aspect-[3/4] overflow-hidden border-4 border-ivory bg-ivory-200 shadow-soft ring-1 ring-gold/60">
+                    <img
+                      src={c.image}
+                      alt={c.name}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-maroon-700/40 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
                   </div>
+                  <h3 className="mt-4 font-serif text-lg uppercase tracking-luxe text-maroon sm:text-2xl">{c.name}</h3>
+                  <span className="mt-1 inline-block border-b border-gold pb-0.5 text-[11px] uppercase tracking-widest text-ink-soft group-hover:text-gold">
+                    View All
+                  </span>
                 </Link>
               ))}
         </div>

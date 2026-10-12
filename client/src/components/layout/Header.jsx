@@ -87,7 +87,7 @@ export default function Header() {
   const closeSearch = useCallback(() => setSearchOpen(false), []);
 
   return (
-    <header className="sticky top-0 z-50 bg-ivory/95 backdrop-blur">
+    <header className="sticky top-0 z-50 bg-ivory/95 shadow-[0_1px_0_rgba(184,146,79,0.35)] backdrop-blur">
       <AnnouncementBar />
 
       <div className="border-b border-ivory-200">
@@ -104,10 +104,10 @@ export default function Header() {
 
           {/* Centre: logo */}
           <Link to="/" className="text-center" aria-label={`${brand.name} home`}>
-            <span className="block font-serif text-2xl font-semibold uppercase tracking-luxe text-emerald sm:text-3xl">
+            <span className="block font-serif text-3xl font-medium uppercase leading-none tracking-luxe text-maroon sm:text-4xl">
               Heaven
             </span>
-            <span className="-mt-1 block text-[10px] uppercase tracking-[0.5em] text-gold">Apparel</span>
+            <span className="-mt-0.5 block font-script text-xl leading-none text-gold sm:text-2xl">Apparel</span>
           </Link>
 
           {/* Right: icons */}

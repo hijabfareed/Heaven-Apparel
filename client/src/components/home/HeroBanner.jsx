@@ -3,6 +3,7 @@
 // Full-width banner slideshow. One slide per seasonal collection; the whole
 // slide is clickable and links to that collection. Auto-advances every 6 s
 // and pauses while the pointer is over it. Dots allow manual control.
+// A thin gold frame and a maroon-tinted gradient give it a couture feel.
 // ---------------------------------------------------------------------------
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -23,7 +24,7 @@ export default function HeroBanner() {
 
   return (
     <section
-      className="relative h-[68vh] min-h-[440px] w-full overflow-hidden bg-ink sm:h-[78vh] sm:max-h-[780px]"
+      className="relative h-[70vh] min-h-[460px] w-full overflow-hidden bg-maroon-700 sm:h-[80vh] sm:max-h-[800px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       aria-label="Featured collections"
@@ -43,21 +44,24 @@ export default function HeroBanner() {
               style={{ objectPosition: c.imagePosition }}
               loading={i === 0 ? 'eager' : 'lazy'}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-black/20" />
+            <div className="absolute inset-0 bg-gradient-to-t from-maroon-700/85 via-maroon-700/20 to-black/25" />
           </Link>
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 px-6 pb-16 text-center text-white sm:pb-20">
-            <p className="text-xs uppercase tracking-[0.35em] text-gold-400">New Collection</p>
-            <h2 className="mt-3 font-serif text-4xl uppercase tracking-luxe sm:text-6xl">{c.name}</h2>
-            <p className="mx-auto mt-3 max-w-md text-sm text-white/85 sm:text-base">{c.tagline}</p>
-            <div className="pointer-events-auto mt-6">
-              <Button to={`/collection/${c.slug}`} variant="light">Shop Now</Button>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 px-6 pb-20 text-center text-white sm:pb-24">
+            <p className="font-script text-3xl leading-none text-gold-400 sm:text-5xl">New Collection</p>
+            <h2 className="mt-3 font-serif text-4xl font-medium uppercase tracking-luxe sm:text-7xl">{c.name}</h2>
+            <p className="mx-auto mt-4 max-w-md text-sm text-white/90 sm:text-base">{c.tagline}</p>
+            <div className="pointer-events-auto mt-7">
+              <Button to={`/collection/${c.slug}`} variant="light" size="lg">Shop Now</Button>
             </div>
           </div>
         </div>
       ))}
 
+      {/* Thin gold frame (desktop only) */}
+      <div className="pointer-events-none absolute inset-4 hidden border border-gold-400/50 sm:block" />
+
       {/* Dots */}
-      <div className="absolute bottom-5 left-1/2 flex -translate-x-1/2 gap-2">
+      <div className="absolute bottom-6 left-1/2 flex -translate-x-1/2 gap-2">
         {collections.map((c, i) => (
           <button
             key={c.slug}

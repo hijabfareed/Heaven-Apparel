@@ -32,7 +32,7 @@ export default function OrderConfirmation() {
   return (
     <Container className="max-w-3xl py-12 sm:py-16">
       <div className="text-center">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald text-ivory">
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-maroon text-ivory">
           <CheckIcon className="h-7 w-7" />
         </span>
         <h1 className="mt-5 text-3xl uppercase tracking-luxe">Thank you</h1>

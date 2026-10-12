@@ -33,7 +33,7 @@ export default function Pagination({ page, pages, onPage }) {
           <span key={`gap-${i}`} className="px-1 text-ink-muted">...</span>
         ) : (
           <button key={n} onClick={() => onPage(n)} aria-current={n === page ? 'page' : undefined}
-            className={`${btn} ${n === page ? 'border-emerald bg-emerald text-ivory' : 'border-ivory-200 bg-white hover:border-emerald'}`}>
+            className={`${btn} ${n === page ? 'border-maroon bg-maroon text-ivory' : 'border-ivory-200 bg-white hover:border-maroon'}`}>
             {n}
           </button>
         )

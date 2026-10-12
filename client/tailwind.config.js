@@ -2,10 +2,13 @@
 // tailwind.config.js
 // DESIGN TOKENS for Heaven Apparel. Every colour, font and shadow lives here,
 // so changing the brand look = editing this one file.
-//   ivory    -> page backgrounds (warm off-white)
-//   emerald  -> primary brand colour (buttons, links, footer)
-//   gold     -> soft accent (highlights, sale tags, underline details)
-//   ink      -> text colours
+//   ivory  -> warm cream page backgrounds (100/200 = deeper creams)
+//   blush  -> soft rose-sand section backgrounds
+//   maroon -> primary brand colour (buttons, links, footer)
+//   gold   -> soft accent (highlights, ornaments, hover states)
+//   ink    -> warm dark text colours
+// Fonts: Bodoni Moda (fashion-editorial serif headings), Jost (clean modern
+// body) and Great Vibes (handwritten accent used sparingly).
 // ---------------------------------------------------------------------------
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -13,20 +16,21 @@ export default {
   theme: {
     extend: {
       colors: {
-        ivory: { DEFAULT: '#FBF8F2', 100: '#F6F1E7', 200: '#EDE5D4' },
-        emerald: { DEFAULT: '#0F4C3A', 700: '#0B3B2D', 600: '#146149', 500: '#1C7A5B', 50: '#E8F1ED' },
-        gold: { DEFAULT: '#B8975A', 400: '#CDB07A', 600: '#9A7B42', 50: '#F7F1E4' },
-        ink: { DEFAULT: '#1D1B19', soft: '#57524B', muted: '#8C867C' },
-        sale: '#A12B2B',
+        ivory: { DEFAULT: '#FBF6EE', 100: '#F5ECDF', 200: '#EADCCB' },
+        blush: { DEFAULT: '#F3E4DB', 200: '#E9CFC3' },
+        maroon: { DEFAULT: '#6B1D2A', 700: '#4A1019', 600: '#842A3B', 500: '#9C3A4D', 50: '#F8ECEE' },
+        gold: { DEFAULT: '#B8924F', 400: '#D2B27A', 600: '#946F34', 50: '#F8EFDD' },
+        ink: { DEFAULT: '#2A1A1D', soft: '#5E4A4D', muted: '#93807F' },
+        sale: '#B8322A',
       },
       fontFamily: {
-        // Headings: elegant serif. Body: clean sans.
-        serif: ['"Playfair Display"', 'Georgia', 'serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        serif: ['"Bodoni Moda"', 'Georgia', 'serif'],
+        sans: ['Jost', 'system-ui', 'sans-serif'],
+        script: ['"Great Vibes"', 'cursive'],
       },
-      letterSpacing: { luxe: '0.18em' },
+      letterSpacing: { luxe: '0.14em' },
       boxShadow: {
-        soft: '0 10px 30px -12px rgba(29, 27, 25, 0.25)',
+        soft: '0 14px 34px -14px rgba(74, 16, 25, 0.35)',
         drawer: '-20px 0 50px -20px rgba(0, 0, 0, 0.35)',
       },
       keyframes: {

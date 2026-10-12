@@ -19,7 +19,7 @@ export default function AdminLayout() {
 
   return (
     <div className="min-h-screen bg-ivory-100 md:flex">
-      <aside className="bg-emerald text-ivory md:sticky md:top-0 md:h-screen md:w-60 md:shrink-0">
+      <aside className="bg-maroon text-ivory md:sticky md:top-0 md:h-screen md:w-60 md:shrink-0">
         <div className="flex items-center justify-between px-5 py-4 md:block md:py-8">
           <Link to="/admin" className="block">
             <span className="block font-serif text-xl uppercase tracking-luxe">Heaven</span>
@@ -36,7 +36,7 @@ export default function AdminLayout() {
               end={l.end}
               className={({ isActive }) =>
                 `block shrink-0 px-4 py-2.5 text-xs uppercase tracking-widest transition-colors ${
-                  isActive ? 'bg-ivory text-emerald' : 'text-ivory/80 hover:bg-emerald-600'
+                  isActive ? 'bg-ivory text-maroon' : 'text-ivory/80 hover:bg-maroon-600'
                 }`
               }
             >
@@ -57,7 +57,7 @@ export default function AdminLayout() {
       <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-10">
         {/* Mobile-only account bar (sidebar footer is hidden on small screens) */}
         <div className="mb-4 flex items-center justify-between text-xs uppercase tracking-widest md:hidden">
-          <Link to="/" className="text-emerald">View store</Link>
+          <Link to="/" className="text-maroon">View store</Link>
           <button onClick={logout}>Logout</button>
         </div>
         <Outlet />

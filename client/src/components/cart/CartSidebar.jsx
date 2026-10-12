@@ -64,7 +64,7 @@ export default function CartSidebar() {
               {remaining > 0 ? (
                 <>Add <strong className="text-ink">{formatPrice(remaining)}</strong> more for free delivery</>
               ) : (
-                <span className="text-emerald">You have free delivery</span>
+                <span className="text-maroon">You have free delivery</span>
               )}
               <div className="mt-2 h-1 bg-ivory-200"><div className="h-1 bg-gold transition-all" style={{ width: `${progress}%` }} /></div>
             </div>

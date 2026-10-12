@@ -58,7 +58,7 @@ export default function FilterPanel({ sizes, colors, minPrice, maxPrice, onChang
                 onClick={() => onChange({ size: toggleIn(sizes, s).join(',') })}
                 aria-pressed={on}
                 className={`min-w-11 border px-3 py-2 text-xs transition-colors ${
-                  on ? 'border-emerald bg-emerald text-ivory' : 'border-ivory-200 bg-white hover:border-emerald'
+                  on ? 'border-maroon bg-maroon text-ivory' : 'border-ivory-200 bg-white hover:border-maroon'
                 }`}
               >
                 {s}
@@ -92,18 +92,18 @@ export default function FilterPanel({ sizes, colors, minPrice, maxPrice, onChang
           <input
             type="number" min="0" inputMode="numeric" placeholder="Min" aria-label="Minimum price"
             value={min} onChange={(e) => setMin(e.target.value)}
-            className="w-full border border-ivory-200 bg-white px-3 py-2 text-sm focus:border-emerald focus:outline-none"
+            className="w-full border border-ivory-200 bg-white px-3 py-2 text-sm focus:border-maroon focus:outline-none"
           />
           <span className="text-ink-muted">to</span>
           <input
             type="number" min="0" inputMode="numeric" placeholder="Max" aria-label="Maximum price"
             value={max} onChange={(e) => setMax(e.target.value)}
-            className="w-full border border-ivory-200 bg-white px-3 py-2 text-sm focus:border-emerald focus:outline-none"
+            className="w-full border border-ivory-200 bg-white px-3 py-2 text-sm focus:border-maroon focus:outline-none"
           />
         </div>
         <button
           onClick={() => onChange({ minPrice: min, maxPrice: max })}
-          className="mt-2 w-full border border-emerald py-2 text-xs font-medium uppercase tracking-widest text-emerald hover:bg-emerald hover:text-ivory"
+          className="mt-2 w-full border border-maroon py-2 text-xs font-medium uppercase tracking-widest text-maroon hover:bg-maroon hover:text-ivory"
         >
           Apply price
         </button>

@@ -1,7 +1,8 @@
 /* ---------------------------------------------------------------------------
    index.css
-   Tailwind entry + a few global rules (base typography, scroll-reveal,
-   hidden scrollbars for horizontal sliders).
+   Tailwind entry + global look: cream page with soft warm glows, a gold
+   diamond divider, a Mughal-style lattice pattern for maroon sections, arch
+   (mehrab) image frames, slider helpers and scroll-reveal.
 --------------------------------------------------------------------------- */
 @tailwind base;
 @tailwind components;
@@ -11,6 +12,11 @@
   html { scroll-behavior: smooth; }
   body {
     @apply bg-ivory font-sans text-ink antialiased;
+    /* Two soft glows (gold top-left, maroon right) so the cream is never flat */
+    background-image:
+      radial-gradient(circle at 0% 0%, rgba(184, 146, 79, 0.12), transparent 38%),
+      radial-gradient(circle at 100% 22%, rgba(107, 29, 42, 0.07), transparent 42%);
+    background-repeat: no-repeat;
   }
   h1, h2, h3, h4 { @apply font-serif; }
   /* Keyboard users get a clear focus ring, mouse users do not */
@@ -19,8 +25,46 @@
 }
 
 @layer components {
-  /* Gold underline used under section headings */
-  .gold-rule { @apply mx-auto mt-3 block h-px w-14 bg-gold; }
+  /* Gold diamond divider used under section headings */
+  .gold-rule {
+    position: relative;
+    display: block;
+    width: 132px;
+    height: 12px;
+    margin: 14px auto 0;
+    background:
+      linear-gradient(#B8924F, #B8924F) left center / 52px 1px no-repeat,
+      linear-gradient(#B8924F, #B8924F) right center / 52px 1px no-repeat;
+  }
+  .gold-rule::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    background: #B8924F;
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  /* Lattice (jaali) pattern for maroon sections: newsletter, admin login */
+  .bg-jaali {
+    background-color: #6b1d2a;
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(210, 178, 122, 0.18), transparent 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23D2B27A' stroke-opacity='0.28' stroke-width='1'%3E%3Cpath d='M32 4 60 32 32 60 4 32z'/%3E%3Cpath d='M32 16 48 32 32 48 16 32z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* Soft rose-sand band with a fine dotted texture, used between cream sections */
+  .bg-blush-dots {
+    background-color: #f3e4db;
+    background-image: radial-gradient(rgba(107, 29, 42, 0.12) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+
+  /* Arch (mehrab) image frame */
+  .arch { border-top-left-radius: 999px; border-top-right-radius: 999px; }
+
   /* Horizontal slider that hides its scrollbar and snaps card by card */
   .slider { @apply flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2; scrollbar-width: none; }
   .slider::-webkit-scrollbar { display: none; }

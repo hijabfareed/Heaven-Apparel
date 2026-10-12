@@ -21,7 +21,7 @@ const Input = forwardRef(function Input({ label, error, hint, className = '', ..
         aria-invalid={Boolean(error)}
         className={[
           'w-full border bg-white px-4 py-3 text-sm text-ink placeholder:text-ink-muted',
-          'transition-colors focus:border-emerald focus:outline-none',
+          'transition-colors focus:border-maroon focus:outline-none',
           error ? 'border-sale' : 'border-ivory-200',
         ].join(' ')}
         {...props}

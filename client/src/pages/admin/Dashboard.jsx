@@ -16,7 +16,7 @@ import { StatusBadge, STATUSES } from '../../components/orders/OrderParts.jsx';
 const Stat = ({ label, value, note }) => (
   <Card>
     <p className="text-xs uppercase tracking-widest text-ink-muted">{label}</p>
-    <p className="mt-2 font-serif text-3xl text-emerald">{value}</p>
+    <p className="mt-2 font-serif text-3xl text-maroon">{value}</p>
     {note && <p className="mt-1 text-xs text-ink-soft">{note}</p>}
   </Card>
 );
