@@ -25,6 +25,7 @@ import Checkout from './pages/Checkout.jsx';
 import OrderConfirmation from './pages/OrderConfirmation.jsx';
 import Orders from './pages/Orders.jsx';
 import OrderDetail from './pages/OrderDetail.jsx';
+import AdminLogin from './pages/admin/AdminLogin.jsx';
 import Dashboard from './pages/admin/Dashboard.jsx';
 import AdminPlaceholder from './pages/admin/AdminPlaceholder.jsx';
 import NotFound from './pages/NotFound.jsx';
@@ -68,6 +69,9 @@ export default function App() {
 
                 <Route path="*" element={<NotFound />} />
               </Route>
+
+              {/* Separate admin sign-in page (public, no storefront header/footer) */}
+              <Route path="/admin/login" element={<AdminLogin />} />
 
               {/* Admins only: own layout (sidebar), no storefront header/footer */}
               <Route element={<AdminRoute />}>

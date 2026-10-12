@@ -2,7 +2,7 @@
 // ProtectedRoute.jsx
 // Route guards used in App.jsx:
 //   <ProtectedRoute>  -> any logged-in user (else redirect to /login)
-//   <AdminRoute>      -> role "admin" only (customers go back to home)
+//   <AdminRoute>      -> role "admin" only (everyone else goes to /admin/login)
 // The page the visitor wanted is passed in `state.from` so login can send
 // them back there afterwards.
 // ---------------------------------------------------------------------------
@@ -24,9 +24,8 @@ export function ProtectedRoute() {
 
 export function AdminRoute() {
   const { user, loading, isAdmin } = useAuth();
-  const location = useLocation();
   if (loading) return <Checking />;
-  if (!user) return <Navigate to="/login" replace state={{ from: location.pathname }} />;
-  if (!isAdmin) return <Navigate to="/" replace />;
+  // Anyone who is not a logged-in admin is sent to the separate admin login page
+  if (!user || !isAdmin) return <Navigate to="/admin/login" replace />;
   return <Outlet />;
 }
