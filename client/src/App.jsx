@@ -1,14 +1,15 @@
 // ---------------------------------------------------------------------------
 // App.jsx
 // Root component: wraps the app in its context providers and declares every
-// route. Pages are added here day by day.
+// route. Three route groups:
+//   1. Public + customer pages inside the storefront <Layout>
+//   3. everything else -> 404
 // ---------------------------------------------------------------------------
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { WishlistProvider } from './context/WishlistContext.jsx';
 import { CartProvider } from './context/CartContext.jsx';
 import Layout from './components/layout/Layout.jsx';
-import { ProtectedRoute, AdminRoute } from './components/layout/ProtectedRoute.jsx';
 import Container from './components/ui/Container.jsx';
 import Home from './pages/Home.jsx';
 import Login from './pages/Login.jsx';
@@ -23,7 +24,7 @@ import Orders from './pages/Orders.jsx';
 import OrderDetail from './pages/OrderDetail.jsx';
 import NotFound from './pages/NotFound.jsx';
 
-// Temporary page used until each real page is built on its day
+// Placeholder for features scheduled for later days (wishlist page = Day 21)
 const Placeholder = ({ title }) => (
   <Container className="py-24 text-center">
     <h1 className="text-3xl uppercase tracking-luxe">{title}</h1>
@@ -46,6 +47,7 @@ export default function App() {
                 {/* Catalogue */}
                 <Route path="/category/:slug" element={<ProductListing mode="category" />} />
                 <Route path="/collection/:slug" element={<ProductListing mode="collection" />} />
+                <Route path="/search" element={<ProductListing mode="search" />} />
                 <Route path="/product/:slug" element={<ProductDetail />} />
                 <Route path="/info/:slug" element={<InfoPage />} />
                 <Route path="/cart" element={<Cart />} />
@@ -59,13 +61,9 @@ export default function App() {
                   <Route path="/orders/:id" element={<OrderDetail />} />
                 </Route>
 
-                {/* Admins only */}
-                <Route element={<AdminRoute />}>
-                  <Route path="/admin" element={<Placeholder title="Admin" />} />
-                </Route>
-
                 <Route path="*" element={<NotFound />} />
               </Route>
+
             </Routes>
           </CartProvider>
         </WishlistProvider>

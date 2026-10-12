@@ -15,6 +15,7 @@ import { formatPrice } from '../../utils/format.js';
 import { MenuIcon, SearchIcon, UserIcon, HeartIcon, BagIcon } from '../ui/Icons.jsx';
 import MobileDrawer from './MobileDrawer.jsx';
 import AnnouncementBar from './AnnouncementBar.jsx';
+import SearchPanel from './SearchPanel.jsx';
 
 // Small icon button with an optional numeric badge
 function IconLink({ to, onClick, label, count, children }) {
@@ -75,12 +76,15 @@ function AccountMenu({ user, isAdmin, onLogout }) {
 export default function Header() {
   // useState: whether the mobile drawer is open
   const [menuOpen, setMenuOpen] = useState(false);
+  // useState: whether the search dropdown is open
+  const [searchOpen, setSearchOpen] = useState(false);
   const { user, isAdmin, logout } = useAuth();
   const { count: wishlistCount } = useWishlist();
   const { itemCount, subtotal, openCart } = useCart();
 
   // useCallback: stable function so MobileDrawer's effect does not re-subscribe each render
   const closeMenu = useCallback(() => setMenuOpen(false), []);
+  const closeSearch = useCallback(() => setSearchOpen(false), []);
 
   return (
     <header className="sticky top-0 z-50 bg-ivory/95 backdrop-blur">
@@ -94,7 +98,7 @@ export default function Header() {
               <MenuIcon className="h-6 w-6" />
             </button>
             <div className="hidden lg:block">
-              <IconLink to="/search" label="Search"><SearchIcon /></IconLink>
+              <IconLink onClick={() => setSearchOpen((o) => !o)} label="Search"><SearchIcon /></IconLink>
             </div>
           </div>
 
@@ -108,7 +112,7 @@ export default function Header() {
 
           {/* Right: icons */}
           <div className="flex items-center justify-end gap-0.5 sm:gap-1">
-            <div className="lg:hidden"><IconLink to="/search" label="Search"><SearchIcon /></IconLink></div>
+            <div className="lg:hidden"><IconLink onClick={() => setSearchOpen((o) => !o)} label="Search"><SearchIcon /></IconLink></div>
             <AccountMenu user={user} isAdmin={isAdmin} onLogout={logout} />
             <IconLink to="/wishlist" label="Wishlist" count={wishlistCount}><HeartIcon /></IconLink>
             <button
@@ -146,6 +150,7 @@ export default function Header() {
         </nav>
       </div>
 
+      <SearchPanel open={searchOpen} onClose={closeSearch} />
       <MobileDrawer open={menuOpen} onClose={closeMenu} user={user} onLogout={logout} />
     </header>
   );

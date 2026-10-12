@@ -21,3 +21,7 @@ export const fetchRelated = async (idOrSlug) => (await api.get(`/products/${idOr
 export const fetchCategories = async () => (await api.get('/categories')).data.data.categories;
 
 export const fetchCategory = async (slug) => (await api.get(`/categories/${slug}`)).data.data.category;
+
+// Up to 6 lightweight matches for the header search dropdown
+export const fetchSuggestions = async (q) =>
+  (await api.get('/products/suggestions', { params: { q } })).data.data.suggestions;
