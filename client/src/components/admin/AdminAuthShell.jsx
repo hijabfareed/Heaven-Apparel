@@ -11,7 +11,7 @@ export default function AdminAuthShell({ title, intro, children, links = [] }) {
     <div className="flex min-h-screen items-center justify-center bg-jaali px-4 py-10">
       <div className="w-full max-w-md bg-ivory p-8 shadow-soft sm:p-10">
         <div className="text-center">
-          <p className="font-brand text-2xl font-normal uppercase tracking-[0.14em] text-maroon">Heaven Apparel</p>
+          <p className="font-brand text-2xl font-normal uppercase tracking-[0.2em] text-maroon">Heaven Apparel</p>
           <p className="text-[10px] uppercase tracking-[0.45em] text-gold">Admin panel</p>
         </div>
         <h1 className="mt-6 text-center text-xl uppercase tracking-luxe">{title}</h1>
