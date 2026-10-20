@@ -22,6 +22,12 @@ const userSchema = new mongoose.Schema(
     role: { type: String, enum: ['user', 'admin'], default: 'user' },
     // A super admin is an admin who may also create and remove other admins (Day 20)
     isSuperAdmin: { type: Boolean, default: false },
+    // Set whenever the password changes. Login tokens issued BEFORE this moment stop working,
+    // so changing a password signs out every other session.
+    passwordChangedAt: { type: Date },
+    // "Forgot password": we store only a HASH of the emailed token, plus when it expires
+    resetPasswordToken: { type: String, select: false },
+    resetPasswordExpires: { type: Date, select: false },
   },
   { timestamps: true } // adds createdAt / updatedAt automatically
 );
@@ -30,6 +36,7 @@ const userSchema = new mongoose.Schema(
 userSchema.pre('save', async function hashPassword() {
   if (!this.isModified('password')) return;
   this.password = await bcrypt.hash(this.password, 12); // 12 = cost factor (salt rounds)
+  if (!this.isNew) this.passwordChangedAt = new Date(); // an existing account got a new password
 });
 
 // Compare a plain password with the stored hash (used at login)
@@ -41,6 +48,8 @@ userSchema.methods.comparePassword = function comparePassword(plain) {
 userSchema.set('toJSON', {
   transform: (doc, ret) => {
     delete ret.password;
+    delete ret.resetPasswordToken;
+    delete ret.resetPasswordExpires;
     delete ret.__v;
     return ret;
   },

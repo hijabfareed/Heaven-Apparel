@@ -11,6 +11,7 @@ import assert from 'node:assert/strict';
 process.env.NODE_ENV = 'test';
 process.env.USE_MEMORY_DB = 'true';
 process.env.JWT_SECRET = 'test-secret';
+process.env.AUTH_RATE_LIMIT = '100'; // enough for the many login/reset calls below; the last test still hits it
 
 let server;
 let base;
@@ -779,10 +780,138 @@ test('Day 20: removing admin access works, but not for yourself', async () => {
   assert.equal(list.body.data.admins.length, 1);
 });
 
+// ====================== PASSWORD CHANGE / RESET (admin) =====================
+// A throw-away admin is used here so the shared test tokens (ctx.userToken, ctx.adminToken) stay valid.
+const PW = { name: 'Password Test Admin', email: 'pw.admin@example.com', password: 'Original123' };
+
+test('Password: change-password needs the current password and signs out older sessions', async () => {
+  const created = await api('POST', '/admin/admins', { token: ctx.adminToken, body: PW });
+  assert.equal(created.status, 201);
+  ctx.pwAdminId = created.body.data.admin._id;
+  const login = await api('POST', '/auth/login', { body: { email: PW.email, password: PW.password } });
+  const oldToken = login.body.data.token;
+
+  const anon = await api('PUT', '/auth/change-password', { body: { currentPassword: PW.password, newPassword: 'Another123' } });
+  assert.equal(anon.status, 401);
+  const wrong = await api('PUT', '/auth/change-password', { token: oldToken, body: { currentPassword: 'WrongPass1', newPassword: 'Another123' } });
+  assert.equal(wrong.status, 400);
+  const weak = await api('PUT', '/auth/change-password', { token: oldToken, body: { currentPassword: PW.password, newPassword: 'short' } });
+  assert.equal(weak.status, 400);
+  const same = await api('PUT', '/auth/change-password', { token: oldToken, body: { currentPassword: PW.password, newPassword: PW.password } });
+  assert.equal(same.status, 400);
+
+  // wait one second so the new token's "issued at" can be told apart from the old one
+  await new Promise((r) => setTimeout(r, 1100));
+  const ok = await api('PUT', '/auth/change-password', { token: oldToken, body: { currentPassword: PW.password, newPassword: 'Another123' } });
+  assert.equal(ok.status, 200);
+  assert.equal(ok.body.data.user.password, undefined);
+  assert.ok(ok.body.data.token);
+
+  const oldSession = await api('GET', '/auth/me', { token: oldToken });
+  assert.equal(oldSession.status, 401); // signed out everywhere else
+  const newSession = await api('GET', '/auth/me', { token: ok.body.data.token });
+  assert.equal(newSession.status, 200);
+
+  const oldLogin = await api('POST', '/auth/login', { body: { email: PW.email, password: PW.password } });
+  assert.equal(oldLogin.status, 401);
+  const newLogin = await api('POST', '/auth/login', { body: { email: PW.email, password: 'Another123' } });
+  assert.equal(newLogin.status, 200);
+  ctx.pwCurrent = 'Another123';
+});
+
+test('Password: forgot-password never reveals which emails exist and only emails admins', async () => {
+  const { sentMessages } = await import('../utils/mailer.js');
+  const before = sentMessages.length;
+
+  const unknown = await api('POST', '/auth/forgot-password', { body: { email: 'nobody@example.com' } });
+  const customer = await api('POST', '/auth/forgot-password', { body: { email: 'customer@example.com' } });
+  const admin = await api('POST', '/auth/forgot-password', { body: { email: PW.email } });
+  assert.equal(unknown.status, 200);
+  assert.equal(customer.status, 200);
+  assert.equal(admin.status, 200);
+  // identical answer for all three
+  assert.equal(unknown.body.message, admin.body.message);
+  assert.equal(customer.body.message, admin.body.message);
+  // but only the admin got a (development) email
+  assert.equal(sentMessages.length, before + 1);
+  const mail = sentMessages[sentMessages.length - 1];
+  assert.equal(mail.to, PW.email);
+  assert.match(mail.link, /\/admin\/reset-password\/[a-f0-9]{64}$/);
+
+  const badEmail = await api('POST', '/auth/forgot-password', { body: { email: 'not-an-email' } });
+  assert.equal(badEmail.status, 400);
+});
+
+test('Password: the emailed link sets a new password once and signs out old sessions', async () => {
+  const { sentMessages } = await import('../utils/mailer.js');
+  const token = sentMessages[sentMessages.length - 1].link.split('/').pop();
+
+  const badToken = await api('POST', '/auth/reset-password', { body: { token: 'f'.repeat(64), password: 'Fresh12345' } });
+  assert.equal(badToken.status, 400);
+  const weak = await api('POST', '/auth/reset-password', { body: { token, password: 'short' } });
+  assert.equal(weak.status, 400);
+
+  const sessionBefore = (await api('POST', '/auth/login', { body: { email: PW.email, password: ctx.pwCurrent } })).body.data.token;
+  await new Promise((r) => setTimeout(r, 1100));
+  const ok = await api('POST', '/auth/reset-password', { body: { token, password: 'Fresh12345' } });
+  assert.equal(ok.status, 200);
+
+  const reuse = await api('POST', '/auth/reset-password', { body: { token, password: 'Another12345' } });
+  assert.equal(reuse.status, 400); // single use
+
+  assert.equal((await api('GET', '/auth/me', { token: sessionBefore })).status, 401);
+  assert.equal((await api('POST', '/auth/login', { body: { email: PW.email, password: ctx.pwCurrent } })).status, 401);
+  const login = await api('POST', '/auth/login', { body: { email: PW.email, password: 'Fresh12345' } });
+  assert.equal(login.status, 200);
+  ctx.pwCurrent = 'Fresh12345';
+});
+
+test('Password: an expired reset link is refused', async () => {
+  const { sentMessages } = await import('../utils/mailer.js');
+  await api('POST', '/auth/forgot-password', { body: { email: PW.email } });
+  const token = sentMessages[sentMessages.length - 1].link.split('/').pop();
+
+  // pretend 31 minutes passed
+  const { default: User } = await import('../models/User.js');
+  await User.updateOne({ email: PW.email }, { resetPasswordExpires: new Date(Date.now() - 60 * 1000) });
+
+  const expired = await api('POST', '/auth/reset-password', { body: { token, password: 'Another12345' } });
+  assert.equal(expired.status, 400);
+  assert.match(expired.body.message, /expired|invalid/i);
+});
+
+test('Password: a super admin can set a temporary password for another admin', async () => {
+  const url = `/admin/admins/${ctx.pwAdminId}/reset-password`;
+
+  const asCustomer = await api('POST', url, { token: ctx.userToken, body: { password: 'Temporary123' } });
+  assert.equal(asCustomer.status, 403);
+  const login = await api('POST', '/auth/login', { body: { email: PW.email, password: ctx.pwCurrent } });
+  const asNormalAdmin = await api('POST', url, { token: login.body.data.token, body: { password: 'Temporary123' } });
+  assert.equal(asNormalAdmin.status, 403); // not a super admin
+
+  const weak = await api('POST', url, { token: ctx.adminToken, body: { password: 'short' } });
+  assert.equal(weak.status, 400);
+  const unknown = await api('POST', '/admin/admins/6acc00000000000000000000/reset-password', { token: ctx.adminToken, body: { password: 'Temporary123' } });
+  assert.equal(unknown.status, 404);
+  const me = (await api('GET', '/auth/me', { token: ctx.adminToken })).body.data.user;
+  const self = await api('POST', `/admin/admins/${me._id}/reset-password`, { token: ctx.adminToken, body: { password: 'Temporary123' } });
+  assert.equal(self.status, 400);
+
+  await new Promise((r) => setTimeout(r, 1100));
+  const ok = await api('POST', url, { token: ctx.adminToken, body: { password: 'Temporary123' } });
+  assert.equal(ok.status, 200);
+  assert.equal((await api('GET', '/auth/me', { token: login.body.data.token })).status, 401); // their session ended
+  assert.equal((await api('POST', '/auth/login', { body: { email: PW.email, password: ctx.pwCurrent } })).status, 401);
+  assert.equal((await api('POST', '/auth/login', { body: { email: PW.email, password: 'Temporary123' } })).status, 200);
+
+  // tidy up so later tests (admin count) are not affected
+  await api('DELETE', `/admin/admins/${ctx.pwAdminId}`, { token: ctx.adminToken });
+});
+
 // Keep this LAST among auth tests: it deliberately exhausts the rate limit
 test('Day 4: auth routes are rate limited (429 after too many attempts)', async () => {
   let hit429 = false;
-  for (let i = 0; i < 60 && !hit429; i += 1) {
+  for (let i = 0; i < 200 && !hit429; i += 1) {
     const { status } = await api('POST', '/auth/login', { body: { email: 'x@example.com', password: 'nope' } });
     if (status === 429) hit429 = true;
   }

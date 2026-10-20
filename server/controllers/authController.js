@@ -1,9 +1,15 @@
 // ---------------------------------------------------------------------------
 // authController.js
-//   POST /api/auth/signup  -> create a customer account, return user + token
-//   POST /api/auth/login   -> verify credentials, return user + token
-//   GET  /api/auth/me      -> current user (needs a valid token)
+//   POST /api/auth/signup           -> create a customer account, return user + token
+//   POST /api/auth/login            -> verify credentials, return user + token
+//   GET  /api/auth/me               -> current user (needs a valid token)
+//   PUT  /api/auth/change-password  -> logged-in user changes their own password
+//   POST /api/auth/forgot-password  -> admin asks for a reset link by email
+//   POST /api/auth/reset-password   -> admin sets a new password using that link
 // ---------------------------------------------------------------------------
+import crypto from 'crypto';
+import { config } from '../config/env.js';
+import { sendPasswordResetEmail } from '../utils/mailer.js';
 import User from '../models/User.js';
 import { generateToken } from '../utils/generateToken.js';
 import { ApiError, asyncHandler, sendSuccess } from '../utils/apiResponse.js';
@@ -34,4 +40,59 @@ export const login = asyncHandler(async (req, res) => {
 
 export const getMe = asyncHandler(async (req, res) => {
   sendSuccess(res, { user: req.user });
+});
+
+// PUT /api/auth/change-password   body: { currentPassword, newPassword }
+// Needs the CURRENT password, so a stolen session alone cannot change it. All other
+// sessions are signed out (passwordChangedAt); a fresh token for this one is returned.
+export const changePassword = asyncHandler(async (req, res) => {
+  const { currentPassword, newPassword } = req.body;
+  const user = await User.findById(req.user._id).select('+password');
+  if (!(await user.comparePassword(currentPassword))) throw new ApiError(400, 'Your current password is not correct');
+  if (await user.comparePassword(newPassword)) throw new ApiError(400, 'Choose a password different from the current one');
+
+  user.password = newPassword; // hashed by the model's pre-save hook
+  await user.save();
+  sendSuccess(res, { user, token: generateToken(user) }, 'Password changed');
+});
+
+// POST /api/auth/forgot-password   body: { email }
+// ALWAYS answers the same way, whether or not the email exists, so nobody can use this to
+// find out which addresses are admins. Only admin accounts receive a reset link.
+export const forgotPassword = asyncHandler(async (req, res) => {
+  const reply = 'If that email belongs to an admin account, a reset link has been sent. It is valid for 30 minutes.';
+  const user = await User.findOne({ email: req.body.email, role: 'admin' });
+
+  if (user) {
+    const rawToken = crypto.randomBytes(32).toString('hex'); // what goes in the email link
+    // Only a hash is stored, so a database leak does not expose usable links
+    user.resetPasswordToken = crypto.createHash('sha256').update(rawToken).digest('hex');
+    user.resetPasswordExpires = new Date(Date.now() + 30 * 60 * 1000);
+    await user.save();
+
+    const link = `${config.clientUrl}/admin/reset-password/${rawToken}`;
+    try {
+      await sendPasswordResetEmail({ to: user.email, name: user.name, link });
+    } catch (err) {
+      console.error('Could not send the reset email:', err.message);
+    }
+  }
+  sendSuccess(res, null, reply);
+});
+
+// POST /api/auth/reset-password   body: { token, password }
+export const resetPassword = asyncHandler(async (req, res) => {
+  const hashed = crypto.createHash('sha256').update(req.body.token).digest('hex');
+  const user = await User.findOne({
+    resetPasswordToken: hashed,
+    resetPasswordExpires: { $gt: new Date() }, // not expired
+    role: 'admin',
+  }).select('+resetPasswordToken +resetPasswordExpires');
+  if (!user) throw new ApiError(400, 'This reset link is invalid or has expired. Request a new one.');
+
+  user.password = req.body.password;
+  user.resetPasswordToken = undefined; // single use
+  user.resetPasswordExpires = undefined;
+  await user.save();
+  sendSuccess(res, null, 'Password updated. You can now sign in.');
 });

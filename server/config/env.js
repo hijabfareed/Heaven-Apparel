@@ -27,6 +27,15 @@ export const config = {
     email: env.SEED_ADMIN_EMAIL || 'admin@heavenapparel.pk',
     password: env.SEED_ADMIN_PASSWORD || 'Admin@12345',
   },
+  // Outgoing email (password reset links). Leave SMTP_HOST empty to print the link in the server console instead.
+  smtp: {
+    host: env.SMTP_HOST,
+    port: Number(env.SMTP_PORT) || 587,
+    secure: env.SMTP_SECURE === 'true', // true for port 465
+    user: env.SMTP_USER,
+    pass: env.SMTP_PASS,
+    from: env.MAIL_FROM || 'Heaven Apparel <no-reply@heavenapparel.pk>',
+  },
   cloudinary: {
     cloudName: env.CLOUDINARY_CLOUD_NAME,
     apiKey: env.CLOUDINARY_API_KEY,

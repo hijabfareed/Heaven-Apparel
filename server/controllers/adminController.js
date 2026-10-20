@@ -7,6 +7,7 @@
 //   PUT /api/admin/orders/:id/status -> move an order to Processing / Shipped / Delivered
 //   GET    /api/admin/admins         -> list admin accounts            (super admin only)
 //   POST   /api/admin/admins         -> create a new admin account     (super admin only)
+//   POST   /api/admin/admins/:id/reset-password -> set a temporary password for an admin (super admin only)
 //   DELETE /api/admin/admins/:id     -> remove someone's admin access  (super admin only)
 // (Products are managed in productController, categories in categoryController.)
 // ---------------------------------------------------------------------------
@@ -140,4 +141,19 @@ export const removeAdmin = asyncHandler(async (req, res) => {
   target.role = 'user';
   await target.save();
   sendSuccess(res, { user: target }, 'Admin access removed');
+});
+
+// POST /api/admin/admins/:id/reset-password   body: { password }
+// For an admin who is locked out. Sets the password you choose (share it privately); the model
+// then signs that admin out everywhere. Your own password is changed from "My account" instead.
+export const resetAdminPassword = asyncHandler(async (req, res) => {
+  if (!mongoose.isValidObjectId(req.params.id)) throw new ApiError(404, 'Admin not found');
+  const target = await User.findOne({ _id: req.params.id, role: 'admin' });
+  if (!target) throw new ApiError(404, 'Admin not found');
+  if (String(target._id) === String(req.user._id)) {
+    throw new ApiError(400, 'Use "My account" to change your own password');
+  }
+  target.password = req.body.password;
+  await target.save();
+  sendSuccess(res, null, `Password reset for ${target.name}`);
 });

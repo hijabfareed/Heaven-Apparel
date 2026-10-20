@@ -16,7 +16,10 @@ const userFromRequest = async (req) => {
   const header = req.headers.authorization || '';
   if (!header.startsWith('Bearer ')) return null;
   const decoded = jwt.verify(header.slice(7), config.jwtSecret); // throws if invalid/expired
-  return User.findById(decoded.id);
+  const user = await User.findById(decoded.id);
+  // A token issued before the password was last changed is no longer valid (decoded.iat is in seconds)
+  if (user?.passwordChangedAt && Math.floor(user.passwordChangedAt.getTime() / 1000) > decoded.iat) return null;
+  return user;
 };
 
 export const protect = asyncHandler(async (req, res, next) => {

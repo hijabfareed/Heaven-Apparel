@@ -97,3 +97,29 @@ export const categoryUpdateRules = [
   body('order').optional({ values: 'falsy' }).isInt({ min: 0, max: 99 }).withMessage('Order must be a number from 0 to 99'),
   body('filter').optional().isIn(FILTERS).withMessage('Invalid category type'),
 ];
+
+// ---- Password reset / change ----
+// One reusable strength rule: 8 to 72 characters with a letter and a number
+const strongPassword = (field, label = 'Password') =>
+  body(field)
+    .isString()
+    .isLength({ min: 8, max: 72 })
+    .withMessage(`${label} must be at least 8 characters`)
+    .matches(/[A-Za-z]/)
+    .withMessage(`${label} needs at least one letter`)
+    .matches(/\d/)
+    .withMessage(`${label} needs at least one number`);
+
+export const changePasswordRules = [
+  body('currentPassword').isString().notEmpty().withMessage('Enter your current password'),
+  strongPassword('newPassword', 'New password'),
+];
+export const forgotPasswordRules = [
+  body('email').isString().trim().isEmail().withMessage('Enter a valid email').normalizeEmail({ gmail_remove_dots: false }),
+];
+export const resetPasswordRules = [
+  body('token').isString().isLength({ min: 20, max: 200 }).withMessage('This reset link is not valid'),
+  strongPassword('password', 'Password'),
+];
+// A super admin sets a temporary password for another admin
+export const adminResetRules = [strongPassword('password', 'Temporary password')];

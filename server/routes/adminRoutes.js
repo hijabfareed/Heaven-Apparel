@@ -4,10 +4,10 @@
 // ---------------------------------------------------------------------------
 import { Router } from 'express';
 import {
-  getStats, getAdminOrders, getAdminOrder, updateOrderStatus, listAdmins, createAdmin, removeAdmin,
+  getStats, getAdminOrders, getAdminOrder, updateOrderStatus, listAdmins, createAdmin, removeAdmin, resetAdminPassword,
 } from '../controllers/adminController.js';
 import { validate } from '../middleware/validate.js';
-import { orderStatusRules, signupRules } from '../middleware/validators.js';
+import { orderStatusRules, signupRules, adminResetRules } from '../middleware/validators.js';
 import { protect, adminOnly, superAdminOnly } from '../middleware/auth.js';
 import { authLimiter } from '../middleware/rateLimiters.js';
 
@@ -22,6 +22,7 @@ router.put('/orders/:id/status', orderStatusRules, validate, updateOrderStatus);
 // Admin accounts: only a super admin may list, create or remove admins
 router.get('/admins', superAdminOnly, listAdmins);
 router.post('/admins', superAdminOnly, authLimiter, signupRules, validate, createAdmin);
+router.post('/admins/:id/reset-password', superAdminOnly, authLimiter, adminResetRules, validate, resetAdminPassword);
 router.delete('/admins/:id', superAdminOnly, removeAdmin);
 
 export default router;

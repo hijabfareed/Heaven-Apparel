@@ -7,7 +7,7 @@ import rateLimit from 'express-rate-limit';
 
 export const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  limit: 30, // max requests per IP per window
+  limit: Number(process.env.AUTH_RATE_LIMIT) || 30, // max requests per IP per window (tests raise it)
   standardHeaders: true,
   legacyHeaders: false,
   handler: (req, res) =>
