@@ -2,6 +2,7 @@
 // auth.js (middleware)
 //   protect   -> request must carry a valid JWT; attaches req.user
 //   adminOnly -> must run AFTER protect; only role "admin" may continue
+//   superAdminOnly -> must run AFTER protect; only admins with isSuperAdmin may continue
 //   optionalAuth -> attaches req.user if a valid token exists, never blocks
 // Usage in a route:  router.post('/', protect, adminOnly, createProduct)
 // ---------------------------------------------------------------------------
@@ -36,5 +37,10 @@ export const optionalAuth = asyncHandler(async (req, res, next) => {
 
 export const adminOnly = (req, res, next) => {
   if (req.user?.role !== 'admin') throw new ApiError(403, 'Admin access only');
+  next();
+};
+
+export const superAdminOnly = (req, res, next) => {
+  if (req.user?.role !== 'admin' || !req.user.isSuperAdmin) throw new ApiError(403, 'Super admin access only');
   next();
 };

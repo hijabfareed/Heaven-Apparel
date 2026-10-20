@@ -7,11 +7,15 @@
 import multer from 'multer';
 import { ApiError } from '../utils/apiResponse.js';
 
-export const uploadImages = multer({
+// Shared rules: memory storage, images only, max 5 MB
+const imageUpload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 5 * 1024 * 1024, files: 6 },
   fileFilter: (req, file, cb) => {
     if (file.mimetype.startsWith('image/')) return cb(null, true);
     return cb(new ApiError(400, 'Only image files are allowed'));
   },
-}).array('images', 6); // form field name: "images"
+});
+
+export const uploadImages = imageUpload.array('images', 6); // products: form field "images" (up to 6)
+export const uploadImage = imageUpload.single('image'); // categories: form field "image" (one file)

@@ -20,6 +20,8 @@ const userSchema = new mongoose.Schema(
     // select:false means queries do NOT return the hash unless asked with .select('+password')
     password: { type: String, required: [true, 'Password is required'], minlength: 8, select: false },
     role: { type: String, enum: ['user', 'admin'], default: 'user' },
+    // A super admin is an admin who may also create and remove other admins (Day 20)
+    isSuperAdmin: { type: Boolean, default: false },
   },
   { timestamps: true } // adds createdAt / updatedAt automatically
 );

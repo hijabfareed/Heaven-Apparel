@@ -82,3 +82,18 @@ export const productUpdateRules = [
 export const orderStatusRules = [
   body('status').isIn(ORDER_STATUSES).withMessage(`Status must be one of: ${ORDER_STATUSES.join(', ')}`),
 ];
+
+// ---- Admin: categories (multipart form, so numbers arrive as strings) ----
+const FILTERS = ['none', 'newArrival', 'sale'];
+export const categoryCreateRules = [
+  body('name').isString().trim().isLength({ min: 2, max: 40 }).withMessage('Category name must be 2 to 40 characters'),
+  body('description').optional({ values: 'falsy' }).isString().trim().isLength({ max: 200 }).withMessage('Description is too long (max 200)'),
+  body('order').optional({ values: 'falsy' }).isInt({ min: 0, max: 99 }).withMessage('Order must be a number from 0 to 99'),
+  body('filter').optional().isIn(FILTERS).withMessage('Invalid category type'),
+];
+export const categoryUpdateRules = [
+  body('name').optional().isString().trim().isLength({ min: 2, max: 40 }).withMessage('Category name must be 2 to 40 characters'),
+  body('description').optional({ values: 'falsy' }).isString().trim().isLength({ max: 200 }).withMessage('Description is too long (max 200)'),
+  body('order').optional({ values: 'falsy' }).isInt({ min: 0, max: 99 }).withMessage('Order must be a number from 0 to 99'),
+  body('filter').optional().isIn(FILTERS).withMessage('Invalid category type'),
+];

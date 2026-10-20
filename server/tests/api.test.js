@@ -626,6 +626,159 @@ test('Day 19: moving an order backwards removes the later steps; setting the sam
   assert.equal(stats.body.data.ordersByStatus.Delivered, 1);
 });
 
+// ============================ DAY 20 ========================================
+test('Day 20: categories list can include how many products each one has', async () => {
+  const { status, body } = await api('GET', '/categories?counts=true');
+  assert.equal(status, 200);
+  const cats = body.data.categories;
+  assert.equal(cats.length, 7);
+  assert.ok(cats.every((c) => c.productCount === 4));
+});
+
+test('Day 20: admin creates a category (image link), it gets a slug and shows in the public list', async () => {
+  const form = productForm({
+    name: 'Bridal Accessories', description: 'Jewellery and potlis to complete the look.', order: '8', filter: 'none',
+    imageUrl: '/assets/products/formal-gold-embroidered.jpg',
+  });
+  const { status, body } = await apiForm('POST', '/categories', form, ctx.adminToken);
+  assert.equal(status, 201);
+  const c = body.data.category;
+  assert.equal(c.slug, 'bridal-accessories');
+  assert.equal(c.order, 8);
+  assert.equal(c.image, '/assets/products/formal-gold-embroidered.jpg');
+  ctx.newCategoryId = c._id;
+
+  const bySlug = await api('GET', '/categories/bridal-accessories');
+  assert.equal(bySlug.status, 200);
+  const list = await api('GET', '/categories');
+  assert.equal(list.body.data.categories.length, 8);
+});
+
+test('Day 20: category form is validated and protected', async () => {
+  const ok = { name: 'Dupatta Edit', imageUrl: '/assets/products/pret-pink-solid.jpg' };
+
+  const anon = await apiForm('POST', '/categories', productForm(ok));
+  assert.equal(anon.status, 401);
+  const customer = await apiForm('POST', '/categories', productForm(ok), ctx.userToken);
+  assert.equal(customer.status, 403);
+
+  const shortName = await apiForm('POST', '/categories', productForm({ ...ok, name: 'A' }), ctx.adminToken);
+  assert.equal(shortName.status, 400);
+  const noImage = await apiForm('POST', '/categories', productForm({ name: 'Dupatta Edit' }), ctx.adminToken);
+  assert.equal(noImage.status, 400);
+  const badLink = await apiForm('POST', '/categories', productForm({ ...ok, imageUrl: 'javascript:alert(1)' }), ctx.adminToken);
+  assert.equal(badLink.status, 400);
+  const badType = await apiForm('POST', '/categories', productForm({ ...ok, filter: 'everything' }), ctx.adminToken);
+  assert.equal(badType.status, 400);
+  const duplicate = await apiForm('POST', '/categories', productForm({ ...ok, name: 'Bridal Accessories' }), ctx.adminToken);
+  assert.equal(duplicate.status, 409);
+});
+
+test('Day 20: admin edits a category; the slug stays the same so links keep working', async () => {
+  const form = productForm({ name: 'Bridal Jewellery', description: 'Updated description.', order: '9' });
+  const { status, body } = await apiForm('PUT', `/categories/${ctx.newCategoryId}`, form, ctx.adminToken);
+  assert.equal(status, 200);
+  assert.equal(body.data.category.name, 'Bridal Jewellery');
+  assert.equal(body.data.category.slug, 'bridal-accessories'); // unchanged
+  assert.equal(body.data.category.order, 9);
+  assert.equal(body.data.category.image, '/assets/products/formal-gold-embroidered.jpg'); // image kept
+
+  const stillThere = await api('GET', '/categories/bridal-accessories');
+  assert.equal(stillThere.body.data.category.name, 'Bridal Jewellery');
+});
+
+test('Day 20: a category with products cannot be deleted; an empty one can; built-in ones cannot', async () => {
+  // put one product into the new category
+  const product = (await api('GET', '/products/lilac-chiffon')).body.data.product;
+  const original = product.category._id;
+  const move = await apiForm('PUT', `/products/${product._id}`, productForm({ category: ctx.newCategoryId }), ctx.adminToken);
+  assert.equal(move.status, 200);
+
+  const blocked = await api('DELETE', `/categories/${ctx.newCategoryId}`, { token: ctx.adminToken });
+  assert.equal(blocked.status, 409);
+  assert.match(blocked.body.message, /1 product/);
+
+  // move it back, then deletion works
+  await apiForm('PUT', `/products/${product._id}`, productForm({ category: original }), ctx.adminToken);
+  const asCustomer = await api('DELETE', `/categories/${ctx.newCategoryId}`, { token: ctx.userToken });
+  assert.equal(asCustomer.status, 403);
+  const deleted = await api('DELETE', `/categories/${ctx.newCategoryId}`, { token: ctx.adminToken });
+  assert.equal(deleted.status, 200);
+  const gone = await api('GET', '/categories/bridal-accessories');
+  assert.equal(gone.status, 404);
+
+  // built-in "smart" categories are protected
+  const sale = (await api('GET', '/categories/sale')).body.data.category;
+  const protectedDelete = await api('DELETE', `/categories/${sale._id}`, { token: ctx.adminToken });
+  assert.equal(protectedDelete.status, 400);
+  assert.match(protectedDelete.body.message, /built-in/);
+});
+
+test('Day 20: the seeded admin is a super admin and can list admin accounts', async () => {
+  const me = await api('GET', '/auth/me', { token: ctx.adminToken });
+  assert.equal(me.body.data.user.isSuperAdmin, true);
+
+  const anon = await api('GET', '/admin/admins');
+  assert.equal(anon.status, 401);
+  const customer = await api('GET', '/admin/admins', { token: ctx.userToken });
+  assert.equal(customer.status, 403);
+
+  const { status, body } = await api('GET', '/admin/admins', { token: ctx.adminToken });
+  assert.equal(status, 200);
+  assert.equal(body.data.admins.length, 1);
+  assert.equal(body.data.admins[0].isSuperAdmin, true);
+  assert.equal(body.data.admins[0].password, undefined); // never returned
+});
+
+test('Day 20: super admin creates a normal admin; that admin works but cannot manage admins', async () => {
+  const payload = { name: 'Second Admin', email: 'second.admin@example.com', password: 'Secret123' };
+
+  const weak = await api('POST', '/admin/admins', { token: ctx.adminToken, body: { ...payload, password: 'short' } });
+  assert.equal(weak.status, 400);
+  const dup = await api('POST', '/admin/admins', { token: ctx.adminToken, body: { ...payload, email: 'customer@example.com' } });
+  assert.equal(dup.status, 409);
+  const asCustomer = await api('POST', '/admin/admins', { token: ctx.userToken, body: payload });
+  assert.equal(asCustomer.status, 403);
+
+  const created = await api('POST', '/admin/admins', { token: ctx.adminToken, body: payload });
+  assert.equal(created.status, 201);
+  assert.equal(created.body.data.admin.role, 'admin');
+  assert.equal(created.body.data.admin.isSuperAdmin, false);
+  assert.equal(created.body.data.admin.password, undefined);
+  ctx.secondAdminId = created.body.data.admin._id;
+
+  // the new admin can log in and use the admin API ...
+  const login = await api('POST', '/auth/login', { body: { email: payload.email, password: payload.password } });
+  assert.equal(login.status, 200);
+  ctx.secondAdminToken = login.body.data.token;
+  const stats = await api('GET', '/admin/stats', { token: ctx.secondAdminToken });
+  assert.equal(stats.status, 200);
+
+  // ... but is not allowed to list, create or remove admins
+  const list = await api('GET', '/admin/admins', { token: ctx.secondAdminToken });
+  assert.equal(list.status, 403);
+  const create = await api('POST', '/admin/admins', { token: ctx.secondAdminToken, body: { ...payload, email: 'third@example.com' } });
+  assert.equal(create.status, 403);
+});
+
+test('Day 20: removing admin access works, but not for yourself', async () => {
+  const me = (await api('GET', '/auth/me', { token: ctx.adminToken })).body.data.user;
+  const self = await api('DELETE', `/admin/admins/${me._id}`, { token: ctx.adminToken });
+  assert.equal(self.status, 400);
+
+  const notAdmin = await api('DELETE', '/admin/admins/6acc00000000000000000000', { token: ctx.adminToken });
+  assert.equal(notAdmin.status, 404);
+
+  const removed = await api('DELETE', `/admin/admins/${ctx.secondAdminId}`, { token: ctx.adminToken });
+  assert.equal(removed.status, 200);
+
+  // their old token no longer opens the admin API (the role is read from the database each time)
+  const stats = await api('GET', '/admin/stats', { token: ctx.secondAdminToken });
+  assert.equal(stats.status, 403);
+  const list = await api('GET', '/admin/admins', { token: ctx.adminToken });
+  assert.equal(list.body.data.admins.length, 1);
+});
+
 // Keep this LAST among auth tests: it deliberately exhausts the rate limit
 test('Day 4: auth routes are rate limited (429 after too many attempts)', async () => {
   let hit429 = false;

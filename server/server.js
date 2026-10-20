@@ -7,6 +7,7 @@ import app from './app.js';
 import { config } from './config/env.js';
 import { connectDB } from './config/db.js';
 import { seedDatabase } from './seed/seedRunner.js';
+import { ensureSuperAdmin } from './utils/ensureSuperAdmin.js';
 
 const start = async () => {
   try {
@@ -14,6 +15,9 @@ const start = async () => {
 
     // In-memory mode starts empty every time, so fill it automatically
     if (config.useMemoryDb) await seedDatabase();
+
+    // Older databases have admins but no super admin: promote one so the Admins page is usable
+    await ensureSuperAdmin();
 
     if (!process.env.JWT_SECRET) {
       console.warn('JWT_SECRET is empty: using an insecure development secret. Set it in server/.env.');

@@ -5,7 +5,10 @@
 //   GET /api/admin/orders            -> all orders: search, status filter, pagination
 //   GET /api/admin/orders/:id        -> one order with its customer
 //   PUT /api/admin/orders/:id/status -> move an order to Processing / Shipped / Delivered
-// (Admin product management is in productController; categories arrive on Day 20.)
+//   GET    /api/admin/admins         -> list admin accounts            (super admin only)
+//   POST   /api/admin/admins         -> create a new admin account     (super admin only)
+//   DELETE /api/admin/admins/:id     -> remove someone's admin access  (super admin only)
+// (Products are managed in productController, categories in categoryController.)
 // ---------------------------------------------------------------------------
 import Order from '../models/Order.js';
 import Product from '../models/Product.js';
@@ -100,4 +103,38 @@ export const updateOrderStatus = asyncHandler(async (req, res) => {
 
   await order.populate('user', 'name email');
   sendSuccess(res, { order }, `Order moved to ${status}`);
+});
+
+// ---------------------------------------------------------------------------
+// ADMIN ACCOUNTS (super admin only). The route file adds `superAdminOnly`.
+// ---------------------------------------------------------------------------
+
+// GET /api/admin/admins: everyone with role "admin", super admins first
+export const listAdmins = asyncHandler(async (req, res) => {
+  const admins = await User.find({ role: 'admin' }).sort({ isSuperAdmin: -1, createdAt: 1 });
+  sendSuccess(res, { admins });
+});
+
+// POST /api/admin/admins   body: { name, email, password }
+// Creates a brand-new account that is an admin from the start (never a super admin).
+export const createAdmin = asyncHandler(async (req, res) => {
+  const { name, email, password } = req.body;
+  if (await User.findOne({ email })) {
+    throw new ApiError(409, 'An account with this email already exists. Use a different email for the new admin.');
+  }
+  const admin = await User.create({ name, email, password, role: 'admin', isSuperAdmin: false });
+  sendSuccess(res, { admin }, 'Admin account created', 201);
+});
+
+// DELETE /api/admin/admins/:id: takes admin rights away (the account stays as a normal customer)
+export const removeAdmin = asyncHandler(async (req, res) => {
+  if (!mongoose.isValidObjectId(req.params.id)) throw new ApiError(404, 'Admin not found');
+  const target = await User.findOne({ _id: req.params.id, role: 'admin' });
+  if (!target) throw new ApiError(404, 'Admin not found');
+  if (String(target._id) === String(req.user._id)) throw new ApiError(400, 'You cannot remove your own admin access');
+  if (target.isSuperAdmin) throw new ApiError(400, 'A super admin cannot be removed');
+
+  target.role = 'user';
+  await target.save();
+  sendSuccess(res, { user: target }, 'Admin access removed');
 });

@@ -43,11 +43,12 @@ export const seedDatabase = async ({ log = true } = {}) => {
     admin.name = name;
     admin.password = password;
     admin.role = 'admin';
+    admin.isSuperAdmin = true;
   } else {
-    admin = new User({ name, email, password, role: 'admin' });
+    admin = new User({ name, email, password, role: 'admin', isSuperAdmin: true });
   }
   await admin.save();
-  say(`Admin ready: ${email}`);
+  say(`Super admin ready: ${email}`);
 
   return { categories: createdCategories.length, products: docs.length, adminEmail: email };
 };
