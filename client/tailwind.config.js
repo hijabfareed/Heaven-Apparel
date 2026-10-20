@@ -26,8 +26,7 @@ export default {
       fontFamily: {
         serif: ['Marcellus', 'Georgia', 'serif'], // headings, product names
         sans: ['Jost', 'system-ui', 'sans-serif'], // body text
-        logo: ['Cinzel', 'Georgia', 'serif'], // small Roman-capital labels
-        brand: ['Italiana', 'Cinzel', 'Georgia', 'serif'], // the "Heaven Apparel" wordmark (slim high-fashion capitals)
+        logo: ['Cinzel', 'Georgia', 'serif'], // brand name (Roman capitals)
         hero: ['"Tenor Sans"', 'system-ui', 'sans-serif'], // big "SHOP NOW" text
         script: ['Allura', 'cursive'], // handwritten accents
       },
