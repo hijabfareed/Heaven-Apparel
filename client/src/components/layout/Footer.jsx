@@ -2,7 +2,7 @@
 // Footer.jsx
 // Warm charcoal footer (gold accents) in four columns: brand + social icons, Shop links,
 // Customer Care links and Contact details (with a WhatsApp chat link). A gold
-// line and a bottom bar (delivery promise, copyright, back-to-top button)
+// line and a bottom bar (centred copyright and developer credit)
 // finish it. The newsletter signup lives in the card above the footer, so it
 // is not repeated here.
 // ---------------------------------------------------------------------------
@@ -11,7 +11,7 @@ import { brand, contact, socialLinks, customerCare, navLinks } from '../../data/
 import { WHATSAPP_NUMBER } from '../../data/constants.js';
 import Container from '../ui/Container.jsx';
 import {
-  InstagramIcon, FacebookIcon, TikTokIcon, YouTubeIcon, ArrowUpIcon,
+  InstagramIcon, FacebookIcon, TikTokIcon, YouTubeIcon,
   PhoneIcon, MailIcon, PinIcon, ClockIcon, WhatsAppIcon,
 } from '../ui/Icons.jsx';
 
@@ -124,23 +124,14 @@ export default function Footer() {
         </div>
       </Container>
 
-      {/* ---------- Bottom bar ---------- */}
+      {/* ---------- Bottom bar: centred copyright + credit ---------- */}
       <div className="border-t border-ivory/10">
-        <Container className="flex flex-col items-center justify-between gap-4 py-6 text-xs text-ivory/65 sm:flex-row">
-          <p>&copy; {new Date().getFullYear()} {brand.name}. All rights reserved.</p>
-          <p className="text-center uppercase tracking-[0.18em] text-gold-400/90">
-            Cash on Delivery &nbsp;&bull;&nbsp; Free delivery over Rs. 15,000
+        <Container className="space-y-2 pb-20 pt-7 text-center text-sm text-ivory/70 sm:pb-7">
+          <p>&copy; {new Date().getFullYear()} {brand.name}. All Rights Reserved.</p>
+          <p>
+            Designed &amp; Developed by <strong className="font-semibold text-white">Hijab Fareed</strong> | Ezitech
+            Software House Internship Program
           </p>
-          <a
-            href="#top"
-            onClick={(e) => {
-              e.preventDefault();
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-            className="flex items-center gap-2 uppercase tracking-[0.2em] transition-colors hover:text-gold-400"
-          >
-            Back to top <ArrowUpIcon className="h-4 w-4" />
-          </a>
         </Container>
       </div>
     </footer>
