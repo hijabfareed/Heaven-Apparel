@@ -126,10 +126,10 @@ export default function Footer() {
 
       {/* ---------- Bottom bar: centred copyright + credit ---------- */}
       <div className="border-t border-ivory/10">
-        <Container className="space-y-2 pb-20 pt-7 text-center text-sm text-ivory/70 sm:pb-7">
+        <Container className="space-y-2 pb-20 pt-7 text-center text-sm text-gold-400 sm:pb-7">
           <p>&copy; {new Date().getFullYear()} {brand.name}. All Rights Reserved.</p>
           <p>
-            Designed &amp; Developed by <strong className="font-semibold text-white">Hijab Fareed</strong> | Ezitech
+            Designed &amp; Developed by <strong className="font-semibold text-[#EBD39F]">Hijab Fareed</strong> | Ezitech
             Software House Internship Program
           </p>
         </Container>
