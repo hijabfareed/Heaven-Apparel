@@ -54,6 +54,28 @@ export const PhoneIcon = (p) => <Svg {...p}><path d="M6.5 4h3l1.5 4-2 1.3a11 11 
 export const MailIcon = (p) => <Svg {...p}><rect x="3.5" y="5.5" width="17" height="13" rx="2" /><path d="M4 7l8 6 8-6" /></Svg>;
 export const PinIcon = (p) => <Svg {...p}><path d="M12 21s-6-5.6-6-10a6 6 0 0112 0c0 4.4-6 10-6 10z" /><circle cx="12" cy="11" r="2.2" /></Svg>;
 export const ClockIcon = (p) => <Svg {...p}><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></Svg>;
+// Icons for the trust strip under the hero
+export const TruckIcon = (p) => (
+  <Svg {...p}>
+    <path d="M2.8 6.5h10.7v9.7H2.8z" />
+    <path d="M13.5 9.5h4l3.2 3.3v3.4h-7.2" />
+    <circle cx="7" cy="17.8" r="1.7" />
+    <circle cx="17" cy="17.8" r="1.7" />
+  </Svg>
+);
+export const CashIcon = (p) => (
+  <Svg {...p}>
+    <rect x="3" y="6.5" width="18" height="11" rx="2" />
+    <circle cx="12" cy="12" r="2.6" />
+    <path d="M6.5 12h.01M17.5 12h.01" />
+  </Svg>
+);
+export const ExchangeIcon = (p) => (
+  <Svg {...p}>
+    <path d="M4 9h13l-3-3" />
+    <path d="M20 15H7l3 3" />
+  </Svg>
+);
 export const WhatsAppIcon = (p) => (
   <Svg {...p}>
     <path d="M4 20l1.3-4.2A8 8 0 118.3 18.8L4 20z" />
