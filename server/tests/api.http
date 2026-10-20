@@ -98,3 +98,42 @@ Content-Disposition: form-data; name="existingImages"
 
 ### Admin table query: products assigned to exactly one category, newest first
 GET {{base}}/products?category=sale&exactCategory=true&page=1&limit=10
+
+### ---------------- Day 20: categories + admin accounts (admin token) ----------------
+
+### Categories with product counts (public)
+GET {{base}}/categories?counts=true
+
+### Create a category (multipart; use an "image" file field or imageUrl)
+POST {{base}}/categories
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=X
+
+--X
+Content-Disposition: form-data; name="name"
+
+Bridal Accessories
+--X
+Content-Disposition: form-data; name="description"
+
+Jewellery and potlis to complete the look.
+--X
+Content-Disposition: form-data; name="order"
+
+8
+--X
+Content-Disposition: form-data; name="imageUrl"
+
+/assets/products/formal-gold-embroidered.jpg
+--X--
+
+### List admin accounts (SUPER admin token only)
+GET {{base}}/admin/admins
+Authorization: Bearer {{token}}
+
+### Create a new admin (SUPER admin token only)
+POST {{base}}/admin/admins
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "Second Admin", "email": "second.admin@example.com", "password": "Secret123" }

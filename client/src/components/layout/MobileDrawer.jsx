@@ -5,11 +5,13 @@
 // ---------------------------------------------------------------------------
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { navLinks } from '../../data/site.js';
+import { useCategories } from '../../context/CategoriesContext.jsx';
 import { collections } from '../../data/collections.js';
 import { CloseIcon } from '../ui/Icons.jsx';
 
 export default function MobileDrawer({ open, onClose, user, onLogout }) {
+  // category links come from the API (what the admin created), in the admin's chosen order
+  const { links: navLinks } = useCategories();
   // useEffect: while the drawer is open, listen for Escape and stop the page
   // behind it from scrolling. Cleanup restores both when it closes.
   useEffect(() => {

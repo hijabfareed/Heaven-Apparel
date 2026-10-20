@@ -9,9 +9,10 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { WishlistProvider } from './context/WishlistContext.jsx';
+import { CategoriesProvider } from './context/CategoriesContext.jsx';
 import { CartProvider } from './context/CartContext.jsx';
 import Layout from './components/layout/Layout.jsx';
-import { ProtectedRoute, AdminRoute } from './components/layout/ProtectedRoute.jsx';
+import { ProtectedRoute, AdminRoute, SuperAdminRoute } from './components/layout/ProtectedRoute.jsx';
 import AdminLayout from './components/admin/AdminLayout.jsx';
 import Container from './components/ui/Container.jsx';
 import Home from './pages/Home.jsx';
@@ -27,11 +28,13 @@ import Orders from './pages/Orders.jsx';
 import OrderDetail from './pages/OrderDetail.jsx';
 import AdminLogin from './pages/admin/AdminLogin.jsx';
 import Dashboard from './pages/admin/Dashboard.jsx';
-import AdminPlaceholder from './pages/admin/AdminPlaceholder.jsx';
 import Products from './pages/admin/Products.jsx';
 import ProductForm from './pages/admin/ProductForm.jsx';
 import AdminOrders from './pages/admin/AdminOrders.jsx';
 import AdminOrderDetail from './pages/admin/AdminOrderDetail.jsx';
+import AdminCategories from './pages/admin/AdminCategories.jsx';
+import CategoryForm from './pages/admin/CategoryForm.jsx';
+import AdminAdmins from './pages/admin/AdminAdmins.jsx';
 import NotFound from './pages/NotFound.jsx';
 import ScrollButtons from './components/layout/ScrollButtons.jsx';
 
@@ -47,6 +50,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
+        <CategoriesProvider>
         <WishlistProvider>
           <CartProvider>
             <Routes>
@@ -87,7 +91,13 @@ export default function App() {
                   <Route path="products/:id/edit" element={<ProductForm />} />
                   <Route path="orders" element={<AdminOrders />} />
                   <Route path="orders/:id" element={<AdminOrderDetail />} />
-                  <Route path="categories" element={<AdminPlaceholder title="Categories" day="Day 20" />} />
+                  <Route path="categories" element={<AdminCategories />} />
+                  <Route path="categories/new" element={<CategoryForm />} />
+                  <Route path="categories/:id/edit" element={<CategoryForm />} />
+                  {/* Admin accounts: super admins only */}
+                  <Route element={<SuperAdminRoute />}>
+                    <Route path="admins" element={<AdminAdmins />} />
+                  </Route>
                 </Route>
               </Route>
             </Routes>
@@ -95,6 +105,7 @@ export default function App() {
             <ScrollButtons />
           </CartProvider>
         </WishlistProvider>
+        </CategoriesProvider>
       </AuthProvider>
     </BrowserRouter>
   );

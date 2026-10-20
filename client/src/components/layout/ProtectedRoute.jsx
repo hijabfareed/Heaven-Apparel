@@ -3,6 +3,7 @@
 // Route guards used in App.jsx:
 //   <ProtectedRoute>  -> any logged-in user (else redirect to /login)
 //   <AdminRoute>      -> role "admin" only (everyone else goes to /admin/login)
+//   <SuperAdminRoute> -> admins flagged as super admin only (other admins go to /admin)
 // The page the visitor wanted is passed in `state.from` so login can send
 // them back there afterwards.
 // ---------------------------------------------------------------------------
@@ -27,5 +28,14 @@ export function AdminRoute() {
   if (loading) return <Checking />;
   // Anyone who is not a logged-in admin is sent to the separate admin login page
   if (!user || !isAdmin) return <Navigate to="/admin/login" replace />;
+  return <Outlet />;
+}
+
+// Only super admins may see the admin-accounts page; normal admins are sent back to the dashboard
+export function SuperAdminRoute() {
+  const { user, loading, isAdmin, isSuperAdmin } = useAuth();
+  if (loading) return <Checking />;
+  if (!user || !isAdmin) return <Navigate to="/admin/login" replace />;
+  if (!isSuperAdmin) return <Navigate to="/admin" replace />;
   return <Outlet />;
 }

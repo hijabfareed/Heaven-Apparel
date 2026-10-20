@@ -15,7 +15,9 @@ const links = [
 ];
 
 export default function AdminLayout() {
-  const { user, logout } = useAuth();
+  const { user, logout, isSuperAdmin } = useAuth();
+  // The Admins page is only offered to super admins
+  const visibleLinks = isSuperAdmin ? [...links, { to: '/admin/admins', label: 'Admins' }] : links;
 
   return (
     <div className="min-h-screen bg-ivory-100 md:flex">
@@ -28,8 +30,8 @@ export default function AdminLayout() {
         </div>
 
         <nav className="flex gap-1 overflow-x-auto px-3 pb-3 md:block md:space-y-1 md:px-3" aria-label="Admin">
-          {/* links.map: one sidebar link per admin section */}
-          {links.map((l) => (
+          {/* visibleLinks.map: one sidebar link per admin section */}
+          {visibleLinks.map((l) => (
             <NavLink
               key={l.to}
               to={l.to}

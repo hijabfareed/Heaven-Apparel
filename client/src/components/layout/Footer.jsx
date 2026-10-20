@@ -7,7 +7,8 @@
 // is not repeated here.
 // ---------------------------------------------------------------------------
 import { Link } from 'react-router-dom';
-import { brand, contact, socialLinks, customerCare, navLinks } from '../../data/site.js';
+import { brand, contact, socialLinks, customerCare } from '../../data/site.js';
+import { useCategories } from '../../context/CategoriesContext.jsx';
 import { WHATSAPP_NUMBER } from '../../data/constants.js';
 import Container from '../ui/Container.jsx';
 import {
@@ -31,6 +32,8 @@ const ColumnTitle = ({ children }) => (
 const linkClass = 'transition-colors hover:text-gold-400';
 
 export default function Footer() {
+  // the Shop column lists the categories the admin has created
+  const { links: navLinks } = useCategories();
   return (
     <footer className="bg-[#1d1a18] text-ivory">
       {/* gold line along the top edge */}

@@ -111,7 +111,10 @@ export const updateOrderStatus = asyncHandler(async (req, res) => {
 
 // GET /api/admin/admins: everyone with role "admin", super admins first
 export const listAdmins = asyncHandler(async (req, res) => {
-  const admins = await User.find({ role: 'admin' }).sort({ isSuperAdmin: -1, createdAt: 1 });
+  const admins = await User.find({ role: 'admin' });
+  // Sorted here (not in MongoDB) because older admin documents have no isSuperAdmin field at all
+  // sort: super admins first, then the oldest account first
+  admins.sort((a, b) => Number(b.isSuperAdmin) - Number(a.isSuperAdmin) || a.createdAt - b.createdAt);
   sendSuccess(res, { admins });
 });
 

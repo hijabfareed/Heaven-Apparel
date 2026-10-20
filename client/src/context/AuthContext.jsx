@@ -63,7 +63,15 @@ export function AuthProvider({ children }) {
 
   // useMemo: only rebuild the context value when something it contains changed
   const value = useMemo(
-    () => ({ user, loading, isAdmin: user?.role === 'admin', login, signup, logout }),
+    () => ({
+      user,
+      loading,
+      isAdmin: user?.role === 'admin',
+      isSuperAdmin: user?.role === 'admin' && Boolean(user?.isSuperAdmin),
+      login,
+      signup,
+      logout,
+    }),
     [user, loading, login, signup, logout]
   );
 
