@@ -1,6 +1,6 @@
 // ---------------------------------------------------------------------------
 // InstagramSection.jsx
-// "Follow Us" feed: six portrait tiles (so whole dresses are visible, not just
+// "Follow Us" feed: four portrait tiles (so whole dresses are visible, not just
 // a square crop) that show an Instagram glyph on hover, the handle as a link
 // under the heading, and a clear "Follow" button below. Photos are placeholder
 // product shots; a live feed would need the Instagram API.
@@ -29,7 +29,7 @@ export default function InstagramSection() {
           <InstagramIcon className="h-4 w-4" /> {instagramHandle}
         </a>
 
-        <div className="grid grid-cols-3 gap-2 sm:gap-3 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-4">
           {/* instagramTiles.map: one portrait tile per photo */}
           {instagramTiles.map((src) => (
             <a
