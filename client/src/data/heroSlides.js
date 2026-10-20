@@ -8,10 +8,10 @@
 // ---------------------------------------------------------------------------
 export const heroSlides = [
   {
-    id: 'noor-winter',
-    script: 'Noor Winter',
+    id: 'winter-warmth',
+    script: 'Winter Warmth',
     caption: "Winter Collection '26",
-    to: '/collection/noor-winter-26',
+    to: '/collection/winter-warmth-26',
     image: '/assets/hero/festive-luxury.jpg',
     position: '58% 25%',
     align: 'left',
@@ -35,10 +35,10 @@ export const heroSlides = [
     align: 'right',
   },
   {
-    id: 'shabnam',
+    id: 'wedding-edit',
     script: 'Wedding Edit',
     caption: "Formals '26",
-    to: '/collection/shabnam-formals-26',
+    to: '/collection/wedding-formals-26',
     image: '/assets/hero/bridal-luxury.jpg',
     position: '50% 30%',
     align: 'center',

@@ -84,7 +84,7 @@ export const buildProductFilter = async (query) => {
 //      understands whole words and word stems ("embroidered" ~ "embroidery"),
 //      and ranks by relevance.
 //   2. A case-insensitive "contains" match on name and fabric, so partial
-//      words ("zar" -> Zarmeen) and fabric names ("silk") also match.
+//      words ("scar" -> Scarlet Chiffon) and fabric names ("silk") also match.
 // Text matches come first (best score first), then the partial matches.
 // ---------------------------------------------------------------------------
 export const searchProductIds = async (rawQuery) => {
@@ -152,7 +152,7 @@ export const runProductQuery = async (query, extraFilter = {}, defaultSort = 'ne
   return { products, pagination: { page, limit, total, pages: Math.ceil(total / limit) } };
 };
 
-// GET /api/products/suggestions?q=zar  -> up to 6 lightweight results for the
+// GET /api/products/suggestions?q=scar  -> up to 6 lightweight results for the
 // header search dropdown (just what the dropdown needs)
 export const getSuggestions = asyncHandler(async (req, res) => {
   const ids = await searchProductIds(req.query.q);

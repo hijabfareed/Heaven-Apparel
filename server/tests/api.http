@@ -44,12 +44,12 @@ GET {{base}}/categories
 GET {{base}}/products?category=unstitched&size=M&minPrice=5000&maxPrice=15000&sort=price-asc&page=1&limit=8
 
 ### Product by slug
-GET {{base}}/products/mehr
+GET {{base}}/products/mustard-karandi
 
 ### Search + suggestions
 GET {{base}}/products?q=silk
 ###
-GET {{base}}/products/suggestions?q=mehr
+GET {{base}}/products/suggestions?q=mustard
 
 ### Cart (protected)
 GET {{base}}/cart

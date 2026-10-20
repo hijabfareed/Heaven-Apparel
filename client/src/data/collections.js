@@ -6,24 +6,24 @@
 // ---------------------------------------------------------------------------
 export const collections = [
   {
-    slug: 'noor-winter-26',
-    name: "Noor Winter '26",
+    slug: 'winter-warmth-26',
+    name: "Winter Warmth '26",
     tagline: 'Warm khaddar, wool and velvet in full-sleeve silhouettes',
     image: '/assets/hero/festive-luxury.jpg',
     imagePosition: '58% 30%',
     cardImage: '/assets/products/shawl-rust-wool.jpg',
   },
   {
-    slug: 'gul-bahar-26',
-    name: "Gul Bahar '26",
+    slug: 'spring-bloom-26',
+    name: "Spring Bloom '26",
     tagline: 'Soft florals, lawn and cotton for easy everyday wear',
     image: '/assets/hero/pret-luxury.jpg',
     imagePosition: '38% 30%',
     cardImage: '/assets/products/pret-pink-solid.jpg',
   },
   {
-    slug: 'shabnam-formals-26',
-    name: "Shabnam Formals '26",
+    slug: 'wedding-formals-26',
+    name: "Wedding Formals '26",
     tagline: 'Hand-embellished chiffon and silk for the wedding season',
     image: '/assets/hero/bridal-luxury.jpg',
     imagePosition: '50% 30%',

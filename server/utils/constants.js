@@ -5,7 +5,7 @@
 // ---------------------------------------------------------------------------
 
 // The three seasonal collections (slug values stored on products)
-export const COLLECTIONS = ['noor-winter-26', 'gul-bahar-26', 'shabnam-formals-26'];
+export const COLLECTIONS = ['winter-warmth-26', 'spring-bloom-26', 'wedding-formals-26'];
 
 // Sizes a product may offer. Unstitched fabric has none; shawls use Free Size.
 export const SIZES = ['XS', 'S', 'M', 'L', 'XL', 'S/M', 'L/XL', 'Free Size'];

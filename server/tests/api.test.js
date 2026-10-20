@@ -185,15 +185,15 @@ test('Day 7: smart categories include flagged products (sale, new arrivals)', as
 });
 
 test('Day 7: get product by slug and by id; 404 for unknown', async () => {
-  const bySlug = await api('GET', '/products/mehr');
+  const bySlug = await api('GET', '/products/mustard-karandi');
   assert.equal(bySlug.status, 200);
-  assert.equal(bySlug.body.data.product.name, 'Mehr');
+  assert.equal(bySlug.body.data.product.name, 'Mustard Karandi');
   const id = bySlug.body.data.product._id;
 
   const byId = await api('GET', `/products/${id}`);
-  assert.equal(byId.body.data.product.slug, 'mehr');
+  assert.equal(byId.body.data.product.slug, 'mustard-karandi');
 
-  const related = await api('GET', '/products/mehr/related');
+  const related = await api('GET', '/products/mustard-karandi/related');
   assert.equal(related.body.data.products.length, 3);
 
   const missing = await api('GET', '/products/does-not-exist');
@@ -245,23 +245,23 @@ test('Day 11: cart requires login', async () => {
 });
 
 test('Day 11: add, merge duplicates, update and remove cart items with server totals', async () => {
-  const mehr = (await api('GET', '/products/mehr')).body.data.product;
-  const rimsha = (await api('GET', '/products/rimsha')).body.data.product;
+  const karandi = (await api('GET', '/products/mustard-karandi')).body.data.product;
+  const khaddar = (await api('GET', '/products/forest-khaddar')).body.data.product;
 
-  const add1 = await api('POST', '/cart/items', { token: ctx.userToken, body: { productId: mehr._id, quantity: 1 } });
+  const add1 = await api('POST', '/cart/items', { token: ctx.userToken, body: { productId: karandi._id, quantity: 1 } });
   assert.equal(add1.status, 201);
   // same product again merges into one line
-  const add2 = await api('POST', '/cart/items', { token: ctx.userToken, body: { productId: mehr._id, quantity: 1 } });
+  const add2 = await api('POST', '/cart/items', { token: ctx.userToken, body: { productId: karandi._id, quantity: 1 } });
   assert.equal(add2.body.data.items.length, 1);
   assert.equal(add2.body.data.items[0].quantity, 2);
-  assert.equal(add2.body.data.subtotal, mehr.price * 2);
+  assert.equal(add2.body.data.subtotal, karandi.price * 2);
 
   // sized product needs a valid size
-  const noSize = await api('POST', '/cart/items', { token: ctx.userToken, body: { productId: rimsha._id, size: 'XXL' } });
+  const noSize = await api('POST', '/cart/items', { token: ctx.userToken, body: { productId: khaddar._id, size: 'XXL' } });
   assert.equal(noSize.status, 400);
-  const withSize = await api('POST', '/cart/items', { token: ctx.userToken, body: { productId: rimsha._id, size: 'M' } });
+  const withSize = await api('POST', '/cart/items', { token: ctx.userToken, body: { productId: khaddar._id, size: 'M' } });
   assert.equal(withSize.body.data.items.length, 2);
-  assert.equal(withSize.body.data.subtotal, mehr.price * 2 + rimsha.price);
+  assert.equal(withSize.body.data.subtotal, karandi.price * 2 + khaddar.price);
 
   const lineId = withSize.body.data.items[1]._id;
   const upd = await api('PUT', `/cart/items/${lineId}`, { token: ctx.userToken, body: { quantity: 3 } });
@@ -274,19 +274,19 @@ test('Day 11: add, merge duplicates, update and remove cart items with server to
 });
 
 test('Day 11: inquiry-only products cannot be added; guest cart merges', async () => {
-  const formal = (await api('GET', '/products/ayzel')).body.data.product;
+  const formal = (await api('GET', '/products/rosewood-chiffon')).body.data.product;
   const blocked = await api('POST', '/cart/items', { token: ctx.userToken, body: { productId: formal._id, size: 'M' } });
   assert.equal(blocked.status, 400);
 
-  const zoya = (await api('GET', '/products/zoya')).body.data.product;
+  const lawn = (await api('GET', '/products/rose-lawn')).body.data.product;
   const merged = await api('POST', '/cart/merge', {
     token: ctx.userToken,
-    body: { items: [{ productId: zoya._id, size: 'S', quantity: 2 }, { productId: formal._id, size: 'M', quantity: 1 }] },
+    body: { items: [{ productId: lawn._id, size: 'S', quantity: 2 }, { productId: formal._id, size: 'M', quantity: 1 }] },
   });
   assert.equal(merged.status, 200);
   const names = merged.body.data.items.map((i) => i.name);
-  assert.ok(names.includes('Zoya'));
-  assert.ok(!names.includes('Ayzel')); // the inquiry-only line was skipped
+  assert.ok(names.includes('Rose Lawn'));
+  assert.ok(!names.includes('Rosewood Chiffon')); // the inquiry-only line was skipped
 });
 
 // ============================ DAY 13 ========================================
@@ -373,16 +373,17 @@ test('Day 16: full-text search matches words in names and descriptions', async (
   assert.equal(status, 200);
   assert.ok(body.data.products.length >= 2);
 
-  // a name search
-  const byName = await api('GET', '/products?q=mehr');
-  assert.equal(byName.body.data.products[0].name, 'Mehr');
+  // a name search (first word of a product name)
+  const byName = await api('GET', '/products?q=mustard');
+  assert.equal(byName.body.data.products[0].name, 'Mustard Karandi');
 });
 
 test('Day 16: partial words and fabric names are found; unknown terms return nothing', async () => {
-  const partial = await api('GET', '/products?q=zar');
+  const partial = await api('GET', '/products?q=scar');
   const names = partial.body.data.products.map((p) => p.name);
-  assert.ok(names.includes('Zarmeen'));
-  assert.ok(names.includes('Zarlish'));
+  assert.ok(names.includes('Scarlet Chiffon'));
+  const partial2 = await api('GET', '/products?q=anti');
+  assert.ok(partial2.body.data.products.some((p) => p.name === 'Antique Gold'));
 
   const fabric = await api('GET', '/products?q=velvet');
   assert.ok(fabric.body.data.products.some((p) => p.fabric === 'Velvet'));
