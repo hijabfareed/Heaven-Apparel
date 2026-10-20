@@ -4,6 +4,7 @@
 // `validate` middleware in the route file.
 // ---------------------------------------------------------------------------
 import { body } from 'express-validator';
+import { ORDER_STATUSES } from '../utils/constants.js';
 
 const PK_PHONE = /^(\+92|0092|92|0)3\d{9}$/;
 
@@ -75,4 +76,9 @@ export const productUpdateRules = [
   body('price').optional().isFloat({ min: 0 }).withMessage('Price must be a positive number'),
   body('oldPrice').optional({ values: 'falsy' }).isFloat({ min: 0 }),
   body('stock').optional().isInt({ min: 0 }),
+];
+
+// ---- Admin: change an order's status ----
+export const orderStatusRules = [
+  body('status').isIn(ORDER_STATUSES).withMessage(`Status must be one of: ${ORDER_STATUSES.join(', ')}`),
 ];

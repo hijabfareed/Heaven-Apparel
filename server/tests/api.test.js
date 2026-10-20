@@ -530,6 +530,101 @@ test('Day 18: admin deletes the product', async () => {
   assert.equal(total, 28);
 });
 
+// ============================ DAY 19 ========================================
+test('Day 19: admin order list is admin-only and returns orders with the customer', async () => {
+  const anon = await api('GET', '/admin/orders');
+  assert.equal(anon.status, 401);
+  const customer = await api('GET', '/admin/orders', { token: ctx.userToken });
+  assert.equal(customer.status, 403);
+
+  const { status, body } = await api('GET', '/admin/orders', { token: ctx.adminToken });
+  assert.equal(status, 200);
+  assert.equal(body.data.pagination.total, 1);
+  const o = body.data.orders[0];
+  assert.equal(o._id, ctx.orderId);
+  assert.equal(o.user.email, 'customer@example.com'); // populated customer
+  assert.equal(o.status, 'Pending');
+});
+
+test('Day 19: admin order list filters by status and searches by number, name and phone', async () => {
+  const pending = await api('GET', '/admin/orders?status=Pending', { token: ctx.adminToken });
+  assert.equal(pending.body.data.orders.length, 1);
+  const shipped = await api('GET', '/admin/orders?status=Shipped', { token: ctx.adminToken });
+  assert.equal(shipped.body.data.orders.length, 0);
+
+  const orderNumber = pending.body.data.orders[0].orderNumber;
+  const byNumber = await api('GET', `/admin/orders?q=${orderNumber.slice(0, 9)}`, { token: ctx.adminToken });
+  assert.equal(byNumber.body.data.orders.length, 1);
+  const byName = await api('GET', '/admin/orders?q=ayesha', { token: ctx.adminToken });
+  assert.equal(byName.body.data.orders.length, 1);
+  const byPhone = await api('GET', '/admin/orders?q=0300', { token: ctx.adminToken });
+  assert.equal(byPhone.body.data.orders.length, 1);
+  const none = await api('GET', '/admin/orders?q=nobody-here', { token: ctx.adminToken });
+  assert.equal(none.body.data.orders.length, 0);
+  // special characters in the search are treated as plain text, not as a pattern
+  const tricky = await api('GET', '/admin/orders?q=.*', { token: ctx.adminToken });
+  assert.equal(tricky.status, 200);
+  assert.equal(tricky.body.data.orders.length, 0);
+});
+
+test('Day 19: admin can open one order; unknown ids are 404', async () => {
+  const { status, body } = await api('GET', `/admin/orders/${ctx.orderId}`, { token: ctx.adminToken });
+  assert.equal(status, 200);
+  assert.equal(body.data.order.shippingAddress.city, 'Lahore');
+  assert.ok(body.data.order.items.length > 0);
+
+  const missing = await api('GET', '/admin/orders/6acc00000000000000000000', { token: ctx.adminToken });
+  assert.equal(missing.status, 404);
+  const garbage = await api('GET', '/admin/orders/not-an-id', { token: ctx.adminToken });
+  assert.equal(garbage.status, 404);
+});
+
+test('Day 19: status updates need admin, validate the value and are recorded in the timeline', async () => {
+  const url = `/admin/orders/${ctx.orderId}/status`;
+
+  const asCustomer = await api('PUT', url, { token: ctx.userToken, body: { status: 'Shipped' } });
+  assert.equal(asCustomer.status, 403);
+  const invalid = await api('PUT', url, { token: ctx.adminToken, body: { status: 'Teleported' } });
+  assert.equal(invalid.status, 400);
+
+  // Pending -> Processing -> Shipped
+  const processing = await api('PUT', url, { token: ctx.adminToken, body: { status: 'Processing' } });
+  assert.equal(processing.status, 200);
+  const shipped = await api('PUT', url, { token: ctx.adminToken, body: { status: 'Shipped' } });
+  assert.equal(shipped.body.data.order.status, 'Shipped');
+  assert.deepEqual(
+    shipped.body.data.order.statusHistory.map((h) => h.status),
+    ['Pending', 'Processing', 'Shipped']
+  );
+
+  // the customer sees the new status on their own order page
+  const mine = await api('GET', `/orders/${ctx.orderId}`, { token: ctx.userToken });
+  assert.equal(mine.body.data.order.status, 'Shipped');
+});
+
+test('Day 19: moving an order backwards removes the later steps; setting the same status changes nothing', async () => {
+  const url = `/admin/orders/${ctx.orderId}/status`;
+
+  const back = await api('PUT', url, { token: ctx.adminToken, body: { status: 'Processing' } });
+  assert.equal(back.body.data.order.status, 'Processing');
+  assert.deepEqual(back.body.data.order.statusHistory.map((h) => h.status), ['Pending', 'Processing']);
+
+  const same = await api('PUT', url, { token: ctx.adminToken, body: { status: 'Processing' } });
+  assert.equal(same.status, 200);
+  assert.equal(same.body.data.order.statusHistory.length, 2);
+
+  const delivered = await api('PUT', url, { token: ctx.adminToken, body: { status: 'Delivered' } });
+  assert.equal(delivered.body.data.order.status, 'Delivered');
+  assert.deepEqual(
+    delivered.body.data.order.statusHistory.map((h) => h.status),
+    ['Pending', 'Processing', 'Delivered']
+  );
+
+  // the dashboard counts reflect the change
+  const stats = await api('GET', '/admin/stats', { token: ctx.adminToken });
+  assert.equal(stats.body.data.ordersByStatus.Delivered, 1);
+});
+
 // Keep this LAST among auth tests: it deliberately exhausts the rate limit
 test('Day 4: auth routes are rate limited (429 after too many attempts)', async () => {
   let hit429 = false;
