@@ -29,6 +29,7 @@ import AdminLogin from './pages/admin/AdminLogin.jsx';
 import Dashboard from './pages/admin/Dashboard.jsx';
 import AdminPlaceholder from './pages/admin/AdminPlaceholder.jsx';
 import NotFound from './pages/NotFound.jsx';
+import ScrollButtons from './components/layout/ScrollButtons.jsx';
 
 // Placeholder for features scheduled for later days (wishlist page = Day 21)
 const Placeholder = ({ title }) => (
@@ -83,6 +84,8 @@ export default function App() {
                 </Route>
               </Route>
             </Routes>
+            {/* floating up / down scroll buttons, shown on every screen */}
+            <ScrollButtons />
           </CartProvider>
         </WishlistProvider>
       </AuthProvider>

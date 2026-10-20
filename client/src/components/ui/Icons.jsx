@@ -65,6 +65,7 @@ export const YouTubeIcon = (p) => (
     <path d="M10.3 9.4v5.2l4.5-2.6z" />
   </Svg>
 );
+export const ArrowDownIcon = (p) => <Svg {...p}><path d="M12 5v14M6 13l6 6 6-6" /></Svg>;
 export const ArrowUpIcon = (p) => <Svg {...p}><path d="M12 19V5M6 11l6-6 6 6" /></Svg>;
 export const PhoneIcon = (p) => <Svg {...p}><path d="M6.5 4h3l1.5 4-2 1.3a11 11 0 005.7 5.7L16 13l4 1.5v3a2 2 0 01-2.2 2A15.5 15.5 0 014.5 6.2 2 2 0 016.5 4z" /></Svg>;
 export const MailIcon = (p) => <Svg {...p}><rect x="3.5" y="5.5" width="17" height="13" rx="2" /><path d="M4 7l8 6 8-6" /></Svg>;
