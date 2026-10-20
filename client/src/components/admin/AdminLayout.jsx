@@ -22,8 +22,8 @@ export default function AdminLayout() {
       <aside className="bg-maroon text-ivory md:sticky md:top-0 md:h-screen md:w-60 md:shrink-0">
         <div className="flex items-center justify-between px-5 py-4 md:block md:py-8">
           <Link to="/admin" className="block">
-            <span className="block font-serif text-xl uppercase tracking-luxe">Heaven</span>
-            <span className="text-[10px] uppercase tracking-[0.4em] text-gold-400">Admin</span>
+            <span className="block whitespace-nowrap font-logo text-[15px] font-medium uppercase tracking-[0.16em]">Heaven Apparel</span>
+            <span className="mt-1 block text-[10px] uppercase tracking-[0.4em] text-gold-400">Admin</span>
           </Link>
         </div>
 
