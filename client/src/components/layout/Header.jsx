@@ -4,7 +4,7 @@
 //   [ MENU button ]      HEAVEN APPAREL      [ search | account | wishlist | cart ]
 // On the home page it floats transparently over the full-screen hero with
 // white text, and turns into a solid cream bar after you scroll. On other
-// pages it is a solid sticky bar. A dark announcement bar sits on top.
+// pages it is a solid sticky bar.
 // ---------------------------------------------------------------------------
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
@@ -15,7 +15,6 @@ import { useCart } from '../../context/CartContext.jsx';
 import { formatPrice } from '../../utils/format.js';
 import { MenuIcon, SearchIcon, UserIcon, HeartIcon, CartIcon } from '../ui/Icons.jsx';
 import MobileDrawer from './MobileDrawer.jsx';
-import AnnouncementBar from './AnnouncementBar.jsx';
 import SearchPanel from './SearchPanel.jsx';
 
 // Small icon button with a round count badge (the badge shows even at 0)
@@ -104,8 +103,6 @@ export default function Header() {
   return (
     // On the home page the header is `fixed` so the hero can sit underneath it
     <header className={`${isHome ? 'fixed inset-x-0' : 'sticky'} top-0 z-50`}>
-      <AnnouncementBar />
-
       <div
         className={`transition-colors duration-300 ${
           overlay

@@ -9,11 +9,13 @@ export const brand = {
   tagline: 'Pakistani dresses and modest winter wear',
 };
 
-// Text shown in the thin announcement bar above the header
+// Copy for the welcome pop-up (shown once per visit, see PromoPopup.jsx)
 export const announcement = {
-  text: 'Free delivery over Rs. 15,000',
-  linkLabel: 'Shop Now!',
-  linkTo: '/collection/noor-winter-26',
+  eyebrow: 'Special offer',
+  title: 'Free Delivery',
+  text: 'On all orders above Rs. 15,000, anywhere in Pakistan.',
+  linkLabel: 'Shop Now',
+  linkTo: '/category/new-arrivals',
 };
 
 // The 7 category links. `slug` must match the category slugs seeded in the DB

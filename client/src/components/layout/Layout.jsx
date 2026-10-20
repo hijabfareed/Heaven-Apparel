@@ -9,6 +9,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import CartSidebar from '../cart/CartSidebar.jsx';
+import PromoPopup from './PromoPopup.jsx';
 
 export default function Layout() {
   const { pathname } = useLocation();
@@ -24,6 +25,7 @@ export default function Layout() {
       <main className="flex-1"><Outlet /></main>
       <Footer />
       <CartSidebar />
+      <PromoPopup />
     </div>
   );
 }
