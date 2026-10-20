@@ -35,6 +35,9 @@ import AdminOrderDetail from './pages/admin/AdminOrderDetail.jsx';
 import AdminCategories from './pages/admin/AdminCategories.jsx';
 import CategoryForm from './pages/admin/CategoryForm.jsx';
 import AdminAdmins from './pages/admin/AdminAdmins.jsx';
+import AdminAccount from './pages/admin/AdminAccount.jsx';
+import AdminForgotPassword from './pages/admin/AdminForgotPassword.jsx';
+import AdminResetPassword from './pages/admin/AdminResetPassword.jsx';
 import NotFound from './pages/NotFound.jsx';
 import ScrollButtons from './components/layout/ScrollButtons.jsx';
 
@@ -81,6 +84,9 @@ export default function App() {
 
               {/* Separate admin sign-in page (public, no storefront header/footer) */}
               <Route path="/admin/login" element={<AdminLogin />} />
+              {/* Password reset by email: public, because the admin cannot sign in yet */}
+              <Route path="/admin/forgot-password" element={<AdminForgotPassword />} />
+              <Route path="/admin/reset-password/:token" element={<AdminResetPassword />} />
 
               {/* Admins only: own layout (sidebar), no storefront header/footer */}
               <Route element={<AdminRoute />}>
@@ -94,6 +100,8 @@ export default function App() {
                   <Route path="categories" element={<AdminCategories />} />
                   <Route path="categories/new" element={<CategoryForm />} />
                   <Route path="categories/:id/edit" element={<CategoryForm />} />
+                  {/* My account: change password (every admin) */}
+                  <Route path="account" element={<AdminAccount />} />
                   {/* Admin accounts: super admins only */}
                   <Route element={<SuperAdminRoute />}>
                     <Route path="admins" element={<AdminAdmins />} />

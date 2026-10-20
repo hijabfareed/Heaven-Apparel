@@ -17,7 +17,12 @@ const links = [
 export default function AdminLayout() {
   const { user, logout, isSuperAdmin } = useAuth();
   // The Admins page is only offered to super admins
-  const visibleLinks = isSuperAdmin ? [...links, { to: '/admin/admins', label: 'Admins' }] : links;
+  // "Account" (change password) is offered to every admin, so it comes last
+  const visibleLinks = [
+    ...links,
+    ...(isSuperAdmin ? [{ to: '/admin/admins', label: 'Admins' }] : []),
+    { to: '/admin/account', label: 'Account' },
+  ];
 
   return (
     <div className="min-h-screen bg-ivory-100 md:flex">
