@@ -31,7 +31,8 @@ export const INQUIRY_THRESHOLD = 90000;
 // Categories where size chips appear on the product card
 export const SIZE_CHIP_CATEGORIES = ['casual-pret', 'winter-wear'];
 
-export const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '923000000000';
+// Business WhatsApp number (country code, no + or spaces). Set VITE_WHATSAPP_NUMBER in client/.env to change it.
+export const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '923026323200';
 
 // Pakistani mobile numbers: 03XXXXXXXXX or +923XXXXXXXXX (spaces and dashes allowed)
 export const PK_PHONE_REGEX = /^(\+92|0092|92|0)3\d{9}$/;
