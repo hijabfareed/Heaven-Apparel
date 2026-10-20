@@ -79,3 +79,13 @@
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* The floating scroll arrow bobs up and down gently (see ScrollButtons.jsx) */
+@keyframes arrowFloat {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(3px); }
+}
+.arrow-float { animation: arrowFloat 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .arrow-float { animation: none; }
+}
