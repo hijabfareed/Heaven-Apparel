@@ -1,68 +1,111 @@
 // ---------------------------------------------------------------------------
 // InstagramSection.jsx
-// "Follow Us" feed: four portrait tiles (so whole dresses are visible, not just
-// a square crop) that show an Instagram glyph on hover, the handle as a link
-// under the heading, and a clear "Follow" button below. Photos are placeholder
-// product shots; a live feed would need the Instagram API.
+// "Follow Us" as an editorial split: on the left a short invitation with the
+// handle and a Follow button, on the right a staggered collage of photos in
+// white gallery frames (three columns of two, the middle column dropped lower).
+// On phones the text sits on top and the collage shows two columns. Photos are
+// placeholder product shots; a live feed would need the Instagram API.
 // ---------------------------------------------------------------------------
 import { instagramHandle, instagramTiles, socialLinks } from '../../data/site.js';
 import Container from '../ui/Container.jsx';
-import SectionHeading from '../ui/SectionHeading.jsx';
 import { InstagramIcon } from '../ui/Icons.jsx';
 import Reveal from '../product/Reveal.jsx';
 
+// Shape of the two tiles in each column (alternating keeps the collage lively)
+const COLUMN_SHAPES = [
+  ['aspect-[4/5]', 'aspect-square'],
+  ['aspect-square', 'aspect-[4/5]'],
+  ['aspect-[4/5]', 'aspect-square'],
+];
+
 export default function InstagramSection() {
   const profile = socialLinks.find((s) => s.label === 'Instagram')?.href;
+  // Split the flat photo list into columns of two: [[0,1],[2,3],[4,5]]
+  const columns = [0, 1, 2].map((c) => instagramTiles.slice(c * 2, c * 2 + 2));
 
   return (
-    // small bottom padding: the newsletter card below brings its own top space
-    <Reveal className="pb-4 pt-16 sm:pb-8 sm:pt-24">
-      <Container>
-        <SectionHeading eyebrow="Join the family" title="Follow Us" />
-        {/* handle as a link, replacing the old tiny subtitle */}
-        <a
-          href={profile}
-          target="_blank"
-          rel="noreferrer"
-          className="-mt-5 mb-9 flex items-center justify-center gap-2 text-sm tracking-wide text-ink-soft transition-colors hover:text-maroon sm:-mt-6"
-        >
-          <InstagramIcon className="h-4 w-4" /> {instagramHandle}
-        </a>
+    <Reveal className="relative overflow-hidden py-16 sm:py-24">
+      {/* soft blush glow behind the text, purely decorative */}
+      <span className="pointer-events-none absolute -left-32 top-1/2 h-80 w-80 -translate-y-1/2 rounded-full bg-blush/60 blur-3xl" />
 
-        <div className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-4">
-          {/* instagramTiles.map: one portrait tile per photo */}
-          {instagramTiles.map((src) => (
+      <Container>
+        <div className="grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          {/* ---------- Text side ---------- */}
+          <div className="relative text-center lg:text-left">
+            <p className="font-script text-3xl leading-none text-gold sm:text-4xl">Join the family</p>
+            <h2 className="mt-2 text-3xl font-medium uppercase tracking-luxe text-maroon sm:text-4xl">Follow Us</h2>
+            <span className="gold-rule lg:!ml-0" />
+
             <a
-              key={src}
               href={profile}
               target="_blank"
               rel="noreferrer"
-              aria-label="Open Heaven Apparel on Instagram"
-              className="group relative block aspect-[4/5] overflow-hidden bg-ivory-100 ring-1 ring-gold/30"
+              className="mt-7 inline-flex items-center gap-3 text-lg font-medium tracking-wide text-maroon transition-colors hover:text-gold-600"
             >
-              <img
-                src={src}
-                alt="Heaven Apparel on Instagram"
-                loading="lazy"
-                className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
-              />
-              {/* hover overlay with the Instagram glyph */}
-              <span className="absolute inset-0 flex items-center justify-center bg-black/0 text-white opacity-0 transition duration-300 group-hover:bg-black/35 group-hover:opacity-100">
-                <InstagramIcon className="h-8 w-8" />
+              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-gold/70 bg-ivory-100">
+                <InstagramIcon className="h-5 w-5" />
               </span>
+              {instagramHandle}
             </a>
-          ))}
-        </div>
 
-        <div className="mt-9 text-center">
-          <a
-            href={profile}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 border border-maroon px-8 py-3.5 text-xs font-medium uppercase tracking-[0.25em] text-maroon transition-colors hover:bg-maroon hover:text-ivory"
-          >
-            <InstagramIcon className="h-4 w-4" /> Follow on Instagram
-          </a>
+            <p className="mx-auto mt-5 max-w-sm text-sm leading-relaxed text-ink-soft sm:text-base lg:mx-0">
+              New arrivals, styling ideas and a peek behind the scenes. Tag us in your Heaven Apparel looks to be featured.
+            </p>
+
+            <a
+              href={profile}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-maroon px-9 py-3.5 text-xs font-medium uppercase tracking-[0.22em] text-ivory shadow-soft transition-colors hover:bg-maroon-600"
+            >
+              Follow on Instagram
+            </a>
+          </div>
+
+          {/* ---------- Photo collage ---------- */}
+          <div className="relative">
+            {/* thin gold ring peeking out behind the photos */}
+            <span className="pointer-events-none absolute -right-6 -top-8 hidden h-56 w-56 rounded-full border border-gold/40 sm:block" />
+
+            <div className="relative grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+              {/* columns.map: each column is a vertical stack of two framed photos */}
+              {columns.map((col, c) => (
+                <div
+                  key={c}
+                  className={`flex flex-col gap-3 sm:gap-4 ${c === 1 ? 'mt-8 sm:mt-12' : ''} ${c === 2 ? 'hidden sm:flex' : ''}`}
+                >
+                  {/* col.map: the two photos of this column */}
+                  {col.map((src, r) => (
+                    <a
+                      key={src}
+                      href={profile}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label="Open Heaven Apparel on Instagram"
+                      className="group block bg-white p-1.5 shadow-[0_14px_30px_-18px_rgba(74,16,25,0.55)] sm:p-2"
+                    >
+                      <div className={`relative overflow-hidden bg-ivory-100 ${COLUMN_SHAPES[c][r]}`}>
+                        <img
+                          src={src}
+                          alt="Heaven Apparel on Instagram"
+                          loading="lazy"
+                          className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
+                        />
+                        {/* small Instagram badge, always visible (also on touch screens) */}
+                        <span className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-maroon shadow">
+                          <InstagramIcon className="h-3.5 w-3.5" />
+                        </span>
+                        {/* caption slides up on hover */}
+                        <span className="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-black/70 to-transparent px-3 pb-3 pt-10 text-center text-[11px] uppercase tracking-[0.2em] text-white transition duration-300 group-hover:translate-y-0">
+                          View on Instagram
+                        </span>
+                      </div>
+                    </a>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </Container>
     </Reveal>

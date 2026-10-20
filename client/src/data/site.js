@@ -55,11 +55,14 @@ export const cities = [
   'Quetta', 'Sialkot', 'Gujranwala', 'Hyderabad', 'Bahawalpur', 'Sargodha', 'Abbottabad', 'Other',
 ];
 
-// Instagram-style section: handle + square tiles (placeholder product photos)
+// Instagram section: handle + six photos (placeholder product shots). They are shown
+// as three staggered columns of two, so the order below is column by column.
 export const instagramHandle = '@hf.stack';
 export const instagramTiles = [
   '/assets/products/formal-teal-embroidered.jpg',
   '/assets/products/unstitched-mustard-embroidered.jpg',
+  '/assets/products/formal-dpink-embroidered.jpg',
   '/assets/products/pret-pink-solid.jpg',
+  '/assets/products/pret-green-printed.jpg',
   '/assets/products/formal-lilac-embroidered.jpg',
 ];
