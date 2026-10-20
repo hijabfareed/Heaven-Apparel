@@ -11,14 +11,13 @@ import { brand, contact, socialLinks, customerCare, navLinks } from '../../data/
 import { WHATSAPP_NUMBER } from '../../data/constants.js';
 import Container from '../ui/Container.jsx';
 import {
-  InstagramIcon, FacebookIcon, TikTokIcon, YouTubeIcon,
+  InstagramIcon, TikTokIcon, YouTubeIcon,
   PhoneIcon, MailIcon, PinIcon, ClockIcon, WhatsAppIcon,
 } from '../ui/Icons.jsx';
 
 // social network name -> its icon
 const SOCIAL_ICONS = {
   Instagram: InstagramIcon,
-  Facebook: FacebookIcon,
   TikTok: TikTokIcon,
   YouTube: YouTubeIcon,
 };

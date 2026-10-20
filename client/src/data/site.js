@@ -39,7 +39,6 @@ export const contact = {
 
 export const socialLinks = [
   { label: 'Instagram', href: 'https://www.instagram.com/hf.stack/' },
-  { label: 'Facebook', href: 'https://facebook.com' },
   { label: 'TikTok', href: 'https://tiktok.com' },
   { label: 'YouTube', href: 'https://youtube.com' },
 ];

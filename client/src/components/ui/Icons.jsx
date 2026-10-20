@@ -48,11 +48,6 @@ export const InstagramIcon = (p) => (
   </Svg>
 );
 // Social glyphs used in the footer (simple line versions)
-export const FacebookIcon = (p) => (
-  <Svg {...p}>
-    <path d="M14.5 21v-8h2.7l.5-3.2h-3.2V7.9c0-.9.4-1.6 1.7-1.6h1.6V3.4c-.4 0-1.4-.2-2.5-.2-2.5 0-4 1.5-4 4.2v2.4H8.5V13h2.8v8" />
-  </Svg>
-);
 export const TikTokIcon = (p) => (
   <Svg {...p}>
     <path d="M14 3.5v11.2a3.6 3.6 0 11-3.6-3.6" />
