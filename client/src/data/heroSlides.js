@@ -8,6 +8,15 @@
 // ---------------------------------------------------------------------------
 export const heroSlides = [
   {
+    id: 'wedding-edit',
+    script: 'Wedding Edit',
+    caption: "Formals '26",
+    to: '/collection/wedding-formals-26',
+    image: '/assets/hero/bridal-luxury.jpg',
+    position: '50% 30%',
+    align: 'center',
+  },
+  {
     id: 'winter-warmth',
     script: 'Winter Warmth',
     caption: "Winter Collection '26",
@@ -33,14 +42,5 @@ export const heroSlides = [
     image: '/assets/hero/pret-luxury.jpg',
     position: '38% 30%',
     align: 'right',
-  },
-  {
-    id: 'wedding-edit',
-    script: 'Wedding Edit',
-    caption: "Formals '26",
-    to: '/collection/wedding-formals-26',
-    image: '/assets/hero/bridal-luxury.jpg',
-    position: '50% 30%',
-    align: 'center',
   },
 ];
