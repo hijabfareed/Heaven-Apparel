@@ -36,7 +36,7 @@ export const heroSlides = [
   },
   {
     id: 'shabnam',
-    script: 'Shabnam',
+    script: 'Wedding Edit',
     caption: "Formals '26",
     to: '/collection/shabnam-formals-26',
     image: '/assets/hero/bridal-luxury.jpg',
