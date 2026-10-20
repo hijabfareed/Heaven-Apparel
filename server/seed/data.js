@@ -134,10 +134,10 @@ export const products = [
 
   // ---------------- FORMALS (inquiry on WhatsApp, above Rs. 90,000) ----------------
   {
-    name: 'Coral Chiffon', fabric: 'Chiffon', category: 'formals', collectionSlug: 'wedding-formals-26', price: 125000,
-    images: gallery('formal-dpink-embroidered.jpg', 'coral-chiffon'),
+    name: 'Crimson Silk', fabric: 'Pure Raw Silk', category: 'formals', collectionSlug: 'wedding-formals-26', price: 125000,
+    images: gallery('formal-dpink-embroidered.jpg', 'crimson-silk'),
     sizes: STITCHED, colors: ['Red'], stock: 4, isFeatured: true, isBestSeller: true,
-    text: 'A heavily embellished coral-red chiffon formal with hand-cut sequins and pearls, finished with a sheer pink veil dupatta.',
+    text: 'A richly embellished crimson raw silk bridal formal with gold zardozi and stonework, finished with a sheer pink net veil.',
   },
   {
     name: 'Champagne Silk', fabric: 'Pure Raw Silk', category: 'formals', collectionSlug: 'wedding-formals-26', price: 185000,

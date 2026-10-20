@@ -274,7 +274,7 @@ test('Day 11: add, merge duplicates, update and remove cart items with server to
 });
 
 test('Day 11: inquiry-only products cannot be added; guest cart merges', async () => {
-  const formal = (await api('GET', '/products/coral-chiffon')).body.data.product;
+  const formal = (await api('GET', '/products/crimson-silk')).body.data.product;
   const blocked = await api('POST', '/cart/items', { token: ctx.userToken, body: { productId: formal._id, size: 'M' } });
   assert.equal(blocked.status, 400);
 
@@ -286,7 +286,7 @@ test('Day 11: inquiry-only products cannot be added; guest cart merges', async (
   assert.equal(merged.status, 200);
   const names = merged.body.data.items.map((i) => i.name);
   assert.ok(names.includes('Blush Lawn'));
-  assert.ok(!names.includes('Coral Chiffon')); // the inquiry-only line was skipped
+  assert.ok(!names.includes('Crimson Silk')); // the inquiry-only line was skipped
 });
 
 // ============================ DAY 13 ========================================
