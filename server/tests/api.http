@@ -44,12 +44,12 @@ GET {{base}}/categories
 GET {{base}}/products?category=unstitched&size=M&minPrice=5000&maxPrice=15000&sort=price-asc&page=1&limit=8
 
 ### Product by slug
-GET {{base}}/products/mustard-karandi
+GET {{base}}/products/butter-lawn
 
 ### Search + suggestions
 GET {{base}}/products?q=silk
 ###
-GET {{base}}/products/suggestions?q=mustard
+GET {{base}}/products/suggestions?q=butter
 
 ### Cart (protected)
 GET {{base}}/cart

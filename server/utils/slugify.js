@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------------------
 // slugify.js
 // "Winter Warmth '26" -> "winter-warmth-26". Slugs are the readable ids used in
-// URLs (/product/mustard-karandi) instead of long database ids.
+// URLs (/product/butter-lawn) instead of long database ids.
 // ---------------------------------------------------------------------------
 export const slugify = (text) =>
   String(text)

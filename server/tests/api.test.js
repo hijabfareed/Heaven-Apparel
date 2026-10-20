@@ -185,15 +185,15 @@ test('Day 7: smart categories include flagged products (sale, new arrivals)', as
 });
 
 test('Day 7: get product by slug and by id; 404 for unknown', async () => {
-  const bySlug = await api('GET', '/products/mustard-karandi');
+  const bySlug = await api('GET', '/products/butter-lawn');
   assert.equal(bySlug.status, 200);
-  assert.equal(bySlug.body.data.product.name, 'Mustard Karandi');
+  assert.equal(bySlug.body.data.product.name, 'Butter Lawn');
   const id = bySlug.body.data.product._id;
 
   const byId = await api('GET', `/products/${id}`);
-  assert.equal(byId.body.data.product.slug, 'mustard-karandi');
+  assert.equal(byId.body.data.product.slug, 'butter-lawn');
 
-  const related = await api('GET', '/products/mustard-karandi/related');
+  const related = await api('GET', '/products/butter-lawn/related');
   assert.equal(related.body.data.products.length, 3);
 
   const missing = await api('GET', '/products/does-not-exist');
@@ -245,8 +245,8 @@ test('Day 11: cart requires login', async () => {
 });
 
 test('Day 11: add, merge duplicates, update and remove cart items with server totals', async () => {
-  const karandi = (await api('GET', '/products/mustard-karandi')).body.data.product;
-  const khaddar = (await api('GET', '/products/forest-khaddar')).body.data.product;
+  const karandi = (await api('GET', '/products/butter-lawn')).body.data.product;
+  const khaddar = (await api('GET', '/products/sage-chiffon')).body.data.product;
 
   const add1 = await api('POST', '/cart/items', { token: ctx.userToken, body: { productId: karandi._id, quantity: 1 } });
   assert.equal(add1.status, 201);
@@ -274,19 +274,19 @@ test('Day 11: add, merge duplicates, update and remove cart items with server to
 });
 
 test('Day 11: inquiry-only products cannot be added; guest cart merges', async () => {
-  const formal = (await api('GET', '/products/rosewood-chiffon')).body.data.product;
+  const formal = (await api('GET', '/products/coral-chiffon')).body.data.product;
   const blocked = await api('POST', '/cart/items', { token: ctx.userToken, body: { productId: formal._id, size: 'M' } });
   assert.equal(blocked.status, 400);
 
-  const lawn = (await api('GET', '/products/rose-lawn')).body.data.product;
+  const lawn = (await api('GET', '/products/blush-lawn')).body.data.product;
   const merged = await api('POST', '/cart/merge', {
     token: ctx.userToken,
     body: { items: [{ productId: lawn._id, size: 'S', quantity: 2 }, { productId: formal._id, size: 'M', quantity: 1 }] },
   });
   assert.equal(merged.status, 200);
   const names = merged.body.data.items.map((i) => i.name);
-  assert.ok(names.includes('Rose Lawn'));
-  assert.ok(!names.includes('Rosewood Chiffon')); // the inquiry-only line was skipped
+  assert.ok(names.includes('Blush Lawn'));
+  assert.ok(!names.includes('Coral Chiffon')); // the inquiry-only line was skipped
 });
 
 // ============================ DAY 13 ========================================
@@ -374,16 +374,16 @@ test('Day 16: full-text search matches words in names and descriptions', async (
   assert.ok(body.data.products.length >= 2);
 
   // a name search (first word of a product name)
-  const byName = await api('GET', '/products?q=mustard');
-  assert.equal(byName.body.data.products[0].name, 'Mustard Karandi');
+  const byName = await api('GET', '/products?q=butter');
+  assert.equal(byName.body.data.products[0].name, 'Butter Lawn');
 });
 
 test('Day 16: partial words and fabric names are found; unknown terms return nothing', async () => {
   const partial = await api('GET', '/products?q=scar');
   const names = partial.body.data.products.map((p) => p.name);
   assert.ok(names.includes('Scarlet Chiffon'));
-  const partial2 = await api('GET', '/products?q=anti');
-  assert.ok(partial2.body.data.products.some((p) => p.name === 'Antique Gold'));
+  const partial2 = await api('GET', '/products?q=cham');
+  assert.ok(partial2.body.data.products.some((p) => p.name === 'Champagne Silk'));
 
   const fabric = await api('GET', '/products?q=velvet');
   assert.ok(fabric.body.data.products.some((p) => p.fabric === 'Velvet'));
