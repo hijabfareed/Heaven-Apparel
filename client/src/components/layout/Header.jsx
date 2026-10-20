@@ -123,9 +123,9 @@ export default function Header() {
             </button>
           </div>
 
-          {/* Centre: brand name in a Roman-capitals display face */}
+          {/* Centre: brand name in flourished display capitals (Cinzel Decorative) */}
           <Link to="/" className="text-center" aria-label={`${brand.name} home`}>
-            <span className="block whitespace-nowrap font-logo text-[15px] font-medium uppercase tracking-[0.16em] sm:text-2xl sm:tracking-[0.2em] lg:text-[28px]">
+            <span className="block whitespace-nowrap font-brand text-base font-normal uppercase tracking-[0.12em] sm:text-2xl sm:tracking-[0.16em] lg:text-[30px]">
               Heaven Apparel
             </span>
           </Link>

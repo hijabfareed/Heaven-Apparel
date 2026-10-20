@@ -42,7 +42,7 @@ export default function Footer() {
       <Container className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1fr_1.3fr] lg:gap-10">
         {/* ---------- Brand + social ---------- */}
         <div>
-          <p className="font-logo text-2xl uppercase leading-none tracking-[0.2em]">{brand.name}</p>
+          <p className="font-brand text-2xl font-normal uppercase leading-none tracking-[0.14em]">{brand.name}</p>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-ivory/75">
             {brand.tagline}. Hand-finished in Pakistan and delivered to your door.
           </p>
