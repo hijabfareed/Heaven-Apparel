@@ -13,7 +13,8 @@ import { ChevronLeft, ChevronRight } from '../ui/Icons.jsx';
 // `flex` lets the card inside stretch to the full height of the row
 const SLIDE = 'flex w-[62%] shrink-0 sm:w-[36%] md:w-[28%] lg:w-[23.5%]';
 
-export default function ProductSlider({ products, loading = false, error = '', emptyText = 'No products yet.' }) {
+// `slideClass` lets a section choose how many cards are visible (default: 4 on desktop)
+export default function ProductSlider({ products, loading = false, error = '', emptyText = 'No products yet.', slideClass = SLIDE }) {
   // useRef: the scrolling container, so the arrow buttons can scroll it
   const trackRef = useRef(null);
 
@@ -31,10 +32,10 @@ export default function ProductSlider({ products, loading = false, error = '', e
       <div ref={trackRef} className="slider">
         {loading
           ? Array.from({ length: 4 }).map((_, i) => (
-              <div key={i} className={SLIDE}><ProductCardSkeleton /></div>
+              <div key={i} className={slideClass}><ProductCardSkeleton /></div>
             ))
           : products.map((p) => (
-              <div key={p._id} className={SLIDE}><ProductCard product={p} /></div>
+              <div key={p._id} className={slideClass}><ProductCard product={p} /></div>
             ))}
       </div>
 

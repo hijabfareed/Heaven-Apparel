@@ -11,6 +11,7 @@ import FeaturesStrip from '../components/home/FeaturesStrip.jsx';
 import NewArrivalsTabs from '../components/home/NewArrivalsTabs.jsx';
 import CategoryGrid from '../components/home/CategoryGrid.jsx';
 import ProductSection from '../components/home/ProductSection.jsx';
+import SaleSection from '../components/home/SaleSection.jsx';
 import PromoBanner from '../components/home/PromoBanner.jsx';
 import InstagramSection from '../components/home/InstagramSection.jsx';
 import NewsletterSection from '../components/home/NewsletterSection.jsx';
@@ -22,13 +23,7 @@ export default function Home() {
       <FeaturesStrip />
       <NewArrivalsTabs />
       <CategoryGrid />
-      <ProductSection
-        eyebrow="Limited time"
-        title="Sale"
-        subtitle="Selected favourites at special prices"
-        query={{ onSale: true }}
-        linkTo="/category/sale"
-      />
+      <SaleSection />
       <PromoBanner />
       <ProductSection
         eyebrow="Customer favourites"
