@@ -1,6 +1,6 @@
 // ---------------------------------------------------------------------------
 // Footer.jsx
-// Deep maroon footer in four columns: brand + social icons, Shop links,
+// Warm charcoal footer (gold accents) in four columns: brand + social icons, Shop links,
 // Customer Care links and Contact details (with a WhatsApp chat link). A gold
 // line and a bottom bar (delivery promise, copyright, back-to-top button)
 // finish it. The newsletter signup lives in the card above the footer, so it
@@ -35,7 +35,7 @@ const linkClass = 'transition-colors hover:text-gold-400';
 
 export default function Footer() {
   return (
-    <footer className="bg-maroon-700 text-ivory">
+    <footer className="bg-[#1d1a18] text-ivory">
       {/* gold line along the top edge */}
       <div className="h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
 
@@ -58,7 +58,7 @@ export default function Footer() {
                     rel="noreferrer"
                     aria-label={s.label}
                     title={s.label}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/50 text-gold-400 transition-colors hover:bg-gold hover:text-maroon-700"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/50 text-gold-400 transition-colors hover:bg-gold hover:text-[#1d1a18]"
                   >
                     {Icon ? <Icon className="h-[18px] w-[18px]" /> : s.label[0]}
                   </a>
@@ -117,7 +117,7 @@ export default function Footer() {
             href={`https://wa.me/${WHATSAPP_NUMBER}`}
             target="_blank"
             rel="noreferrer"
-            className="mt-6 inline-flex items-center gap-2 border border-gold/60 px-5 py-3 text-[11px] uppercase tracking-[0.22em] text-gold-400 transition-colors hover:bg-gold hover:text-maroon-700"
+            className="mt-6 inline-flex items-center gap-2 border border-gold/60 px-5 py-3 text-[11px] uppercase tracking-[0.22em] text-gold-400 transition-colors hover:bg-gold hover:text-[#1d1a18]"
           >
             <WhatsAppIcon className="h-4 w-4" /> Chat on WhatsApp
           </a>
