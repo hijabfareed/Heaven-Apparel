@@ -47,6 +47,29 @@ export const InstagramIcon = (p) => (
     <circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" />
   </Svg>
 );
+// Social glyphs used in the footer (simple line versions)
+export const FacebookIcon = (p) => (
+  <Svg {...p}>
+    <path d="M14.5 21v-8h2.7l.5-3.2h-3.2V7.9c0-.9.4-1.6 1.7-1.6h1.6V3.4c-.4 0-1.4-.2-2.5-.2-2.5 0-4 1.5-4 4.2v2.4H8.5V13h2.8v8" />
+  </Svg>
+);
+export const TikTokIcon = (p) => (
+  <Svg {...p}>
+    <path d="M14 3.5v11.2a3.6 3.6 0 11-3.6-3.6" />
+    <path d="M14 3.5c.3 2.3 1.8 3.9 4.2 4.1" />
+  </Svg>
+);
+export const YouTubeIcon = (p) => (
+  <Svg {...p}>
+    <rect x="2.8" y="5.8" width="18.4" height="12.4" rx="3.4" />
+    <path d="M10.3 9.4v5.2l4.5-2.6z" />
+  </Svg>
+);
+export const ArrowUpIcon = (p) => <Svg {...p}><path d="M12 19V5M6 11l6-6 6 6" /></Svg>;
+export const PhoneIcon = (p) => <Svg {...p}><path d="M6.5 4h3l1.5 4-2 1.3a11 11 0 005.7 5.7L16 13l4 1.5v3a2 2 0 01-2.2 2A15.5 15.5 0 014.5 6.2 2 2 0 016.5 4z" /></Svg>;
+export const MailIcon = (p) => <Svg {...p}><rect x="3.5" y="5.5" width="17" height="13" rx="2" /><path d="M4 7l8 6 8-6" /></Svg>;
+export const PinIcon = (p) => <Svg {...p}><path d="M12 21s-6-5.6-6-10a6 6 0 0112 0c0 4.4-6 10-6 10z" /><circle cx="12" cy="11" r="2.2" /></Svg>;
+export const ClockIcon = (p) => <Svg {...p}><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></Svg>;
 export const WhatsAppIcon = (p) => (
   <Svg {...p}>
     <path d="M4 20l1.3-4.2A8 8 0 118.3 18.8L4 20z" />
