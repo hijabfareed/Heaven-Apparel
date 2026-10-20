@@ -31,7 +31,7 @@ export default function ProductCard({ product }) {
   const [first, second] = product.images;
 
   return (
-    <article className="group">
+    <article className="group flex h-full w-full flex-col">
       <div className="relative aspect-[3/4] overflow-hidden bg-ivory-100 ring-1 ring-gold/30 transition group-hover:ring-gold">
         <Link to={`/product/${product.slug}`} aria-label={product.name}>
           <img
@@ -68,7 +68,7 @@ export default function ProductCard({ product }) {
         </button>
       </div>
 
-      <div className="pt-3 text-center">
+      <div className="flex flex-1 flex-col pt-3 text-center">
         <p className="text-[10px] uppercase tracking-widest text-gold-600">{product.fabric}</p>
         <h3 className="mt-1 font-serif text-xl leading-snug text-maroon">
           <Link to={`/product/${product.slug}`} className="hover:text-gold">{product.name}</Link>
@@ -91,7 +91,8 @@ export default function ProductCard({ product }) {
           </ul>
         )}
 
-        <div className="mt-3">
+        {/* mt-auto pushes the button to the bottom so every card in a row lines up */}
+        <div className="mt-auto pt-3">
           {inquiry ? (
             <a
               href={whatsappLink(product)}

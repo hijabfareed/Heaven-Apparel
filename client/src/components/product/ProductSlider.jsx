@@ -10,7 +10,8 @@ import { ProductCardSkeleton } from '../ui/Skeleton.jsx';
 import { ChevronLeft, ChevronRight } from '../ui/Icons.jsx';
 
 // Width of each slide at different screen sizes
-const SLIDE = 'w-[62%] shrink-0 sm:w-[36%] md:w-[28%] lg:w-[23.5%]';
+// `flex` lets the card inside stretch to the full height of the row
+const SLIDE = 'flex w-[62%] shrink-0 sm:w-[36%] md:w-[28%] lg:w-[23.5%]';
 
 export default function ProductSlider({ products, loading = false, error = '', emptyText = 'No products yet.' }) {
   // useRef: the scrolling container, so the arrow buttons can scroll it
