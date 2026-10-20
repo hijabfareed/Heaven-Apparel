@@ -30,6 +30,8 @@ import Dashboard from './pages/admin/Dashboard.jsx';
 import AdminPlaceholder from './pages/admin/AdminPlaceholder.jsx';
 import Products from './pages/admin/Products.jsx';
 import ProductForm from './pages/admin/ProductForm.jsx';
+import AdminOrders from './pages/admin/AdminOrders.jsx';
+import AdminOrderDetail from './pages/admin/AdminOrderDetail.jsx';
 import NotFound from './pages/NotFound.jsx';
 import ScrollButtons from './components/layout/ScrollButtons.jsx';
 
@@ -83,7 +85,8 @@ export default function App() {
                   <Route path="products" element={<Products />} />
                   <Route path="products/new" element={<ProductForm />} />
                   <Route path="products/:id/edit" element={<ProductForm />} />
-                  <Route path="orders" element={<AdminPlaceholder title="Orders" day="Day 19" />} />
+                  <Route path="orders" element={<AdminOrders />} />
+                  <Route path="orders/:id" element={<AdminOrderDetail />} />
                   <Route path="categories" element={<AdminPlaceholder title="Categories" day="Day 20" />} />
                 </Route>
               </Route>

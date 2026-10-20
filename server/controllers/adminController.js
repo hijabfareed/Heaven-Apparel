@@ -75,7 +75,8 @@ export const getAdminOrder = asyncHandler(async (req, res) => {
 
 // PUT /api/admin/orders/:id/status   body: { status }
 // statusHistory records WHEN each step was reached (the customer timeline reads it).
-// Moving an order BACK (to fix a mistake) removes the later steps from the history.
+// Moving an order BACK (to fix a mistake) removes the later steps from the history;
+// jumping AHEAD fills in the steps skipped on the way.
 export const updateOrderStatus = asyncHandler(async (req, res) => {
   if (!mongoose.isValidObjectId(req.params.id)) throw new ApiError(404, 'Order not found');
   const order = await Order.findById(req.params.id);
@@ -86,7 +87,13 @@ export const updateOrderStatus = asyncHandler(async (req, res) => {
     const newIndex = ORDER_STATUSES.indexOf(status);
     // filter: keep only history steps up to the new status
     order.statusHistory = order.statusHistory.filter((h) => ORDER_STATUSES.indexOf(h.status) <= newIndex);
-    if (!order.statusHistory.some((h) => h.status === status)) order.statusHistory.push({ status, at: new Date() });
+    // Jumping ahead (e.g. Pending -> Shipped) also records the steps passed on the way,
+    // so the customer timeline never shows a completed step without a date.
+    const now = new Date();
+    ORDER_STATUSES.slice(0, newIndex + 1).forEach((step) => {
+      if (!order.statusHistory.some((h) => h.status === step)) order.statusHistory.push({ status: step, at: now });
+    });
+    order.statusHistory.sort((a, b) => ORDER_STATUSES.indexOf(a.status) - ORDER_STATUSES.indexOf(b.status));
     order.status = status;
     await order.save();
   }

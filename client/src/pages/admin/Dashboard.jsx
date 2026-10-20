@@ -60,7 +60,10 @@ export default function Dashboard() {
           </Card>
 
           <Card className="overflow-x-auto">
-            <h2 className="text-sm uppercase tracking-luxe">Recent orders</h2>
+            <div className="flex items-center justify-between">
+              <h2 className="text-sm uppercase tracking-luxe">Recent orders</h2>
+              <Link to="/admin/orders" className="text-xs uppercase tracking-widest text-maroon hover:text-gold">View all</Link>
+            </div>
             {data.recentOrders.length === 0 ? (
               <p className="mt-4 text-sm text-ink-soft">No orders yet.</p>
             ) : (
@@ -71,7 +74,7 @@ export default function Dashboard() {
                 <tbody>
                   {data.recentOrders.map((o) => (
                     <tr key={o._id} className="border-t border-ivory-200">
-                      <td className="py-3 font-medium">{o.orderNumber}</td>
+                      <td className="py-3 font-medium"><Link to={`/admin/orders/${o._id}`} className="hover:text-gold">{o.orderNumber}</Link></td>
                       <td>{o.user?.name || o.shippingAddress?.fullName}</td>
                       <td>{formatDate(o.createdAt)}</td>
                       <td><StatusBadge status={o.status} /></td>
@@ -86,7 +89,7 @@ export default function Dashboard() {
       )}
 
       <p className="mt-8 text-xs text-ink-muted">
-        Product, order and category management arrive in the next phase.{' '}
+        Category management arrives on Day 20.{' '}
         <Link to="/" className="underline">Back to store</Link>
       </p>
     </div>

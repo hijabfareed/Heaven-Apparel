@@ -615,9 +615,10 @@ test('Day 19: moving an order backwards removes the later steps; setting the sam
 
   const delivered = await api('PUT', url, { token: ctx.adminToken, body: { status: 'Delivered' } });
   assert.equal(delivered.body.data.order.status, 'Delivered');
+  // jumping from Processing straight to Delivered also records the skipped "Shipped" step
   assert.deepEqual(
     delivered.body.data.order.statusHistory.map((h) => h.status),
-    ['Pending', 'Processing', 'Delivered']
+    ['Pending', 'Processing', 'Shipped', 'Delivered']
   );
 
   // the dashboard counts reflect the change
