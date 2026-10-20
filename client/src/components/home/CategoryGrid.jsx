@@ -18,7 +18,7 @@ export default function CategoryGrid() {
   const tiles = (categories || []).filter((c) => c.slug !== 'sale');
 
   return (
-    <Reveal className="bg-blush-dots py-16 sm:py-24">
+    <Reveal className="bg-sand-dots py-16 sm:py-24">
       <Container>
         <SectionHeading eyebrow="Explore" title="Shop by Category" subtitle="From everyday lawn to wedding couture, find your occasion." />
         <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-8 lg:grid-cols-3">

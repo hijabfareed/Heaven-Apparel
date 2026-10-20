@@ -12,10 +12,10 @@
   html { scroll-behavior: smooth; }
   body {
     @apply bg-ivory font-sans text-ink antialiased;
-    /* Two soft glows (gold top-left, maroon right) so the cream is never flat */
+    /* Two soft gold glows so the cream is never flat */
     background-image:
       radial-gradient(circle at 0% 0%, rgba(184, 146, 79, 0.12), transparent 38%),
-      radial-gradient(circle at 100% 22%, rgba(107, 29, 42, 0.07), transparent 42%);
+      radial-gradient(circle at 100% 22%, rgba(184, 146, 79, 0.08), transparent 42%);
     background-repeat: no-repeat;
   }
   h1, h2, h3, h4 { @apply font-serif; }
@@ -55,10 +55,11 @@
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23D2B27A' stroke-opacity='0.28' stroke-width='1'%3E%3Cpath d='M32 4 60 32 32 60 4 32z'/%3E%3Cpath d='M32 16 48 32 32 48 16 32z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/g%3E%3C/svg%3E");
   }
 
-  /* Soft rose-sand band with a fine dotted texture, used between cream sections */
-  .bg-blush-dots {
-    background-color: #f3e4db;
-    background-image: radial-gradient(rgba(107, 29, 42, 0.12) 1px, transparent 1px);
+  /* Neutral warm-cream band with a fine gold dot texture, used between white-cream
+     sections (no pink or maroon tint) */
+  .bg-sand-dots {
+    background-color: #f7f3ea;
+    background-image: radial-gradient(rgba(184, 146, 79, 0.2) 1px, transparent 1px);
     background-size: 18px 18px;
   }
 

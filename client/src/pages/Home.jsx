@@ -32,7 +32,7 @@ export default function Home() {
         query={{ featured: true }}
         linkTo="/category/new-arrivals"
       />
-      <ProductSection eyebrow="Most loved" title="Best Sellers" query={{ bestSeller: true }} className="bg-blush-dots" />
+      <ProductSection eyebrow="Most loved" title="Best Sellers" query={{ bestSeller: true }} className="bg-sand-dots" />
       <InstagramSection />
       <NewsletterSection />
     </>
