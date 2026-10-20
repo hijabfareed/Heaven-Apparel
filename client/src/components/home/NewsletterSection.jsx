@@ -1,7 +1,10 @@
 // ---------------------------------------------------------------------------
 // NewsletterSection.jsx
-// Email signup band above the footer. Front-end only: it validates the email
-// and shows a thank-you (storing subscribers would be a backend feature).
+// Email signup shown as a floating CARD above the footer: a rounded maroon card
+// with the lattice pattern, a thin gold inner frame and a soft shadow. On large
+// screens an arch-framed photo sits on the right. Front-end only: it
+// validates the email and shows a thank-you (storing subscribers would need a
+// backend endpoint).
 // ---------------------------------------------------------------------------
 import { useState } from 'react';
 import Container from '../ui/Container.jsx';
@@ -17,32 +20,58 @@ export default function NewsletterSection() {
   };
 
   return (
-    <Reveal className="bg-jaali py-16 text-ivory sm:py-20">
-      <Container className="text-center">
-        <p className="font-script text-3xl leading-none text-gold-400 sm:text-4xl">Stay in touch</p>
-        <h2 className="mt-1 text-2xl uppercase tracking-luxe sm:text-4xl">Join the Heaven Circle</h2>
-        <span className="gold-rule" />
-        <p className="mx-auto mt-4 max-w-md text-sm text-ivory/85">
-          Be the first to hear about new collections, private sales and styling notes.
-        </p>
-        {state === 'done' ? (
-          <p className="mt-6 text-gold-400">Thank you. You are on the list.</p>
-        ) : (
-          <form onSubmit={onSubmit} noValidate className="mx-auto mt-6 flex max-w-md">
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Your email address"
-              aria-label="Email address"
-              className="min-w-0 flex-1 border border-gold/60 bg-ivory px-4 py-3 text-sm text-ink focus:border-gold-400 focus:outline-none"
-            />
-            <button className="bg-gold px-6 text-xs font-medium uppercase tracking-widest text-white hover:bg-gold-600">
-              Subscribe
-            </button>
-          </form>
-        )}
-        {state === 'error' && <p className="mt-2 text-xs text-gold-400">Please enter a valid email address.</p>}
+    <Reveal className="py-16 sm:py-24">
+      <Container>
+        {/* The card */}
+        <div className="bg-jaali relative overflow-hidden rounded-3xl text-ivory shadow-soft ring-1 ring-gold/50">
+          {/* thin gold frame inside the card */}
+          <span className="pointer-events-none absolute inset-3 rounded-[1.25rem] border border-gold-400/40 sm:inset-4" />
+
+          <div className="relative grid items-center lg:grid-cols-[1.25fr_0.75fr]">
+            {/* ---------- Text + form ---------- */}
+            <div className="px-7 py-12 text-center sm:px-14 sm:py-16 lg:text-left">
+              <p className="font-script text-4xl leading-none text-gold-400 sm:text-5xl">Stay in touch</p>
+              <h2 className="mt-2 text-3xl uppercase tracking-luxe sm:text-4xl">Join the Heaven Circle</h2>
+              <span className="gold-rule lg:!ml-0" />
+              <p className="mx-auto mt-5 max-w-md text-sm leading-relaxed text-ivory/85 sm:text-base lg:mx-0">
+                Be the first to hear about new collections, private sales and styling notes.
+              </p>
+
+              {state === 'done' ? (
+                <p className="mt-7 text-lg text-gold-400">Thank you. You are on the list.</p>
+              ) : (
+                <form onSubmit={onSubmit} noValidate className="mx-auto mt-7 flex max-w-md flex-col gap-3 sm:flex-row lg:mx-0">
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Your email address"
+                    aria-label="Email address"
+                    className="min-w-0 flex-1 rounded-full border border-gold/60 bg-ivory px-6 py-3.5 text-sm text-ink focus:border-gold-400 focus:outline-none"
+                  />
+                  <button className="rounded-full bg-gold px-8 py-3.5 text-xs font-medium uppercase tracking-widest text-white transition-colors hover:bg-gold-600">
+                    Subscribe
+                  </button>
+                </form>
+              )}
+              {state === 'error' && <p className="mt-3 text-xs text-gold-400">Please enter a valid email address.</p>}
+              <p className="mt-4 text-[11px] text-ivory/60">No spam. Unsubscribe at any time.</p>
+            </div>
+
+            {/* ---------- Arch photo (large screens) ---------- */}
+            <div className="relative hidden self-end lg:block">
+              <div className="arch mx-auto mt-10 h-[340px] w-[260px] overflow-hidden ring-2 ring-gold/70">
+                <img
+                  src="/assets/hero/festive-luxury.jpg"
+                  alt=""
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                  style={{ objectPosition: '58% 25%' }}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
       </Container>
     </Reveal>
   );
