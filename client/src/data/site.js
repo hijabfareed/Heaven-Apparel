@@ -38,7 +38,7 @@ export const contact = {
 };
 
 export const socialLinks = [
-  { label: 'Instagram', href: 'https://instagram.com' },
+  { label: 'Instagram', href: 'https://www.instagram.com/hf.stack/' },
   { label: 'Facebook', href: 'https://facebook.com' },
   { label: 'TikTok', href: 'https://tiktok.com' },
   { label: 'YouTube', href: 'https://youtube.com' },
@@ -59,7 +59,7 @@ export const cities = [
 ];
 
 // Instagram-style section: handle + square tiles (placeholder product photos)
-export const instagramHandle = '@heavenapparel.pk';
+export const instagramHandle = '@hf.stack';
 export const instagramTiles = [
   '/assets/products/formal-teal-embroidered.jpg',
   '/assets/products/unstitched-mustard-embroidered.jpg',
