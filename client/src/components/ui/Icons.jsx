@@ -39,6 +39,14 @@ export const ChevronDown = (p) => <Svg {...p}><path d="M5 9l7 7 7-7" /></Svg>;
 export const FilterIcon = (p) => <Svg {...p}><path d="M4 6h16M7 12h10M10 18h4" /></Svg>;
 export const TrashIcon = (p) => <Svg {...p}><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13" /></Svg>;
 export const CheckIcon = (p) => <Svg {...p}><path d="M5 12.5l4.5 4.5L19 7.5" /></Svg>;
+// Instagram glyph (rounded square, lens, dot)
+export const InstagramIcon = (p) => (
+  <Svg {...p}>
+    <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+    <circle cx="12" cy="12" r="4" />
+    <circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" />
+  </Svg>
+);
 export const WhatsAppIcon = (p) => (
   <Svg {...p}>
     <path d="M4 20l1.3-4.2A8 8 0 118.3 18.8L4 20z" />
