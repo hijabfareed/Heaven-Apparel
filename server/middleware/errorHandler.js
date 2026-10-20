@@ -38,7 +38,8 @@ export const errorHandler = (err, req, res, next) => {
     status = 400;
   }
 
-  if (status >= 500) console.error(err);
+  // Only unexpected crashes are printed; deliberate ApiErrors (they carry .status) are not noise
+  if (status >= 500 && !err.status) console.error(err);
   res.status(status).json({
     success: false,
     message: status >= 500 && config.nodeEnv === 'production' ? 'Server error' : message,

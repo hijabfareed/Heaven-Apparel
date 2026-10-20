@@ -6,6 +6,9 @@
 
 export const SIZES = ['XS', 'S', 'M', 'L', 'XL'];
 
+// Every size option the admin product form offers (shawls and ponchos use the last three)
+export const ALL_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'S/M', 'L/XL', 'Free Size'];
+
 // Colour name -> hex, used to draw filter and product swatches
 export const COLOR_HEX = {
   Ivory: '#F3EBDD', Black: '#1B1B1F', Emerald: '#0F4C3A', Maroon: '#6E1F2F', Navy: '#1E2B5C',

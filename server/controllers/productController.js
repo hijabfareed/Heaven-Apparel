@@ -42,7 +42,9 @@ export const buildProductFilter = async (query) => {
       ? await Category.findById(query.category)
       : await Category.findOne({ slug: String(query.category) });
     if (!cat) return null; // unknown category -> empty result
-    if (cat.filter === 'newArrival') and.push({ $or: [{ category: cat._id }, { isNewArrival: true }] });
+    // ?exactCategory=true (admin table) ignores the "smart" rules and matches only products assigned to it
+    if (query.exactCategory === 'true') filter.category = cat._id;
+    else if (cat.filter === 'newArrival') and.push({ $or: [{ category: cat._id }, { isNewArrival: true }] });
     else if (cat.filter === 'sale') and.push({ $or: [{ category: cat._id }, { oldPrice: { $gt: 0 } }] });
     else filter.category = cat._id;
   }
@@ -231,8 +233,16 @@ const collectImages = async (req, existing = []) => {
 };
 const listOrFallback = (value, fallback) => (value === undefined ? fallback : toArray(value));
 
+// A sale price only makes sense if the struck-through "old" price is higher
+const assertSalePrice = (price, oldPrice) => {
+  if (oldPrice != null && price != null && oldPrice <= price) {
+    throw new ApiError(400, 'Old price must be higher than the current price');
+  }
+};
+
 export const createProduct = asyncHandler(async (req, res) => {
   const data = parseBody(req.body);
+  assertSalePrice(data.price, data.oldPrice);
   data.images = await collectImages(req, []);
   const product = await Product.create(data);
   sendSuccess(res, { product }, 'Product created', 201);
@@ -243,6 +253,7 @@ export const updateProduct = asyncHandler(async (req, res) => {
   if (!product) throw new ApiError(404, 'Product not found');
 
   Object.assign(product, parseBody(req.body));
+  assertSalePrice(product.price, product.oldPrice);
   if (req.files?.length || req.body.existingImages !== undefined) {
     product.images = await collectImages(req, product.images);
   }

@@ -414,6 +414,122 @@ test('Day 16: suggestions endpoint returns at most 6 light results', async () =>
   assert.deepEqual(tooShort.body.data.suggestions, []);
 });
 
+// ============================ DAY 18 ========================================
+// The admin form sends multipart/form-data (so it can carry image files).
+const productForm = (fields) => {
+  const form = new FormData();
+  Object.entries(fields).forEach(([k, v]) => form.append(k, v));
+  return form;
+};
+// Like api(), but for a FormData body (no JSON header, the runtime adds the boundary)
+const apiForm = async (method, path, form, token) => {
+  const res = await fetch(`${base}${path}`, {
+    method,
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+    body: form,
+  });
+  return { status: res.status, body: await res.json() };
+};
+
+test('Day 18: admin creates a product from a multipart form with category and image URLs', async () => {
+  const cats = (await api('GET', '/categories')).body.data.categories;
+  const winter = cats.find((c) => c.slug === 'winter-wear');
+  const form = productForm({
+    name: 'Admin Test Shawl', fabric: 'Wool Blend', description: 'Created by the admin product form test.',
+    category: winter._id, collectionSlug: 'winter-warmth-26', price: '9900', oldPrice: '', stock: '12',
+    sizes: 'Free Size', colors: 'Grey,Black', isFeatured: 'true', isNewArrival: 'false', isBestSeller: 'false',
+    existingImages: '/assets/products/shawl-brown-wool.jpg,/assets/products/gallery/taupe-shawl-2.jpg',
+  });
+  const { status, body } = await apiForm('POST', '/products', form, ctx.adminToken);
+  assert.equal(status, 201);
+  const p = body.data.product;
+  assert.equal(p.name, 'Admin Test Shawl');
+  assert.equal(p.price, 9900);
+  assert.equal(p.oldPrice, null);
+  assert.equal(p.stock, 12);
+  assert.equal(p.isFeatured, true);
+  assert.equal(p.isNewArrival, false);
+  assert.deepEqual(p.sizes, ['Free Size']);
+  assert.deepEqual(p.colors, ['Grey', 'Black']);
+  assert.equal(p.images.length, 2);
+  assert.equal(p.collectionSlug, 'winter-warmth-26');
+  ctx.adminProductId = p._id;
+
+  // it now shows up in the category listing the admin table uses
+  const listed = await api('GET', '/products?category=winter-wear&limit=48');
+  assert.ok(listed.body.data.products.some((x) => x._id === p._id));
+});
+
+test('Day 18: admin edits a product: new category, sale price and removing an image', async () => {
+  const cats = (await api('GET', '/categories')).body.data.categories;
+  const sale = cats.find((c) => c.slug === 'sale');
+  const form = productForm({
+    price: '7500', oldPrice: '9900', stock: '0', category: sale._id,
+    existingImages: '/assets/products/shawl-brown-wool.jpg', // dropped the second image
+  });
+  const { status, body } = await apiForm('PUT', `/products/${ctx.adminProductId}`, form, ctx.adminToken);
+  assert.equal(status, 200);
+  const p = body.data.product;
+  assert.equal(p.price, 7500);
+  assert.equal(p.oldPrice, 9900);
+  assert.equal(p.stock, 0);
+  assert.equal(p.images.length, 1);
+  assert.equal(String(p.category), sale._id);
+  assert.equal(p.name, 'Admin Test Shawl'); // untouched fields stay as they were
+});
+
+test('Day 18: product form is validated (old price, price, category, missing images)', async () => {
+  const cats = (await api('GET', '/categories')).body.data.categories;
+  const base = {
+    name: 'Bad Product', fabric: 'Cotton Lawn', description: 'Validation test description.',
+    category: cats[1]._id, price: '5000', stock: '3', existingImages: '/assets/products/pret-pink-solid.jpg',
+  };
+
+  const badOld = await apiForm('POST', '/products', productForm({ ...base, oldPrice: '4000' }), ctx.adminToken);
+  assert.equal(badOld.status, 400); // old price lower than price
+
+  const badPrice = await apiForm('POST', '/products', productForm({ ...base, price: 'abc' }), ctx.adminToken);
+  assert.equal(badPrice.status, 400);
+
+  const badCategory = await apiForm('POST', '/products', productForm({ ...base, category: 'not-an-id' }), ctx.adminToken);
+  assert.equal(badCategory.status, 400);
+
+  const noImage = await apiForm('POST', '/products', productForm({ ...base, existingImages: '' }), ctx.adminToken);
+  assert.equal(noImage.status, 400); // a product needs at least one image
+
+  const asCustomer = await apiForm('POST', '/products', productForm(base), ctx.userToken);
+  assert.equal(asCustomer.status, 403);
+});
+
+test('Day 18: uploading a file without Cloudinary keys gives a clear 503 message', async () => {
+  const cats = (await api('GET', '/categories')).body.data.categories;
+  const form = productForm({
+    name: 'Upload Test', fabric: 'Cotton Lawn', description: 'Upload test description here.',
+    category: cats[1]._id, price: '5000', stock: '3',
+  });
+  form.append('images', new Blob([Buffer.from('fake-image')], { type: 'image/png' }), 'photo.png');
+  const { status, body } = await apiForm('POST', '/products', form, ctx.adminToken);
+  assert.equal(status, 503);
+  assert.match(body.message, /Cloudinary/i);
+
+  const notImage = productForm({
+    name: 'Upload Test', fabric: 'Cotton Lawn', description: 'Upload test description here.',
+    category: cats[1]._id, price: '5000', stock: '3',
+  });
+  notImage.append('images', new Blob(['hello'], { type: 'text/plain' }), 'notes.txt');
+  const bad = await apiForm('POST', '/products', notImage, ctx.adminToken);
+  assert.equal(bad.status, 400); // only image files are accepted
+});
+
+test('Day 18: admin deletes the product', async () => {
+  const del = await api('DELETE', `/products/${ctx.adminProductId}`, { token: ctx.adminToken });
+  assert.equal(del.status, 200);
+  const gone = await api('GET', `/products/${ctx.adminProductId}`);
+  assert.equal(gone.status, 404);
+  const total = (await api('GET', '/products?limit=1')).body.data.pagination.total;
+  assert.equal(total, 28);
+});
+
 // Keep this LAST among auth tests: it deliberately exhausts the rate limit
 test('Day 4: auth routes are rate limited (429 after too many attempts)', async () => {
   let hit429 = false;
