@@ -26,10 +26,10 @@ export const heroSlides = [
     align: 'left',
   },
   {
-    id: 'gul-bahar',
-    script: 'Gul Bahar',
+    id: 'festive-edit',
+    script: 'Festive Edit',
     caption: "Luxury Pret '26",
-    to: '/collection/gul-bahar-26',
+    to: '/category/luxury-pret',
     image: '/assets/hero/pret-luxury.jpg',
     position: '38% 30%',
     align: 'right',
