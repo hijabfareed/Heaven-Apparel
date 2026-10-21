@@ -61,10 +61,10 @@ export const cities = [
 // `position` is the CSS object-position that keeps the subject inside each tile's crop.
 export const instagramHandle = '@hf.stack';
 export const instagramTiles = [
-  { src: '/assets/instagram/bride-kundan.jpg', alt: 'Bride in red and gold with kundan jewellery', position: '50% 30%' },
-  { src: '/assets/instagram/henna-hands.jpg', alt: 'Hands decorated with bridal henna', position: '50% 45%' },
-  { src: '/assets/instagram/gold-necklace.jpg', alt: 'Gold necklace and earrings', position: '50% 62%' },
+  { src: '/assets/instagram/green-anarkali.jpg', alt: 'Green embroidered anarkali with a dupatta', position: '50% 40%' },
+  { src: '/assets/instagram/black-gold-floral.jpg', alt: 'Black and gold floral kameez with palazzo', position: '50% 12%' },
+  { src: '/assets/instagram/navy-maroon-gowns.jpg', alt: 'Navy and maroon embroidered gowns', position: '50% 45%' },
   { src: '/assets/instagram/red-lehenga.jpg', alt: 'Red embroidered lehenga with a veil', position: '50% 60%' },
-  { src: '/assets/instagram/henna-bangles.jpg', alt: 'Henna hands with bangles against the sky', position: '50% 30%' },
+  { src: '/assets/instagram/fuchsia-dupatta.jpg', alt: 'Fuchsia suit with a floral dupatta', position: '50% 40%' },
   { src: '/assets/instagram/golden-cape.jpg', alt: 'Golden dress with embroidered cape sleeves', position: '50% 15%' },
 ];
