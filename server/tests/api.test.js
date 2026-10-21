@@ -201,6 +201,23 @@ test('Day 7: pagination returns page metadata', async () => {
   assert.equal(body.data.pagination.pages, 10);
 });
 
+test('Day 7: the type filter returns only that kind of item (menu quick links)', async () => {
+  const ponchos = await api('GET', '/products?type=poncho&limit=48');
+  assert.equal(ponchos.body.data.products.length, 4);
+  assert.ok(ponchos.body.data.products.every((p) => p.type === 'poncho'));
+
+  const coatsAndCaps = await api('GET', '/products?type=coat,cap&limit=48');
+  assert.equal(coatsAndCaps.body.data.products.length, 8);
+
+  // combines with the category: only the shawls of Winter Wear
+  const shawls = await api('GET', '/products?category=winter-wear&type=shawl&limit=48');
+  assert.equal(shawls.body.data.products.length, 5);
+  assert.ok(shawls.body.data.products.every((p) => p.category.slug === 'winter-wear'));
+
+  const none = await api('GET', '/products?type=nothing');
+  assert.equal(none.body.data.products.length, 0);
+});
+
 test('Day 7: smart categories include flagged products (sale, new arrivals)', async () => {
   const sale = await api('GET', '/products?category=sale&limit=48');
   assert.ok(sale.body.data.products.every((p) => p.oldPrice > p.price));
@@ -302,14 +319,14 @@ test('Day 11: inquiry-only products cannot be added; guest cart merges', async (
   const blocked = await api('POST', '/cart/items', { token: ctx.userToken, body: { productId: formal._id, size: 'M' } });
   assert.equal(blocked.status, 400);
 
-  const lawn = (await api('GET', '/products/blush-lawn')).body.data.product;
+  const lawn = (await api('GET', '/products/cherry-print-lawn')).body.data.product;
   const merged = await api('POST', '/cart/merge', {
     token: ctx.userToken,
     body: { items: [{ productId: lawn._id, size: 'S', quantity: 2 }, { productId: formal._id, size: 'M', quantity: 1 }] },
   });
   assert.equal(merged.status, 200);
   const names = merged.body.data.items.map((i) => i.name);
-  assert.ok(names.includes('Blush Lawn'));
+  assert.ok(names.includes('Cherry Print Lawn'));
   assert.ok(!names.includes('Crimson Silk')); // the inquiry-only line was skipped
 });
 
@@ -406,8 +423,8 @@ test('Day 16: partial words and fabric names are found; unknown terms return not
   const partial = await api('GET', '/products?q=scar');
   const names = partial.body.data.products.map((p) => p.name);
   assert.ok(names.includes('Scarlet Chiffon'));
-  const partial2 = await api('GET', '/products?q=cham');
-  assert.ok(partial2.body.data.products.some((p) => p.name === 'Champagne Silk'));
+  const partial2 = await api('GET', '/products?q=mari');
+  assert.ok(partial2.body.data.products.some((p) => p.name === 'Marigold Silk'));
 
   const fabric = await api('GET', '/products?q=velvet');
   assert.ok(fabric.body.data.products.some((p) => p.fabric === 'Velvet'));

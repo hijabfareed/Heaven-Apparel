@@ -32,6 +32,32 @@ export const navLinks = [
   { label: 'Sale', to: '/category/sale', highlight: true },
 ];
 
+// Menu thumbnails: the menu shows a small photo beside each category. These photos live in
+// assets/menu and are used ONLY there (the home-page tiles use the photos in assets/categories).
+// A category that is not listed (Sale, Winter Essentials, or one the admin adds later) falls
+// back to its own category image.
+export const menuImages = {
+  'new-arrivals': '/assets/menu/new-arrivals.jpg',
+  unstitched: '/assets/menu/unstitched.jpg',
+  'casual-pret': '/assets/menu/casual-pret.jpg',
+  'luxury-pret': '/assets/menu/luxury-pret.jpg',
+  formals: '/assets/menu/formals.jpg',
+  'winter-wear': '/assets/menu/winter-wear.jpg',
+};
+
+// Quick links in the menu that are NOT categories: one kind of product inside a category.
+// `under` is the slug of the category they sit beneath. They open that category's page with
+// the product `type` filter (?type=poncho), which the products API understands.
+export const menuExtras = [
+  { under: 'winter-wear', label: 'Shawls', to: '/category/winter-wear?type=shawl', image: '/assets/menu/shawls.jpg' },
+  { under: 'winter-essentials', label: 'Ponchos', to: '/category/winter-essentials?type=poncho', image: '/assets/menu/ponchos.jpg' },
+  { under: 'winter-essentials', label: 'Coats', to: '/category/winter-essentials?type=coat', image: '/assets/menu/coats.jpg' },
+  { under: 'winter-essentials', label: 'Caps', to: '/category/winter-essentials?type=cap', image: '/assets/menu/caps.jpg' },
+];
+
+// Names for the product `type` values (used by the "Showing: ..." chip on category pages)
+export const productTypeLabels = { shawl: 'Shawls', poncho: 'Ponchos', coat: 'Coats', cap: 'Caps' };
+
 export const contact = {
   phone: '+92 300 0000000',
   email: 'hello@heavenapparel.pk',

@@ -9,6 +9,13 @@ import { useCategories } from '../../context/CategoriesContext.jsx';
 import { collections } from '../../data/collections.js';
 import { CloseIcon } from '../ui/Icons.jsx';
 
+// Indent, text size and thumbnail size for each menu level (0 = category, 1 = sub-item, 2 = item under a sub-category)
+const LEVEL_STYLE = [
+  { row: 'py-3', text: 'text-sm', thumb: 'h-14 w-11' },
+  { row: 'py-2 pl-5', text: 'text-xs text-ink-soft', thumb: 'h-11 w-9' },
+  { row: 'py-2 pl-10', text: 'text-xs text-ink-soft', thumb: 'h-11 w-9' },
+];
+
 export default function MobileDrawer({ open, onClose, user, onLogout }) {
   // category links come from the API (what the admin created), in the admin's chosen order
   const { links: navLinks } = useCategories();
@@ -40,17 +47,23 @@ export default function MobileDrawer({ open, onClose, user, onLogout }) {
 
         <ul className="flex-1 overflow-y-auto px-5 py-4">
           {/* navLinks.map: one list item per category link */}
-          {navLinks.map((l) => (
-            <li key={l.to} className="border-b border-ivory-200">
-              <Link
-                to={l.to}
-                onClick={onClose}
-                className={`block uppercase tracking-widest ${l.child ? 'py-3 pl-6 text-xs text-ink-soft' : 'py-4 text-sm'} ${l.highlight ? 'text-sale' : ''}`}
-              >
-                {l.label}
-              </Link>
-            </li>
-          ))}
+          {navLinks.map((l) => {
+            const style = LEVEL_STYLE[l.level || 0];
+            return (
+              <li key={l.to} className="border-b border-ivory-200">
+                <Link
+                  to={l.to}
+                  onClick={onClose}
+                  className={`flex items-center gap-3 uppercase tracking-widest ${style.row} ${l.highlight ? 'text-sale' : ''}`}
+                >
+                  {l.image && (
+                    <img src={l.image} alt="" loading="lazy" className={`shrink-0 bg-ivory-100 object-cover object-top ring-1 ring-gold/30 ${style.thumb}`} />
+                  )}
+                  <span className={style.text}>{l.label}</span>
+                </Link>
+              </li>
+            );
+          })}
           <li className="pb-2 pt-6 text-[11px] uppercase tracking-widest text-ink-muted">Collections</li>
           {/* collections.map: the three seasonal collections */}
           {collections.map((c) => (

@@ -70,6 +70,8 @@ export const buildProductFilter = async (query) => {
   }
 
   // Home-page section flags
+  const types = toArray(query.type);
+  if (types.length) filter.type = { $in: types.map((t) => t.toLowerCase()) };
   if (query.featured === 'true') filter.isFeatured = true;
   if (query.newArrival === 'true') filter.isNewArrival = true;
   if (query.bestSeller === 'true') filter.isBestSeller = true;

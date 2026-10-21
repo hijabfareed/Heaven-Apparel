@@ -1,8 +1,8 @@
 products/unstitched-mustard-embroidered.jpg photo-1733209589780-ece842d0dcf8 Shireen Lakdawala
 products/unstitched-yellow-embroidered.jpg photo-1733209587923-77ff33202f7c Shireen Lakdawala
-products/unstitched-beige-embroidered.jpg photo-1733209593218-87dc1bbe4927 Shireen Lakdawala
+categories/new-arrivals.jpg photo-1733209593218-87dc1bbe4927 Shireen Lakdawala
 products/unstitched-navy-embroidered.jpg photo-1773439878067-4cdadc0b1124 Muneeb Malhotra
-products/unstitched-teal-embroidered.jpg photo-1733209588000-339b73c36575 Shireen Lakdawala
+categories/unstitched.jpg photo-1733209588000-339b73c36575 Shireen Lakdawala
 products/unstitched-green-printed.jpg photo-1773439878577-5969ffc1b198 Muneeb Malhotra
 products/unstitched-rust-printed.jpg photo-1769063382610-6be8acb7552f IMANA
 products/unstitched-grey-printed.jpg photo-1773439878338-c61b0fe9ed48 Muneeb Malhotra
@@ -12,14 +12,14 @@ products/unstitched-lilac-printed.jpg photo-1773439877904-39a38b3584da Muneeb Ma
 products/unstitched-maroon-printed-embroidered.jpg photo-1763559046515-1b98e82bc6d4 IMANA
 products/pret-green-printed.jpg photo-1705920823272-0faaada76d0b Muneeb Malhotra
 products/pret-mustard-embroidered.jpg photo-1701252072712-e939599623f2 Muneeb Malhotra
-products/pret-maroon-embroidered.jpg photo-1708534419572-6e6614a53ca1 Dhruv vishwakarma
+categories/luxury-pret.jpg photo-1708534419572-6e6614a53ca1 Dhruv vishwakarma
 products/pret-beige-embroidered.jpg photo-1733470324488-d0e10d014d80 Shireen Lakdawala
 products/pret-red-embroidered.jpg photo-1733470381571-c3d082e68457 Shireen Lakdawala
-products/pret-pink-solid.jpg photo-1733209484732-6b094322a89f Shireen Lakdawala
+categories/casual-pret.jpg photo-1733209484732-6b094322a89f Shireen Lakdawala
 products/pret-blue-printed.jpg photo-1604436607823-d721dfe2df46 Muhammad Abdullah
 products/pret-lgreen-solid.jpg photo-1733209587957-7fd1ccbdfa87 Shireen Lakdawala
 products/formal-dpink-embroidered.jpg photo-1721324807083-e9ddaa99310e Naeem Ad
-products/formal-gold-embroidered.jpg photo-1571908599407-cdb918ed83bf Dollar Gill
+categories/formals.jpg photo-1571908599407-cdb918ed83bf Dollar Gill
 products/formal-lilac-embroidered.jpg photo-1705920824583-0e783235394d Muneeb Malhotra
 products/formal-grey-embroidered.jpg photo-1736849559257-a3d038f8ecb8 SKG Photography
 products/formal-teal-embroidered.jpg photo-1747847470997-73ae2cd1cfaa Naeem Ad
@@ -49,14 +49,24 @@ products/cap-stone-beanie.jpg pexels-10280623 Ilyasick Photo (Pexels)
 products/cap-black-pompom.jpg pexels-10662123 Alexander Kuzmin (Pexels)
 products/cap-ivory-wool.jpg pexels-37902784 Ines Pavao (Pexels)
 products/cap-blush-knit.jpg pexels-19759593 Darya Grey_Owl (Pexels)
-categories/new-arrivals.jpg photo-1744833341427-6f2b4eac91ff Soban Ahmed
-categories/unstitched.jpg photo-1678536517273-f1ec164966ea nikhil uttam
-categories/casual-pret.jpg photo-1669195987863-f935f728e41b nikhil uttam
-categories/luxury-pret.jpg photo-1610202305255-746aa5b971c4 Bulbul Ahmed
-categories/formals.jpg photo-1631549423660-c10874dc335f The Artist Studio
+menu/new-arrivals.jpg photo-1744833341427-6f2b4eac91ff Soban Ahmed
+menu/unstitched.jpg photo-1678536517273-f1ec164966ea nikhil uttam
+menu/casual-pret.jpg photo-1669195987863-f935f728e41b nikhil uttam
+menu/luxury-pret.jpg photo-1610202305255-746aa5b971c4 Bulbul Ahmed
+menu/formals.jpg photo-1631549423660-c10874dc335f The Artist Studio
 categories/winter-wear.jpg pexels-19011632 Muneeb Malhotra (Pexels)
 categories/winter-essentials.jpg pexels-19169498 Maide Arslan (Pexels)
 categories/sale.jpg photo-1603124552328-a43fb49ee4ff Dollar Gill
 banners/bridal-promo.jpg photo-1707665231479-69e9fd2d4a7f Talha Hadi
 banners/newsletter.jpg photo-1634990107480-1422c742f9b5 faizan khan
 products/dress-emerald-wool.jpg pexels-19389293 Muneeb Malhotra (Pexels)
+menu/winter-wear.jpg pexels-19335604 Muneeb Malhotra (Pexels)
+menu/coats.jpg pexels-11447037 Ilya Komov (Pexels)
+menu/shawls.jpg pexels-19401637 Muneeb Malhotra (Pexels)
+menu/ponchos.jpg pexels-30055356 Jeff Denlea (Pexels)
+menu/caps.jpg pexels-5190438 Antonio Friedemann (Pexels)
+products/unstitched-ivory-cutwork.jpg pexels-36552705 Muneeb Malhotra (Pexels)
+products/unstitched-periwinkle.jpg pexels-36552703 Muneeb Malhotra (Pexels)
+products/pret-cherry-print.jpg pexels-36567500 Muneeb Malhotra (Pexels)
+products/pret-jade-organza.jpg pexels-36325944 Muneeb Malhotra (Pexels)
+products/formal-marigold-silk.jpg pexels-22064197 MK . (Pexels)

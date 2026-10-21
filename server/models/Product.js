@@ -28,6 +28,7 @@ const productSchema = new mongoose.Schema(
     },
     sizes: { type: [String], default: [] }, // empty for unstitched fabric
     colors: { type: [String], default: [] },
+    type: { type: String, trim: true, lowercase: true, default: '' }, // optional kind of item: shawl, poncho, coat, cap (menu quick links)
     stock: { type: Number, default: 0, min: 0 },
     isFeatured: { type: Boolean, default: false },
     isNewArrival: { type: Boolean, default: false },

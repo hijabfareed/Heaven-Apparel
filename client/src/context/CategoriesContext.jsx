@@ -8,7 +8,7 @@
 // ---------------------------------------------------------------------------
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { fetchCategories } from '../services/productService.js';
-import { navLinks as staticLinks } from '../data/site.js';
+import { navLinks as staticLinks, menuImages, menuExtras } from '../data/site.js';
 
 const CategoriesContext = createContext(null);
 
@@ -30,18 +30,30 @@ export function CategoriesProvider({ children }) {
     reload();
   }, [reload]);
 
-  // useMemo: menu links built from the categories. Top-level categories come in order and each
-  // one is followed by its sub-categories (flagged `child`, shown indented in the menu).
+  // useMemo: menu links built from the categories. Top-level categories come in order; each one is
+  // followed by its quick links (shawls...) and its sub-categories, which have their own quick links.
+  // `level` (0, 1 or 2) says how far a link is indented; `child` marks levels 1 and 2; `extra` marks
+  // quick links that are not categories; `image` is the menu thumbnail.
   const links = useMemo(() => {
     if (!categories.length) return staticLinks;
-    const toLink = (c) => ({ label: c.name, to: `/category/${c.slug}`, highlight: c.filter === 'sale' });
+    const toLink = (c, level) => ({
+      label: c.name,
+      to: `/category/${c.slug}`,
+      highlight: c.filter === 'sale',
+      level,
+      child: level > 0,
+      image: menuImages[c.slug] || c.image,
+    });
+    // filter + map: the quick links that sit under one category
+    const extrasFor = (slug, level) =>
+      menuExtras.filter((e) => e.under === slug).map((e) => ({ label: e.label, to: e.to, image: e.image, level, child: true, extra: true }));
     const list = [];
     // filter + forEach: walk the top-level categories, then add the ones that belong to each
     categories
       .filter((c) => !c.parent)
       .forEach((c) => {
-        list.push(toLink(c));
-        categories.filter((k) => k.parent?.slug === c.slug).forEach((k) => list.push({ ...toLink(k), child: true }));
+        list.push(toLink(c, 0), ...extrasFor(c.slug, 1));
+        categories.filter((k) => k.parent?.slug === c.slug).forEach((k) => list.push(toLink(k, 1), ...extrasFor(k.slug, 2)));
       });
     return list;
   }, [categories]);

@@ -12,6 +12,7 @@ import { useParams, useSearchParams, Link } from 'react-router-dom';
 import { fetchProducts, fetchCategory } from '../services/productService.js';
 import { collectionBySlug } from '../data/collections.js';
 import { SORT_OPTIONS } from '../data/constants.js';
+import { productTypeLabels } from '../data/site.js';
 import useFetch from '../hooks/useFetch.js';
 import Container from '../components/ui/Container.jsx';
 import ProductCard from '../components/product/ProductCard.jsx';
@@ -36,6 +37,7 @@ export default function ProductListing({ mode }) {
   const colors = toList(params.get('color'));
   const minPrice = params.get('minPrice') || '';
   const maxPrice = params.get('maxPrice') || '';
+  const type = params.get('type') || ''; // quick filter from the menu (shawl, poncho, coat, cap)
   const sort = params.get('sort') || (mode === 'search' && q ? 'relevance' : 'newest');
   const page = Math.max(parseInt(params.get('page'), 10) || 1, 1);
 
@@ -53,6 +55,7 @@ export default function ProductListing({ mode }) {
   const clearFilters = () => {
     const next = new URLSearchParams();
     if (q) next.set('q', q);
+    if (type) next.set('type', type); // the menu's quick filter stays
     setParams(next);
   };
   const hasFilters = Boolean(sizes.length || colors.length || minPrice || maxPrice);
@@ -77,6 +80,7 @@ export default function ProductListing({ mode }) {
       category: mode === 'category' ? slug : undefined,
       collection: mode === 'collection' ? slug : undefined,
       q: mode === 'search' ? q : undefined,
+      type: type || undefined,
       size: sizes.join(','),
       color: colors.join(','),
       minPrice,
@@ -140,6 +144,19 @@ export default function ProductListing({ mode }) {
                 {c.name}
               </Link>
             ))}
+          </div>
+        )}
+        {/* Quick filter chosen from the menu (e.g. Ponchos) with a way to show everything again */}
+        {type && (
+          <div className="mt-5 flex items-center justify-center gap-3 text-xs">
+            <span className="uppercase tracking-widest text-ink-muted">Showing:</span>
+            <button
+              onClick={() => update({ type: '' })}
+              className="flex items-center gap-1 bg-ivory-100 px-3 py-1.5 uppercase tracking-widest text-maroon"
+              aria-label={`Show everything in ${title}`}
+            >
+              {productTypeLabels[type] || type} <CloseIcon className="h-3 w-3" />
+            </button>
           </div>
         )}
         {parent && (

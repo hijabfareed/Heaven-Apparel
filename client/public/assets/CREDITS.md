@@ -7,7 +7,8 @@ Pexels photos under the [Pexels License](https://www.pexels.com/license/).
 Folders:
 
 - `products/`: one photo per product.
-- `categories/`: one card photo per category.
+- `categories/`: the photo of each home-page category tile.
+- `menu/`: the small thumbnails shown in the menu (used nowhere else).
 - `banners/`: the bridal promo and the newsletter card.
 - `instagram/`: the six photos of the home-page Instagram section.
 - `hero/`: the home-page slideshow.
@@ -27,6 +28,6 @@ Muhammad Abdullah, Dollar Gill, SKG Photography, Aydin Sefidi, Gemilang Sinuyudh
 Apostolos Vamvouras, Zulfugar Karimov, Talha Hadi, iKshana Productions, Naseebo, Bulbul Ahmed,
 Ardy Arjun, Soban Ahmed, nikhil uttam, The Artist Studio, faizan khan.
 
-Photographers (Pexels): Muneeb Malhotra, Travel with Lenses, Antonio Friedemann, Edwin Malca Cerna,
+Photographers (Pexels): Muneeb Malhotra, Ilya Komov, MK ., Travel with Lenses, Antonio Friedemann, Edwin Malca Cerna,
 Jonhy Avagnina, iddea photo, Galina Yarovaya., Maide Arslan, PSRVSKY PI, Ilyasick Photo,
 Alexander Kuzmin, Ines Pavao, Darya Grey_Owl, Jeff Denlea.
