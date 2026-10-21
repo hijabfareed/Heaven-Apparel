@@ -65,6 +65,6 @@ export const instagramTiles = [
   { src: '/assets/instagram/black-gold-floral.jpg', alt: 'Black and gold floral kameez with palazzo', position: '50% 12%' },
   { src: '/assets/instagram/navy-maroon-gowns.jpg', alt: 'Navy and maroon embroidered gowns', position: '50% 45%' },
   { src: '/assets/instagram/red-lehenga.jpg', alt: 'Red embroidered lehenga with a veil', position: '50% 60%' },
-  { src: '/assets/instagram/fuchsia-dupatta.jpg', alt: 'Fuchsia suit with a floral dupatta', position: '50% 40%' },
+  { src: '/assets/instagram/pale-blue-dress.jpg', alt: 'Pale blue long dress against a rustic wooden wall', position: '50% 0%' },
   { src: '/assets/instagram/golden-cape.jpg', alt: 'Golden dress with embroidered cape sleeves', position: '50% 15%' },
 ];

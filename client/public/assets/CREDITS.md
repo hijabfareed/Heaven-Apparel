@@ -12,5 +12,5 @@ Unsplash ids open at `https://unsplash.com/photos/<id>`; `pexels-<n>` ids open a
 
 Photographers: Shireen Lakdawala, Muneeb Malhotra, Naeem Ad, IMANA, Dhruv Vishwakarma,
 Muhammad Abdullah, Dollar Gill, SKG Photography, Aydin Sefidi, Omid Ajorlo, Eugene Zhyvchik,
-Gemilang Sinuyudhan, Apostolos Vamvouras, Zulfugar Karimov, Talha Hadi, iKshana Productions, Naseebo, Bulbul Ahmed (Unsplash);
+Gemilang Sinuyudhan, Apostolos Vamvouras, Zulfugar Karimov, Talha Hadi, iKshana Productions, Naseebo, Bulbul Ahmed, Ardy Arjun (Unsplash);
 Gaurav Vishwakarma, Nurul Sheikh, Gursher Gill (Pexels).
