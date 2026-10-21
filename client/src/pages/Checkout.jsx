@@ -19,7 +19,7 @@ import Card from '../components/ui/Card.jsx';
 import { Spinner } from '../components/ui/Skeleton.jsx';
 
 export default function Checkout() {
-  const { user } = useAuth();
+  const { shopper: user } = useAuth();
   const { items, subtotal, shipping, total, resetLocal, ready } = useCart();
   const navigate = useNavigate();
 

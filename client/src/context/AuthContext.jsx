@@ -3,6 +3,11 @@
 // Holds who is logged in and exposes login / signup / logout to every
 // component. The JWT + user are mirrored in localStorage so a page refresh
 // keeps you logged in; on startup we re-check the token with GET /auth/me.
+//
+// `user` is whoever is logged in (customer OR admin; the admin panel uses it).
+// `shopper` is the same person ONLY when they are a customer: the public shop
+// uses it, so an admin who is signed in to the admin panel is shown as a normal
+// visitor on the storefront (no admin name, no admin link, no server cart).
 // ---------------------------------------------------------------------------
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { TOKEN_KEY, USER_KEY } from '../services/api.js';
@@ -70,6 +75,7 @@ export function AuthProvider({ children }) {
   const value = useMemo(
     () => ({
       user,
+      shopper: user && user.role !== 'admin' ? user : null,
       loading,
       isAdmin: user?.role === 'admin',
       isSuperAdmin: user?.role === 'admin' && Boolean(user?.isSuperAdmin),

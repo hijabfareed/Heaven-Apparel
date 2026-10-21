@@ -15,7 +15,7 @@ import Button from '../components/ui/Button.jsx';
 const EMAIL_REGEX = /^\S+@\S+\.\S+$/;
 
 export default function Signup() {
-  const { user, signup } = useAuth();
+  const { shopper: user, signup } = useAuth();
   const navigate = useNavigate();
   const from = useLocation().state?.from;
 

@@ -1,8 +1,9 @@
 // ---------------------------------------------------------------------------
 // Login.jsx
-// Email + password form with client-side validation. Customers and admins
-// use this same page: admins are sent to /admin, customers back to where
-// they came from (or home).
+// Email + password form with client-side validation for CUSTOMERS: they go back
+// to where they came from (or home). An admin who signs in here is signed
+// straight back out with a link to the separate admin login (/admin/login), so
+// the public shop never shows an admin session.
 // ---------------------------------------------------------------------------
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
@@ -15,7 +16,7 @@ import Button from '../components/ui/Button.jsx';
 const EMAIL_REGEX = /^\S+@\S+\.\S+$/;
 
 export default function Login() {
-  const { user, login } = useAuth();
+  const { shopper, login, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const from = location.state?.from;
@@ -26,8 +27,8 @@ export default function Login() {
   const [serverError, setServerError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  // Already logged in? Do not show the form.
-  if (user) return <Navigate to={user.role === 'admin' ? '/admin' : '/'} replace />;
+  // Already logged in as a customer? Do not show the form.
+  if (shopper) return <Navigate to="/" replace />;
 
   const onChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
@@ -49,7 +50,12 @@ export default function Login() {
     setServerError('');
     try {
       const loggedIn = await login({ email: form.email.trim(), password: form.password });
-      navigate(loggedIn.role === 'admin' ? '/admin' : from || '/', { replace: true });
+      if (loggedIn.role === 'admin') {
+        logout(); // an admin must not stay signed in through the shop's door
+        setServerError('admin');
+        return;
+      }
+      navigate(from || '/', { replace: true });
     } catch (err) {
       setServerError(errorMessage(err, 'Login failed'));
     } finally {
@@ -65,7 +71,13 @@ export default function Login() {
         <form onSubmit={onSubmit} noValidate className="mt-8 space-y-5">
           <Input label="Email" type="email" name="email" autoComplete="email" value={form.email} onChange={onChange} error={errors.email} />
           <Input label="Password" type="password" name="password" autoComplete="current-password" value={form.password} onChange={onChange} error={errors.password} />
-          {serverError && <p className="text-sm text-sale" role="alert">{serverError}</p>}
+          {serverError === 'admin' ? (
+            <p className="text-sm text-sale" role="alert">
+              This is an admin account. Admins sign in on the <Link to="/admin/login" className="underline">admin login page</Link>.
+            </p>
+          ) : (
+            serverError && <p className="text-sm text-sale" role="alert">{serverError}</p>
+          )}
           <Button type="submit" fullWidth loading={submitting}>Login</Button>
         </form>
         <p className="mt-6 text-center text-sm text-ink-soft">

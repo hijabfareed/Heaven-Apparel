@@ -13,7 +13,7 @@ import CartLine from '../components/cart/CartLine.jsx';
 
 export default function Cart() {
   const { items, itemCount, subtotal, shipping, total, updateQuantity, removeItem, clearCart } = useCart();
-  const { user } = useAuth();
+  const { shopper: user } = useAuth();
 
   if (items.length === 0) {
     return (

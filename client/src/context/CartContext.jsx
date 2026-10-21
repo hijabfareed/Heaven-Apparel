@@ -38,7 +38,8 @@ const fromServer = (cart) => ({
 });
 
 export function CartProvider({ children }) {
-  const { user, loading: authLoading } = useAuth();
+  // admins use the admin panel, not the shop: they get the guest cart here, never a server cart
+  const { shopper: user, loading: authLoading } = useAuth();
 
   // useState: the lines shown in the UI, the server totals and whether the drawer is open
   const [items, setItems] = useState(readGuest);

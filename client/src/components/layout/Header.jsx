@@ -39,7 +39,7 @@ function IconLink({ to, onClick, label, title, count, children }) {
 }
 
 // Account icon: link to /login for guests, small dropdown (orders, admin, logout) when signed in
-function AccountMenu({ user, isAdmin, onLogout }) {
+function AccountMenu({ user, onLogout }) {
   // useState: dropdown open/closed
   const [open, setOpen] = useState(false);
   // useRef: points at the wrapper so we can detect clicks outside of it
@@ -63,7 +63,6 @@ function AccountMenu({ user, isAdmin, onLogout }) {
         <div className="absolute right-0 top-full z-10 w-52 border border-ivory-200 bg-white py-2 text-sm text-ink shadow-soft">
           <p className="truncate px-4 py-2 text-xs text-ink-muted">{user.name} ({user.email})</p>
           <Link to="/orders" onClick={() => setOpen(false)} className="block px-4 py-2 hover:bg-ivory-100">My orders</Link>
-          {isAdmin && <Link to="/admin" onClick={() => setOpen(false)} className="block px-4 py-2 hover:bg-ivory-100">Admin panel</Link>}
           <button onClick={() => { setOpen(false); onLogout(); }} className="block w-full px-4 py-2 text-left text-sale hover:bg-ivory-100">
             Logout
           </button>
@@ -82,7 +81,8 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { user, isAdmin, logout } = useAuth();
+  // the public shop only knows customers: an admin signed in to the admin panel is shown as a visitor here
+  const { shopper: user, logout } = useAuth();
   const { count: wishlistCount } = useWishlist();
   const { itemCount, subtotal, openCart } = useCart();
 
@@ -134,7 +134,7 @@ export default function Header() {
           {/* Right: search, account, wishlist, cart */}
           <div className="flex items-center justify-end">
             <IconLink onClick={() => setSearchOpen((o) => !o)} label="Search" title="Search"><SearchIcon /></IconLink>
-            <AccountMenu user={user} isAdmin={isAdmin} onLogout={logout} />
+            <AccountMenu user={user} onLogout={logout} />
             <IconLink to="/wishlist" label="Wishlist" title="Wishlist" count={wishlistCount}><HeartIcon /></IconLink>
             <IconLink
               onClick={openCart}
