@@ -1,0 +1,5 @@
+This folder is NOT the image folder of the Heaven Apparel website.
+
+The images of the real website are in:   client/public/assets
+(open ALL-WEBSITE-IMAGES.html in the top folder of the project to see every image
+ with its name and where it is used).

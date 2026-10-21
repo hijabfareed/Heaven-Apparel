@@ -64,6 +64,18 @@ export function AuthProvider({ children }) {
       .finally(() => setLoading(false));
   }, []);
 
+  // useEffect: keep every open tab of the site in step. The saved login is shared by all tabs, so when
+  // another tab logs in (for example as a customer) or logs out, this tab follows at once. Without this an
+  // admin tab would keep showing the admin panel while its requests already carry the other person's token
+  // (and fail with "Admin access only").
+  useEffect(() => {
+    const onStorage = (e) => {
+      if (e.key === null || e.key === TOKEN_KEY || e.key === USER_KEY) setUser(readSavedUser());
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
   // useEffect: the axios interceptor fires this event when the token expires
   useEffect(() => {
     const onExpired = () => setUser(null);
