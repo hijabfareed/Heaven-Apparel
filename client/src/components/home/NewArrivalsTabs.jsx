@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------------------
 // NewArrivalsTabs.jsx
 // "NEW ARRIVALS" section: one tab per seasonal collection. Choosing a tab
-// loads that collection's newest products from the API into a slider.
+// loads that collection's products flagged "new arrival" from the API into a slider.
 // ---------------------------------------------------------------------------
 import { useState } from 'react';
 import { collections } from '../../data/collections.js';
@@ -18,7 +18,7 @@ export default function NewArrivalsTabs() {
 
   // useFetch: reloads whenever the active tab changes
   const { data, loading, error } = useFetch(
-    () => fetchProducts({ collection: active, limit: 8, sort: 'newest' }),
+    () => fetchProducts({ collection: active, newArrival: true, limit: 8, sort: 'newest' }),
     [active]
   );
 

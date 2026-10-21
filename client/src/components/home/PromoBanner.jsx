@@ -3,15 +3,13 @@
 // Editorial two-column feature for the bridal campaign. The text sits on the
 // cream background (always readable, never on top of a busy photo) and the
 // photo is framed in a tall arch with a gold outline behind it. Under the text
-// there are three couture pieces loaded from the Formals category, plus a
-// "Shop Formals" button and a WhatsApp consultation link. On phones the photo
-// comes first and the text below it.
+// there is a "Shop Formals" button and a WhatsApp consultation link. The photo
+// is used only here; product photos are NOT repeated in this section, because
+// the same pieces already appear in the product sections of the home page.
+// On phones the photo comes first and the text below it.
 // ---------------------------------------------------------------------------
 import { Link } from 'react-router-dom';
-import { fetchProducts } from '../../services/productService.js';
-import useFetch from '../../hooks/useFetch.js';
 import { WHATSAPP_NUMBER } from '../../data/constants.js';
-import { formatPrice } from '../../utils/format.js';
 import Container from '../ui/Container.jsx';
 import { WhatsAppIcon } from '../ui/Icons.jsx';
 import Reveal from '../product/Reveal.jsx';
@@ -27,10 +25,6 @@ const consultLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
 )}`;
 
 export default function PromoBanner() {
-  // useFetch: three pieces from the Formals category for the little preview row
-  const { data } = useFetch(() => fetchProducts({ category: 'formals', limit: 3 }), []);
-  const picks = data?.products || [];
-
   return (
     <Reveal className="bg-ivory-100 py-16 sm:py-24">
       <Container>
@@ -41,11 +35,11 @@ export default function PromoBanner() {
             <span className="arch pointer-events-none absolute -right-3 top-4 h-full w-full border border-gold/70" />
             <div className="arch relative aspect-[4/5] overflow-hidden shadow-soft ring-1 ring-gold/60 lg:aspect-[10/11]">
               <img
-                src="/assets/hero/bridal-couture.jpg"
+                src="/assets/banners/bridal-promo.jpg"
                 alt="Bridal couture in hand-embellished silk and net"
                 loading="lazy"
                 className="h-full w-full object-cover"
-                style={{ objectPosition: '90% 20%' }}
+                style={{ objectPosition: '50% 40%' }}
               />
             </div>
           </div>
@@ -91,32 +85,6 @@ export default function PromoBanner() {
                 <WhatsAppIcon className="h-4 w-4" /> Book a consultation
               </a>
             </div>
-
-            {/* Couture preview */}
-            {picks.length > 0 && (
-              <div className="mt-10 border-t border-gold/40 pt-6">
-                <p className="text-[11px] uppercase tracking-[0.3em] text-ink-muted">From the collection</p>
-                <ul className="mx-auto mt-4 grid max-w-sm grid-cols-3 gap-4 lg:mx-0">
-                  {/* picks.map: one small arch-topped thumbnail per couture piece */}
-                  {picks.map((p) => (
-                    <li key={p._id}>
-                      <Link to={`/product/${p.slug}`} className="group block text-center">
-                        <div className="arch aspect-[3/4] overflow-hidden bg-ivory-200 ring-1 ring-gold/40">
-                          <img
-                            src={p.images[0]}
-                            alt={p.name}
-                            loading="lazy"
-                            className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
-                          />
-                        </div>
-                        <p className="mt-2 font-serif text-sm leading-tight text-maroon">{p.name}</p>
-                        <p className="text-[11px] text-ink-muted">{formatPrice(p.price)}</p>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
           </div>
         </div>
       </Container>

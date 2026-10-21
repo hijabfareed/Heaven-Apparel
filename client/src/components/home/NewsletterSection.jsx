@@ -62,11 +62,11 @@ export default function NewsletterSection() {
             <div className="relative hidden self-end lg:block">
               <div className="arch mx-auto mt-10 h-[340px] w-[260px] overflow-hidden ring-2 ring-gold/70">
                 <img
-                  src="/assets/hero/festive-luxury.jpg"
+                  src="/assets/banners/newsletter.jpg"
                   alt=""
                   loading="lazy"
                   className="h-full w-full object-cover"
-                  style={{ objectPosition: '58% 25%' }}
+                  style={{ objectPosition: '50% 20%' }}
                 />
               </div>
             </div>

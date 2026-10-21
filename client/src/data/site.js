@@ -18,7 +18,8 @@ export const announcement = {
   linkTo: '/category/new-arrivals',
 };
 
-// The 7 category links. `slug` must match the category slugs seeded in the DB
+// The category links (fallback until the API answers; the real menu is built from
+// the categories API). `slug` must match the category slugs seeded in the DB
 // (server/seed/data.js) because pages call /api/categories/:slug.
 export const navLinks = [
   { label: 'New Arrivals', to: '/category/new-arrivals' },
@@ -26,7 +27,11 @@ export const navLinks = [
   { label: 'Casual Pret', to: '/category/casual-pret' },
   { label: 'Luxury Pret', to: '/category/luxury-pret' },
   { label: 'Formals', to: '/category/formals' },
-  { label: 'Winter Wear', to: '/category/winter-wear' },
+  { label: 'Winter Dresses', to: '/category/winter-dresses' },
+  { label: 'Shawls', to: '/category/shawls' },
+  { label: 'Ponchos', to: '/category/ponchos' },
+  { label: 'Coats', to: '/category/coats' },
+  { label: 'Caps', to: '/category/caps' },
   { label: 'Sale', to: '/category/sale', highlight: true },
 ];
 

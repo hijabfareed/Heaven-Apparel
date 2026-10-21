@@ -32,7 +32,7 @@ export const SHIPPING_FEE = 250;
 export const INQUIRY_THRESHOLD = 90000;
 
 // Categories where size chips appear on the product card
-export const SIZE_CHIP_CATEGORIES = ['casual-pret', 'winter-wear'];
+export const SIZE_CHIP_CATEGORIES = ['casual-pret', 'winter-dresses', 'ponchos', 'coats'];
 
 // Business WhatsApp number (country code, no + or spaces). Set VITE_WHATSAPP_NUMBER in client/.env to change it.
 export const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '923026323200';

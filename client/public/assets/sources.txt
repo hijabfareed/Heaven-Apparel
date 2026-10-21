@@ -7,8 +7,6 @@ products/unstitched-green-printed.jpg photo-1773439878577-5969ffc1b198 Muneeb Ma
 products/unstitched-rust-printed.jpg photo-1769063382610-6be8acb7552f IMANA
 products/unstitched-grey-printed.jpg photo-1773439878338-c61b0fe9ed48 Muneeb Malhotra
 products/unstitched-black-printed.jpg photo-1733470381591-c5dfb9df3c3d Shireen Lakdawala
-products/unstitched-pink-printed.jpg photo-1768033976288-9300f5d6f296 IMANA
-products/unstitched-blue-printed.jpg photo-1733470381436-bb5a2a441708 Shireen Lakdawala
 products/unstitched-purple-embroidered.jpg photo-1733731402869-57e0cce24aea Shireen Lakdawala
 products/unstitched-lilac-printed.jpg photo-1773439877904-39a38b3584da Muneeb Malhotra
 products/unstitched-maroon-printed-embroidered.jpg photo-1763559046515-1b98e82bc6d4 IMANA
@@ -25,22 +23,43 @@ products/formal-gold-embroidered.jpg photo-1571908599407-cdb918ed83bf Dollar Gil
 products/formal-lilac-embroidered.jpg photo-1705920824583-0e783235394d Muneeb Malhotra
 products/formal-grey-embroidered.jpg photo-1736849559257-a3d038f8ecb8 SKG Photography
 products/formal-teal-embroidered.jpg photo-1747847470997-73ae2cd1cfaa Naeem Ad
-products/shawl-dpink-wool.jpg photo-1641059363072-de3ace5f3928 Aydin sefidi
 products/shawl-beige-embroidered.jpg photo-1773439877634-e6ef9f571c12 Muneeb Malhotra
 products/shawl-navy-embroidered.jpg photo-1550045178-5df4d0ae22d0 Gemilang Sinuyudhan
-products/shawl-white-lawn.jpg photo-1579298158786-c208ccea6446 Apostolos Vamvouras
-products/shawl-black-embroidered.jpg photo-1762344351870-65e3b1f2ea36 Zulfugar Karimov
-products/trouser-black-plain.jpg photo-1704119142483-1269733bcedb Muneeb Malhotra
-products/trouser-white-plain.jpg photo-1733209590486-4ed0bfcbc52a Shireen Lakdawala
-products/trouser-black-embroidered.jpg photo-1773439878258-3c5fa24afa75 Muneeb Malhotra
-hero/bridal-red.jpg pexels-36308142 Gaurav Vishwakarma (Pexels)
-hero/formal-green-wall.jpg pexels-31750721 Nurul Sheikh (Pexels)
-hero/red-autumn.jpg pexels-13155751 Gursher Gill (Pexels)
 instagram/red-lehenga.jpg photo-1707576618343-26a1b377ca7a Talha Hadi
 instagram/golden-cape.jpg photo-1756483510802-37ddf3dd13b4 iKshana Productions
 instagram/green-anarkali.jpg photo-1743229995546-2922b49e7d1e Naseebo
 instagram/navy-maroon-gowns.jpg photo-1756483509254-3cc48a5a15b2 iKshana Productions
 instagram/black-gold-floral.jpg photo-1609748106547-a7059fbf2a1b Bulbul Ahmed
 instagram/pale-blue-dress.jpg photo-1616583936499-d4116e7e2e76 Ardy Arjun
-products/shawl-taupe-embroidered.jpg pexels-18898085 Muneeb Malhotra (Pexels)
-products/shawl-rust-printed.jpg pexels-19281313 Muneeb Malhotra (Pexels)
+products/dress-taupe-wool.jpg pexels-18898085 Muneeb Malhotra (Pexels)
+products/dress-rust-karandi.jpg pexels-19281313 Muneeb Malhotra (Pexels)
+products/dress-teal-khaddar.jpg pexels-18976989 Muneeb Malhotra (Pexels)
+products/shawl-navy-print.jpg pexels-18976984 Muneeb Malhotra (Pexels)
+products/shawl-ivory-motif.jpg pexels-19221260 Muneeb Malhotra (Pexels)
+products/shawl-midnight.jpg pexels-19198691 Muneeb Malhotra (Pexels)
+products/poncho-oatmeal-fringe.jpg pexels-35011322 Travel with Lenses (Pexels)
+products/poncho-black-cable.jpg pexels-7107001 Antonio Friedemann (Pexels)
+products/poncho-crimson-trim.jpg pexels-32895592 Edwin Malca Cerna (Pexels)
+products/poncho-charcoal-ikat.jpg pexels-25558962 Jonhy Avagnina (Pexels)
+products/coat-mocha-long.jpg pexels-31153342 iddea photo (Pexels)
+products/coat-teal-wool.jpg pexels-9950881 Galina Yarovaya. (Pexels)
+products/coat-forest-long.jpg pexels-19169360 Maide Arslan (Pexels)
+products/coat-burgundy-belted.jpg pexels-20307075 PSRVSKY PI (Pexels)
+products/cap-stone-beanie.jpg pexels-10280623 Ilyasick Photo (Pexels)
+products/cap-black-pompom.jpg pexels-10662123 Alexander Kuzmin (Pexels)
+products/cap-ivory-wool.jpg pexels-37902784 Ines Pavao (Pexels)
+products/cap-blush-knit.jpg pexels-19759593 Darya Grey_Owl (Pexels)
+categories/new-arrivals.jpg photo-1744833341427-6f2b4eac91ff Soban Ahmed
+categories/unstitched.jpg photo-1678536517273-f1ec164966ea nikhil uttam
+categories/casual-pret.jpg photo-1669195987863-f935f728e41b nikhil uttam
+categories/luxury-pret.jpg photo-1610202305255-746aa5b971c4 Bulbul Ahmed
+categories/formals.jpg photo-1631549423660-c10874dc335f The Artist Studio
+categories/winter-dresses.jpg pexels-19011632 Muneeb Malhotra (Pexels)
+categories/shawls.jpg pexels-19401637 Muneeb Malhotra (Pexels)
+categories/ponchos.jpg pexels-30055356 Jeff Denlea (Pexels)
+categories/coats.jpg pexels-19169498 Maide Arslan (Pexels)
+categories/caps.jpg pexels-5190438 Antonio Friedemann (Pexels)
+categories/sale.jpg photo-1603124552328-a43fb49ee4ff Dollar Gill
+banners/bridal-promo.jpg photo-1707665231479-69e9fd2d4a7f Talha Hadi
+banners/newsletter.jpg photo-1634990107480-1422c742f9b5 faizan khan
+products/dress-emerald-wool.jpg pexels-19389293 Muneeb Malhotra (Pexels)

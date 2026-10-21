@@ -106,19 +106,22 @@ export default function ProductDetail() {
         <div className="grid gap-8 md:grid-cols-2 lg:gap-14">
           {/* ---- Gallery ---- */}
           <div className="flex flex-col-reverse gap-3 sm:flex-row">
-            <div className="flex gap-2 sm:flex-col">
-              {/* map: one thumbnail button per image */}
-              {product.images.map((src, i) => (
-                <button
-                  key={src + i}
-                  onClick={() => setImageIndex(i)}
-                  aria-label={`View image ${i + 1}`}
-                  className={`h-20 w-16 shrink-0 overflow-hidden border-2 ${i === imageIndex ? 'border-gold' : 'border-transparent'}`}
-                >
-                  <img src={src} alt="" className="h-full w-full object-cover object-top" />
-                </button>
-              ))}
-            </div>
+            {/* thumbnails only when the product has more than one photo (a single photo is shown once, large) */}
+            {product.images.length > 1 && (
+              <div className="flex gap-2 sm:flex-col">
+                {/* map: one thumbnail button per image */}
+                {product.images.map((src, i) => (
+                  <button
+                    key={src + i}
+                    onClick={() => setImageIndex(i)}
+                    aria-label={`View image ${i + 1}`}
+                    className={`h-20 w-16 shrink-0 overflow-hidden border-2 ${i === imageIndex ? 'border-gold' : 'border-transparent'}`}
+                  >
+                    <img src={src} alt="" className="h-full w-full object-cover object-top" />
+                  </button>
+                ))}
+              </div>
+            )}
             <div className="relative aspect-[3/4] flex-1 overflow-hidden bg-ivory-100">
               <img
                 src={product.images[imageIndex]}
