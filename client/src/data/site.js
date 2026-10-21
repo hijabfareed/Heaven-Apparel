@@ -55,14 +55,16 @@ export const cities = [
   'Quetta', 'Sialkot', 'Gujranwala', 'Hyderabad', 'Bahawalpur', 'Sargodha', 'Abbottabad', 'Other',
 ];
 
-// Instagram section: handle + six photos (placeholder product shots). They are shown
-// as three staggered columns of two, so the order below is column by column.
+// Instagram section: handle + six photos. They are shown as three staggered columns of
+// two, so the order below is column by column. These photos are used ONLY here (not on
+// any product card or hero slide) so the feed never repeats what is shown elsewhere.
+// `position` is the CSS object-position that keeps the subject inside each tile's crop.
 export const instagramHandle = '@hf.stack';
 export const instagramTiles = [
-  '/assets/products/formal-teal-embroidered.jpg',
-  '/assets/products/unstitched-mustard-embroidered.jpg',
-  '/assets/products/formal-dpink-embroidered.jpg',
-  '/assets/products/pret-pink-solid.jpg',
-  '/assets/products/pret-green-printed.jpg',
-  '/assets/products/formal-lilac-embroidered.jpg',
+  { src: '/assets/instagram/bride-kundan.jpg', alt: 'Bride in red and gold with kundan jewellery', position: '50% 30%' },
+  { src: '/assets/instagram/henna-hands.jpg', alt: 'Hands decorated with bridal henna', position: '50% 45%' },
+  { src: '/assets/instagram/gold-necklace.jpg', alt: 'Gold necklace and earrings', position: '50% 62%' },
+  { src: '/assets/instagram/red-lehenga.jpg', alt: 'Red embroidered lehenga with a veil', position: '50% 60%' },
+  { src: '/assets/instagram/henna-bangles.jpg', alt: 'Henna hands with bangles against the sky', position: '50% 30%' },
+  { src: '/assets/instagram/golden-cape.jpg', alt: 'Golden dress with embroidered cape sleeves', position: '50% 15%' },
 ];

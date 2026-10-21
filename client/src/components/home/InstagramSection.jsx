@@ -3,8 +3,9 @@
 // "Follow Us" as an editorial split: on the left a short invitation with the
 // handle and a Follow button, on the right a staggered collage of photos in
 // white gallery frames (three columns of two, the middle column dropped lower).
-// On phones the text sits on top and the collage shows two columns. Photos are
-// placeholder product shots; a live feed would need the Instagram API.
+// On phones the text sits on top and the collage shows two columns. The photos
+// (public/assets/instagram) are stand-ins used nowhere else on the site; a live
+// feed would need the Instagram API.
 // ---------------------------------------------------------------------------
 import { instagramHandle, instagramTiles, socialLinks } from '../../data/site.js';
 import Container from '../ui/Container.jsx';
@@ -75,9 +76,9 @@ export default function InstagramSection() {
                   className={`flex flex-col gap-3 sm:gap-4 ${c === 1 ? 'mt-8 sm:mt-12' : ''} ${c === 2 ? 'hidden sm:flex' : ''}`}
                 >
                   {/* col.map: the two photos of this column */}
-                  {col.map((src, r) => (
+                  {col.map((tile, r) => (
                     <a
-                      key={src}
+                      key={tile.src}
                       href={profile}
                       target="_blank"
                       rel="noreferrer"
@@ -86,10 +87,11 @@ export default function InstagramSection() {
                     >
                       <div className={`relative overflow-hidden bg-ivory-100 ${COLUMN_SHAPES[c][r]}`}>
                         <img
-                          src={src}
-                          alt="Heaven Apparel on Instagram"
+                          src={tile.src}
+                          alt={tile.alt}
                           loading="lazy"
-                          className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
+                          style={{ objectPosition: tile.position }}
+                          className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                         />
                         {/* small Instagram badge, always visible (also on touch screens) */}
                         <span className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-maroon shadow">
