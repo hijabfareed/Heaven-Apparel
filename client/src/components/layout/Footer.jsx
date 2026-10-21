@@ -73,8 +73,8 @@ export default function Footer() {
           <ColumnTitle>Shop</ColumnTitle>
           <ul className="mt-5 space-y-3 text-sm text-ivory/80">
             {navLinks.map((l) => (
-              <li key={l.to}>
-                <Link to={l.to} className={linkClass}>{l.label}</Link>
+              <li key={l.to} className={l.child ? 'pl-4' : ''}>
+                <Link to={l.to} className={linkClass}>{l.child ? `- ${l.label}` : l.label}</Link>
               </li>
             ))}
           </ul>

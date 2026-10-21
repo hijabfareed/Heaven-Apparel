@@ -45,7 +45,7 @@ export default function MobileDrawer({ open, onClose, user, onLogout }) {
               <Link
                 to={l.to}
                 onClick={onClose}
-                className={`block py-4 text-sm uppercase tracking-widest ${l.highlight ? 'text-sale' : ''}`}
+                className={`block uppercase tracking-widest ${l.child ? 'py-3 pl-6 text-xs text-ink-soft' : 'py-4 text-sm'} ${l.highlight ? 'text-sale' : ''}`}
               >
                 {l.label}
               </Link>

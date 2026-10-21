@@ -128,11 +128,11 @@ test('Day 4: /auth/me requires a valid token', async () => {
 });
 
 // ============================ DAY 6 =========================================
-test('Day 6: seed created 11 categories and 46 products (at least 3 per category)', async () => {
+test('Day 6: seed created 8 categories (one a sub-category) and 46 products (at least 3 per category)', async () => {
   const cats = await api('GET', '/categories');
-  assert.equal(cats.body.data.categories.length, 11);
+  assert.equal(cats.body.data.categories.length, 8);
   const slugs = cats.body.data.categories.map((c) => c.slug);
-  ['winter-dresses', 'shawls', 'ponchos', 'coats', 'caps'].forEach((s) => assert.ok(slugs.includes(s), s));
+  ['winter-wear', 'winter-essentials'].forEach((s) => assert.ok(slugs.includes(s), s));
 
   const all = await api('GET', '/products?limit=48');
   assert.equal(all.body.data.pagination.total, 46);
@@ -140,7 +140,7 @@ test('Day 6: seed created 11 categories and 46 products (at least 3 per category
   // every category has its own products assigned to it
   const Product = (await import('../models/Product.js')).default;
   const counts = await Product.aggregate([{ $group: { _id: '$category', n: { $sum: 1 } } }]);
-  assert.equal(counts.length, 11);
+  assert.equal(counts.length, 8);
   assert.ok(counts.every((c) => c.n >= 3));
 });
 
@@ -457,7 +457,7 @@ const apiForm = async (method, path, form, token) => {
 
 test('Day 18: admin creates a product from a multipart form with category and image URLs', async () => {
   const cats = (await api('GET', '/categories')).body.data.categories;
-  const winter = cats.find((c) => c.slug === 'winter-dresses');
+  const winter = cats.find((c) => c.slug === 'winter-wear');
   const form = productForm({
     name: 'Admin Test Shawl', fabric: 'Wool Blend', description: 'Created by the admin product form test.',
     category: winter._id, collectionSlug: 'winter-warmth-26', price: '9900', oldPrice: '', stock: '12',
@@ -480,7 +480,7 @@ test('Day 18: admin creates a product from a multipart form with category and im
   ctx.adminProductId = p._id;
 
   // it now shows up in the category listing the admin table uses
-  const listed = await api('GET', '/products?category=winter-dresses&limit=48');
+  const listed = await api('GET', '/products?category=winter-wear&limit=48');
   assert.ok(listed.body.data.products.some((x) => x._id === p._id));
 });
 
@@ -655,7 +655,7 @@ test('Day 20: categories list can include how many products each one has', async
   const { status, body } = await api('GET', '/categories?counts=true');
   assert.equal(status, 200);
   const cats = body.data.categories;
-  assert.equal(cats.length, 11);
+  assert.equal(cats.length, 8);
   assert.ok(cats.every((c) => c.productCount >= 3));
   assert.equal(cats.reduce((sum, c) => sum + c.productCount, 0), 46); // every product belongs to one category
 });
@@ -676,7 +676,7 @@ test('Day 20: admin creates a category (image link), it gets a slug and shows in
   const bySlug = await api('GET', '/categories/bridal-accessories');
   assert.equal(bySlug.status, 200);
   const list = await api('GET', '/categories');
-  assert.equal(list.body.data.categories.length, 12);
+  assert.equal(list.body.data.categories.length, 9);
 });
 
 test('Day 20: category form is validated and protected', async () => {
@@ -737,6 +737,53 @@ test('Day 20: a category with products cannot be deleted; an empty one can; buil
   const protectedDelete = await api('DELETE', `/categories/${sale._id}`, { token: ctx.adminToken });
   assert.equal(protectedDelete.status, 400);
   assert.match(protectedDelete.body.message, /built-in/);
+});
+
+test('Sub-categories: Winter Essentials sits under Winter Wear, with rules for parents', async () => {
+  const cats = (await api('GET', '/categories')).body.data.categories;
+  const winter = cats.find((c) => c.slug === 'winter-wear');
+  const essentials = cats.find((c) => c.slug === 'winter-essentials');
+  const unstitched = cats.find((c) => c.slug === 'unstitched');
+  const sale = cats.find((c) => c.slug === 'sale');
+  assert.equal(winter.parent, null);
+  assert.equal(essentials.parent.slug, 'winter-wear');
+
+  // the parent's page lists its sub-categories; a sub-category has none and names its parent
+  const page = (await api('GET', '/categories/winter-wear')).body.data.category;
+  assert.deepEqual(page.children.map((c) => c.slug), ['winter-essentials']);
+  const sub = (await api('GET', '/categories/winter-essentials')).body.data.category;
+  assert.equal(sub.parent.slug, 'winter-wear');
+  assert.deepEqual(sub.children, []);
+
+  // the rules: one level only, no built-in parents, valid ids, never your own parent
+  const make = (extra) => productForm({ name: 'Test Sub', imageUrl: '/assets/categories/sale.jpg', ...extra });
+  const subOfSub = await apiForm('POST', '/categories', make({ parent: essentials._id }), ctx.adminToken);
+  assert.equal(subOfSub.status, 400);
+  const underSale = await apiForm('POST', '/categories', make({ parent: sale._id }), ctx.adminToken);
+  assert.equal(underSale.status, 400);
+  const badId = await apiForm('POST', '/categories', make({ parent: 'nope' }), ctx.adminToken);
+  assert.equal(badId.status, 400);
+
+  const made = await apiForm('POST', '/categories', make({ parent: winter._id }), ctx.adminToken);
+  assert.equal(made.status, 201);
+  const created = made.body.data.category;
+  assert.equal(String(created.parent), winter._id);
+
+  const ownParent = await apiForm('PUT', `/categories/${created._id}`, productForm({ parent: created._id }), ctx.adminToken);
+  assert.equal(ownParent.status, 400);
+  // a parent that has sub-categories cannot be deleted or turned into a sub-category
+  const deleteParent = await api('DELETE', `/categories/${winter._id}`, { token: ctx.adminToken });
+  assert.equal(deleteParent.status, 409);
+  assert.match(deleteParent.body.message, /sub-categor/);
+  const parentBecomesSub = await apiForm('PUT', `/categories/${winter._id}`, productForm({ parent: unstitched._id }), ctx.adminToken);
+  assert.equal(parentBecomesSub.status, 400);
+
+  // moving a sub-category back to the top level works (empty parent), then it can be deleted
+  const topLevel = await apiForm('PUT', `/categories/${created._id}`, productForm({ parent: '' }), ctx.adminToken);
+  assert.equal(topLevel.status, 200);
+  assert.equal(topLevel.body.data.category.parent, null);
+  const removed = await api('DELETE', `/categories/${created._id}`, { token: ctx.adminToken });
+  assert.equal(removed.status, 200);
 });
 
 test('Day 20: the seeded admin is a super admin and can list admin accounts', async () => {

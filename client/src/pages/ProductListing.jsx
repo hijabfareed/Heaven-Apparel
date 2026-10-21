@@ -67,6 +67,9 @@ export default function ProductListing({ mode }) {
   const title =
     mode === 'search' ? (q ? `Results for "${q}"` : 'Search') : collection?.name || categoryState.data?.name || 'Shop';
   const description = collection?.tagline || categoryState.data?.description || '';
+  // a sub-category's page links back to its parent; a parent's page links to its sub-categories
+  const parent = mode === 'category' ? categoryState.data?.parent : null;
+  const subCategories = mode === 'category' ? categoryState.data?.children || [] : [];
 
   // ---- load products whenever any filter changes ----
   const query = useMemo(
@@ -111,11 +114,41 @@ export default function ProductListing({ mode }) {
       {/* Heading + breadcrumb */}
       <div className="mb-8 text-center">
         <p className="text-[11px] uppercase tracking-widest text-ink-muted">
-          <Link to="/" className="hover:text-gold">Home</Link> / {title}
+          <Link to="/" className="hover:text-gold">Home</Link> /{' '}
+          {parent && (
+            <>
+              <Link to={`/category/${parent.slug}`} className="hover:text-gold">{parent.name}</Link> /{' '}
+            </>
+          )}
+          {title}
         </p>
         <h1 className="mt-3 text-3xl uppercase tracking-luxe sm:text-4xl">{title}</h1>
         <span className="gold-rule" />
         {description && <p className="mx-auto mt-3 max-w-xl text-sm text-ink-soft">{description}</p>}
+
+        {/* Sub-category links (e.g. Winter Wear -> Winter Essentials) */}
+        {subCategories.length > 0 && (
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <span className="text-[11px] uppercase tracking-widest text-ink-muted">Also in {title}:</span>
+            {/* subCategories.map: one pill link per sub-category */}
+            {subCategories.map((c) => (
+              <Link
+                key={c.slug}
+                to={`/category/${c.slug}`}
+                className="border border-maroon px-5 py-2 text-xs font-medium uppercase tracking-widest text-maroon transition-colors hover:bg-maroon hover:text-ivory"
+              >
+                {c.name}
+              </Link>
+            ))}
+          </div>
+        )}
+        {parent && (
+          <p className="mt-4 text-xs">
+            <Link to={`/category/${parent.slug}`} className="uppercase tracking-widest text-ink-soft underline hover:text-gold">
+              &larr; Back to {parent.name}
+            </Link>
+          </p>
+        )}
       </div>
 
       {/* Toolbar: filter button (mobile), count, sort */}

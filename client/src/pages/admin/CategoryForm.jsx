@@ -1,7 +1,8 @@
 // ---------------------------------------------------------------------------
 // CategoryForm.jsx  (routes: /admin/categories/new and /admin/categories/:id/edit)
-// Create or edit a category: name, description, display order in the menu and
-// an image (upload a file, or paste a link). The URL slug is created from the
+// Create or edit a category: name, description, display order in the menu, an
+// optional parent (makes it a sub-category) and an image (upload a file, or
+// paste a link). The URL slug is created from the
 // name when the category is made and never changes afterwards, so links keep
 // working even if you rename it.
 // ---------------------------------------------------------------------------
@@ -23,12 +24,16 @@ export default function CategoryForm() {
   const navigate = useNavigate();
   const { reload: reloadMenu } = useCategories();
 
-  // When editing, load all categories (with counts) and pick this one
-  const all = useFetch(() => (isEdit ? fetchCategoriesWithCounts() : Promise.resolve(null)), [id]);
+  // Load all categories (with counts): to pick the one being edited and to offer parents
+  const all = useFetch(() => fetchCategoriesWithCounts(), [id]);
   const existing = isEdit ? (all.data || []).find((c) => c._id === id) : null;
+  // A parent must be a top-level category that is not built-in; a category that already has
+  // sub-categories cannot itself become a sub-category.
+  const hasChildren = Boolean(existing && (all.data || []).some((c) => c.parent?._id === existing._id));
+  const parentOptions = (all.data || []).filter((c) => !c.parent && c.filter === 'none' && c._id !== id);
 
   // useState: the form values, the image (saved link / new file / preview), errors, saving
-  const [form, setForm] = useState({ name: '', description: '', order: '0' });
+  const [form, setForm] = useState({ name: '', description: '', order: '0', parent: '' });
   const [imageUrl, setImageUrl] = useState(''); // saved image or pasted link
   const [file, setFile] = useState(null); // newly chosen file: { file, preview }
   const [linkText, setLinkText] = useState('');
@@ -41,7 +46,12 @@ export default function CategoryForm() {
   // useEffect: when the category to edit is known, fill the form
   useEffect(() => {
     if (!existing) return;
-    setForm({ name: existing.name, description: existing.description || '', order: String(existing.order ?? 0) });
+    setForm({
+      name: existing.name,
+      description: existing.description || '',
+      order: String(existing.order ?? 0),
+      parent: existing.parent?._id || '',
+    });
     setImageUrl(existing.image || '');
   }, [existing?._id]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -97,6 +107,7 @@ export default function CategoryForm() {
     data.append('name', form.name.trim());
     data.append('description', form.description.trim());
     data.append('order', form.order);
+    data.append('parent', form.parent); // empty = top-level category
     if (file) data.append('image', file.file);
     else data.append('imageUrl', imageUrl);
 
@@ -147,6 +158,26 @@ export default function CategoryForm() {
             label="Position in the menu" name="order" type="number" min="0" max="99" inputMode="numeric"
             value={form.order} onChange={onChange} error={errors.order} hint="Smaller numbers appear first"
           />
+          <div>
+            <label>
+              <span className="mb-1.5 block text-xs font-medium uppercase tracking-widest text-ink-soft">Sub-category of (optional)</span>
+              <select
+                name="parent" value={form.parent} onChange={onChange} disabled={hasChildren}
+                className="w-full border border-ivory-200 bg-white px-4 py-3 text-sm focus:border-maroon focus:outline-none disabled:bg-ivory-100"
+              >
+                <option value="">None: a main category</option>
+                {/* parentOptions.map: the main categories that can have sub-categories */}
+                {parentOptions.map((c) => (
+                  <option key={c._id} value={c._id}>{c.name}</option>
+                ))}
+              </select>
+            </label>
+            <p className="mt-1 text-xs text-ink-muted">
+              {hasChildren
+                ? 'This category has sub-categories, so it stays a main category.'
+                : 'A sub-category is left out of the home-page tiles. It shows on the page of its parent category and in the menu.'}
+            </p>
+          </div>
           {isEdit && (
             <p className="border-t border-ivory-200 pt-4 text-xs text-ink-muted">
               Web address: <strong className="font-medium text-ink">/category/{existing.slug}</strong> (stays the same even if you rename the category)
@@ -174,7 +205,7 @@ export default function CategoryForm() {
             />
             <Button type="button" variant="outline" size="sm" onClick={useLink}>Use</Button>
           </div>
-          <p className="text-xs text-ink-muted">Shown as the category tile on the home page. Upload needs Cloudinary keys.</p>
+          <p className="text-xs text-ink-muted">Shown as the category tile on the home page (main categories only). Upload needs Cloudinary keys.</p>
           {errors.image && <p className="text-xs text-sale" role="alert">{errors.image}</p>}
         </Card>
       </div>

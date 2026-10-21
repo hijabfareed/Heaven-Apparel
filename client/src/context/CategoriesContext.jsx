@@ -30,14 +30,21 @@ export function CategoriesProvider({ children }) {
     reload();
   }, [reload]);
 
-  // useMemo: menu links built from the categories (map), highlighting the sale one
-  const links = useMemo(
-    () =>
-      categories.length
-        ? categories.map((c) => ({ label: c.name, to: `/category/${c.slug}`, highlight: c.filter === 'sale' }))
-        : staticLinks,
-    [categories]
-  );
+  // useMemo: menu links built from the categories. Top-level categories come in order and each
+  // one is followed by its sub-categories (flagged `child`, shown indented in the menu).
+  const links = useMemo(() => {
+    if (!categories.length) return staticLinks;
+    const toLink = (c) => ({ label: c.name, to: `/category/${c.slug}`, highlight: c.filter === 'sale' });
+    const list = [];
+    // filter + forEach: walk the top-level categories, then add the ones that belong to each
+    categories
+      .filter((c) => !c.parent)
+      .forEach((c) => {
+        list.push(toLink(c));
+        categories.filter((k) => k.parent?.slug === c.slug).forEach((k) => list.push({ ...toLink(k), child: true }));
+      });
+    return list;
+  }, [categories]);
 
   const value = useMemo(() => ({ categories, links, reload }), [categories, links, reload]);
   return <CategoriesContext.Provider value={value}>{children}</CategoriesContext.Provider>;

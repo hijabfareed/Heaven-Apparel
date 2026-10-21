@@ -1,13 +1,13 @@
 // ---------------------------------------------------------------------------
 // data.js (seed data)
-// 11 categories and 46 original products. Names, prices and descriptions are
+// 8 categories (one of them a sub-category) and 46 original products. Names, prices and descriptions are
 // invented for Heaven Apparel. Photos are placeholder stock photos stored in
 // client/public/assets (see CREDITS.md there); they are referenced by path so
 // the site looks complete without Cloudinary keys. Replace them with real
 // product shoots from the admin panel later.
 //
 // IMAGE RULE: every photo is used exactly once on the whole site. Each product
-// has its own photo(s), each category its own card photo (assets/categories),
+// has its own photo, each category its own card photo (assets/categories),
 // and no photo is reused as a crop, hover image or banner elsewhere.
 //
 // HOME PAGE RULE: the flags isNewArrival, isFeatured, isBestSeller and a sale
@@ -28,12 +28,11 @@ export const categories = [
   { name: 'Casual Pret', slug: 'casual-pret', order: 3, filter: 'none', image: `${C}casual-pret.jpg`, description: 'Stitched everyday dresses that are ready to wear.' },
   { name: 'Luxury Pret', slug: 'luxury-pret', order: 4, filter: 'none', image: `${C}luxury-pret.jpg`, description: 'Hand-finished ready-to-wear for dinners and festive days.' },
   { name: 'Formals', slug: 'formals', order: 5, filter: 'none', image: `${C}formals.jpg`, description: 'Heavily embellished wedding and occasion couture.' },
-  { name: 'Winter Dresses', slug: 'winter-dresses', order: 6, filter: 'none', image: `${C}winter-dresses.jpg`, description: 'Khaddar, karandi, wool and velvet suits in warm, full-sleeve cuts.' },
-  { name: 'Shawls', slug: 'shawls', order: 7, filter: 'none', image: `${C}shawls.jpg`, description: 'Wool, embroidered and printed shawls to wrap over the head and shoulders.' },
-  { name: 'Ponchos', slug: 'ponchos', order: 8, filter: 'none', image: `${C}ponchos.jpg`, description: 'Easy knitted ponchos that cover the arms and fall below the hip.' },
-  { name: 'Coats', slug: 'coats', order: 9, filter: 'none', image: `${C}coats.jpg`, description: 'Long wool coats that keep you warm and fully covered.' },
-  { name: 'Caps', slug: 'caps', order: 10, filter: 'none', image: `${C}caps.jpg`, description: 'Knitted and wool caps in soft, warm yarns.' },
-  { name: 'Sale', slug: 'sale', order: 11, filter: 'sale', image: `${C}sale.jpg`, description: 'Selected favourites at special prices.' },
+  { name: 'Winter Wear', slug: 'winter-wear', order: 6, filter: 'none', image: `${C}winter-wear.jpg`, description: 'Warm, fully covered winter suits and shawls for the cold months.' },
+  // A SUB-CATEGORY of Winter Wear (`parent` is the parent's slug). It is not shown in the home-page
+  // category tiles; it appears on the Winter Wear page and in the menu, right under its parent.
+  { name: 'Winter Essentials', slug: 'winter-essentials', order: 7, filter: 'none', parent: 'winter-wear', image: `${C}winter-essentials.jpg`, description: 'Coats, ponchos and caps to layer over any winter outfit.' },
+  { name: 'Sale', slug: 'sale', order: 8, filter: 'sale', image: `${C}sale.jpg`, description: 'Selected favourites at special prices.' },
 ];
 
 // Fields: name, fabric, category (slug), collectionSlug, price, oldPrice, images, sizes, colors,
@@ -167,149 +166,150 @@ export const products = [
     text: 'Our signature bridal couture: peacock-blue raw silk with a heavily embroidered dupatta, hand-finished over 400 hours.',
   },
 
-  // ---------------- WINTER DRESSES (stitched suits, full sleeves, modest lengths) ----------------
+  // ---------------- WINTER WEAR: stitched suits (full sleeves, modest lengths) and shawls ----------------
   {
-    name: 'Taupe Wool', fabric: 'Wool Blend', category: 'winter-dresses', collectionSlug: 'winter-warmth-26', price: 15500,
+    name: 'Taupe Wool', fabric: 'Wool Blend', category: 'winter-wear', collectionSlug: 'winter-warmth-26', price: 15500,
     images: photos('dress-taupe-wool.jpg'),
     sizes: STITCHED, colors: ['Beige'], stock: 14, isFeatured: true,
     text: 'A stitched wool blend three-piece in warm taupe with a fine embroidered yoke and a matching shawl. Full sleeves and a long, modest length.',
   },
   {
-    name: 'Rust Karandi', fabric: 'Cotton Karandi', category: 'winter-dresses', collectionSlug: 'winter-warmth-26', price: 16500,
+    name: 'Rust Karandi', fabric: 'Cotton Karandi', category: 'winter-wear', collectionSlug: 'winter-warmth-26', price: 16500,
     images: photos('dress-rust-karandi.jpg'),
     sizes: STITCHED, colors: ['Rust'], stock: 12, isNewArrival: true,
     text: 'A stitched printed karandi three-piece in rich rust with mirror-work embroidery and a matching printed shawl.',
   },
   {
-    name: 'Ash Khaddar', fabric: 'Khaddar', category: 'winter-dresses', collectionSlug: 'winter-warmth-26', price: 12500,
+    name: 'Ash Khaddar', fabric: 'Khaddar', category: 'winter-wear', collectionSlug: 'winter-warmth-26', price: 12500,
     images: photos('unstitched-grey-printed.jpg'),
     sizes: STITCHED, colors: ['Grey'], stock: 18, isBestSeller: true,
     text: 'A full-sleeve printed khaddar shirt in ash grey with straight trousers and a dark dupatta, stitched with a high neckline and a long, modest length.',
   },
   {
-    name: 'Onyx Velvet', fabric: 'Velvet', category: 'winter-dresses', collectionSlug: 'winter-warmth-26', price: 28000,
+    name: 'Onyx Velvet', fabric: 'Velvet', category: 'winter-wear', collectionSlug: 'winter-warmth-26', price: 28000,
     images: photos('unstitched-black-printed.jpg'),
     sizes: STITCHED, colors: ['Black'], stock: 9, isFeatured: true,
     text: 'A black full-sleeve shirt with embroidered detail, matching trousers and a sheer dupatta: rich, warm and fully covered.',
   },
   {
-    name: 'Emerald Wool', fabric: 'Wool Blend', category: 'winter-dresses', collectionSlug: 'winter-warmth-26', price: 17500,
+    name: 'Emerald Wool', fabric: 'Wool Blend', category: 'winter-wear', collectionSlug: 'winter-warmth-26', price: 17500,
     images: photos('dress-emerald-wool.jpg'),
     sizes: STITCHED, colors: ['Emerald'], stock: 11, isNewArrival: true,
     text: 'A stitched emerald wool blend kameez with tonal thread embroidery on the yoke and cuffs, finished with straight trousers. Full sleeves and a long, modest length.',
   },
   {
-    name: 'Teal Khaddar', fabric: 'Khaddar', category: 'winter-dresses', collectionSlug: 'winter-warmth-26', price: 14500,
+    name: 'Teal Khaddar', fabric: 'Khaddar', category: 'winter-wear', collectionSlug: 'winter-warmth-26', price: 14500,
     images: photos('dress-teal-khaddar.jpg'),
     sizes: STITCHED, colors: ['Teal'], stock: 17,
     text: 'A stitched teal khaddar shirt with a printed panel, straight trousers and a matching printed shawl. Warm, full-sleeve and fully covered.',
   },
 
-  // ---------------- SHAWLS ----------------
+  // (shawls are part of Winter Wear too)
   {
-    name: 'Ikat Shawl', fabric: 'Wool Blend', category: 'shawls', collectionSlug: 'winter-warmth-26', price: 14500,
+    name: 'Ikat Shawl', fabric: 'Wool Blend', category: 'winter-wear', collectionSlug: 'winter-warmth-26', price: 14500,
     images: photos('shawl-navy-embroidered.jpg'),
     sizes: FREE, colors: ['Navy', 'Red'], stock: 12, isFeatured: true,
     text: 'A full-size wool blend shawl in a navy and red ikat weave with a finished edge. It drapes over the head and shoulders for full, warm coverage.',
   },
   {
-    name: 'Oat Embroidered Shawl', fabric: 'Wool Blend', category: 'shawls', collectionSlug: 'winter-warmth-26', price: 9800,
+    name: 'Oat Embroidered Shawl', fabric: 'Wool Blend', category: 'winter-wear', collectionSlug: 'winter-warmth-26', price: 9800,
     images: photos('shawl-beige-embroidered.jpg'),
     sizes: FREE, colors: ['Beige'], stock: 30, isBestSeller: true,
     text: 'A soft wool blend shawl in oat with tonal embroidery along the edge. It drapes over the head and shoulders for warm, full coverage.',
   },
   {
-    name: 'Navy Print Shawl', fabric: 'Wool Blend', category: 'shawls', collectionSlug: 'winter-warmth-26', price: 11500,
+    name: 'Navy Print Shawl', fabric: 'Wool Blend', category: 'winter-wear', collectionSlug: 'winter-warmth-26', price: 11500,
     images: photos('shawl-navy-print.jpg'),
     sizes: FREE, colors: ['Navy'], stock: 22,
     text: 'A generous wool blend shawl in navy with a bold geometric print. Soft, warm and full-size.',
   },
   {
-    name: 'Ivory Motif Shawl', fabric: 'Wool Blend', category: 'shawls', collectionSlug: 'winter-warmth-26', price: 12500,
+    name: 'Ivory Motif Shawl', fabric: 'Wool Blend', category: 'winter-wear', collectionSlug: 'winter-warmth-26', price: 12500,
     images: photos('shawl-ivory-motif.jpg'),
     sizes: FREE, colors: ['Ivory'], stock: 19,
     text: 'An ivory wool blend shawl with large navy motifs and a finished edge. It falls softly over the shoulders and keeps the arms covered.',
   },
   {
-    name: 'Midnight Shawl', fabric: 'Wool Blend', category: 'shawls', collectionSlug: 'winter-warmth-26', price: 13500,
+    name: 'Midnight Shawl', fabric: 'Wool Blend', category: 'winter-wear', collectionSlug: 'winter-warmth-26', price: 13500,
     images: photos('shawl-midnight.jpg'),
     sizes: FREE, colors: ['Navy', 'Black'], stock: 16,
     text: 'A midnight wool blend shawl with a fine silver pattern, long enough to wrap twice. Dressy enough for evenings, warm enough for winter days.',
   },
 
-  // ---------------- PONCHOS ----------------
+  // ---------------- WINTER ESSENTIALS (sub-category of Winter Wear): ponchos, coats, caps ----------------
+  // ponchos
   {
-    name: 'Oatmeal Fringe Poncho', fabric: 'Wool Blend', category: 'ponchos', collectionSlug: 'winter-warmth-26', price: 8900,
+    name: 'Oatmeal Fringe Poncho', fabric: 'Wool Blend', category: 'winter-essentials', collectionSlug: 'winter-warmth-26', price: 8900,
     images: photos('poncho-oatmeal-fringe.jpg'),
     sizes: PONCHO_SIZES, colors: ['Beige'], stock: 25, isNewArrival: true,
     text: 'A soft oatmeal wool blend poncho with a fringed hem. It falls below the hip and covers the arms completely.',
   },
   {
-    name: 'Black Cable Poncho', fabric: 'Knit Wool', category: 'ponchos', collectionSlug: 'winter-warmth-26', price: 10500,
+    name: 'Black Cable Poncho', fabric: 'Knit Wool', category: 'winter-essentials', collectionSlug: 'winter-warmth-26', price: 10500,
     images: photos('poncho-black-cable.jpg'),
     sizes: PONCHO_SIZES, colors: ['Black'], stock: 20, isBestSeller: true,
     text: 'A black cable-knit poncho with a hood. Thick, warm and cut to cover the shoulders and arms.',
   },
   {
-    name: 'Crimson Trim Poncho', fabric: 'Wool Blend', category: 'ponchos', collectionSlug: 'winter-warmth-26', price: 11500,
+    name: 'Crimson Trim Poncho', fabric: 'Wool Blend', category: 'winter-essentials', collectionSlug: 'winter-warmth-26', price: 11500,
     images: photos('poncho-crimson-trim.jpg'),
     sizes: PONCHO_SIZES, colors: ['Black', 'Red'], stock: 15,
     text: 'A black wool blend poncho with a high collar and a woven crimson and ivory border. Warm, full coverage and easy to layer.',
   },
   {
-    name: 'Charcoal Ikat Poncho', fabric: 'Wool Blend', category: 'ponchos', collectionSlug: 'winter-warmth-26', price: 13500,
+    name: 'Charcoal Ikat Poncho', fabric: 'Wool Blend', category: 'winter-essentials', collectionSlug: 'winter-warmth-26', price: 13500,
     images: photos('poncho-charcoal-ikat.jpg'),
     sizes: PONCHO_SIZES, colors: ['Grey', 'Black'], stock: 13,
     text: 'A wool blend poncho in charcoal and black with a bold ikat motif and a fringed edge.',
   },
 
-  // ---------------- COATS ----------------
+  // coats
   {
-    name: 'Mocha Long Coat', fabric: 'Wool Blend', category: 'coats', collectionSlug: 'winter-warmth-26', price: 36500,
+    name: 'Mocha Long Coat', fabric: 'Wool Blend', category: 'winter-essentials', collectionSlug: 'winter-warmth-26', price: 36500,
     images: photos('coat-mocha-long.jpg'),
     sizes: STITCHED, colors: ['Brown'], stock: 10, isNewArrival: true,
     text: 'A long mocha wool blend coat with a tie belt and a relaxed fit that falls below the knee. Fully lined.',
   },
   {
-    name: 'Teal Wool Coat', fabric: 'Wool Blend', category: 'coats', collectionSlug: 'winter-warmth-26', price: 31500,
+    name: 'Teal Wool Coat', fabric: 'Wool Blend', category: 'winter-essentials', collectionSlug: 'winter-warmth-26', price: 31500,
     images: photos('coat-teal-wool.jpg'),
     sizes: STITCHED, colors: ['Teal'], stock: 8,
     text: 'A double-breasted teal wool blend coat with a notched collar, cut long for full, warm coverage.',
   },
   {
-    name: 'Forest Long Coat', fabric: 'Wool Blend', category: 'coats', collectionSlug: 'winter-warmth-26', price: 38500,
+    name: 'Forest Long Coat', fabric: 'Wool Blend', category: 'winter-essentials', collectionSlug: 'winter-warmth-26', price: 38500,
     images: photos('coat-forest-long.jpg'),
     sizes: STITCHED, colors: ['Green'], stock: 7,
     text: 'A dark forest-green long wool blend coat with a wide collar and a clean, straight cut.',
   },
   {
-    name: 'Burgundy Belted Coat', fabric: 'Wool Blend', category: 'coats', collectionSlug: 'winter-warmth-26', price: 34500,
+    name: 'Burgundy Belted Coat', fabric: 'Wool Blend', category: 'winter-essentials', collectionSlug: 'winter-warmth-26', price: 34500,
     images: photos('coat-burgundy-belted.jpg'),
     sizes: STITCHED, colors: ['Maroon'], stock: 9,
     text: 'A burgundy wool blend coat with a wide belt at the waist, cut long to mid-calf.',
   },
 
-  // ---------------- CAPS ----------------
+  // caps
   {
-    name: 'Stone Knit Beanie', fabric: 'Acrylic Wool', category: 'caps', collectionSlug: 'winter-warmth-26', price: 1900,
+    name: 'Stone Knit Beanie', fabric: 'Acrylic Wool', category: 'winter-essentials', collectionSlug: 'winter-warmth-26', price: 1900,
     images: photos('cap-stone-beanie.jpg'),
     sizes: FREE, colors: ['Grey'], stock: 60,
     text: 'A soft ribbed beanie in stone grey. Stretchy, warm and easy to wear with a scarf or a shawl.',
   },
   {
-    name: 'Black Pompom Cap', fabric: 'Acrylic Wool', category: 'caps', collectionSlug: 'winter-warmth-26', price: 2400,
+    name: 'Black Pompom Cap', fabric: 'Acrylic Wool', category: 'winter-essentials', collectionSlug: 'winter-warmth-26', price: 2400,
     images: photos('cap-black-pompom.jpg'),
     sizes: FREE, colors: ['Black'], stock: 45, isBestSeller: true,
     text: 'A black knitted cap with a pompom and flecks of red and green. Warm and cosy for cold mornings.',
   },
   {
-    name: 'Ivory Wool Cap', fabric: 'Wool Blend', category: 'caps', collectionSlug: 'winter-warmth-26', price: 2200,
+    name: 'Ivory Wool Cap', fabric: 'Wool Blend', category: 'winter-essentials', collectionSlug: 'winter-warmth-26', price: 2200,
     images: photos('cap-ivory-wool.jpg'),
     sizes: FREE, colors: ['Ivory'], stock: 40,
     text: 'An ivory wool cap with a deep folded cuff. Warm, soft and close fitting.',
   },
   {
-    name: 'Blush Knit Cap', fabric: 'Acrylic Wool', category: 'caps', collectionSlug: 'winter-warmth-26', price: 2300,
+    name: 'Blush Knit Cap', fabric: 'Acrylic Wool', category: 'winter-essentials', collectionSlug: 'winter-warmth-26', price: 2300,
     images: photos('cap-blush-knit.jpg'),
     sizes: FREE, colors: ['Pink'], stock: 38,
     text: 'A soft blush-pink knitted cap with a ribbed cuff. Light, warm and easy to pair with any coat.',

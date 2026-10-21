@@ -54,11 +54,8 @@ categories/unstitched.jpg photo-1678536517273-f1ec164966ea nikhil uttam
 categories/casual-pret.jpg photo-1669195987863-f935f728e41b nikhil uttam
 categories/luxury-pret.jpg photo-1610202305255-746aa5b971c4 Bulbul Ahmed
 categories/formals.jpg photo-1631549423660-c10874dc335f The Artist Studio
-categories/winter-dresses.jpg pexels-19011632 Muneeb Malhotra (Pexels)
-categories/shawls.jpg pexels-19401637 Muneeb Malhotra (Pexels)
-categories/ponchos.jpg pexels-30055356 Jeff Denlea (Pexels)
-categories/coats.jpg pexels-19169498 Maide Arslan (Pexels)
-categories/caps.jpg pexels-5190438 Antonio Friedemann (Pexels)
+categories/winter-wear.jpg pexels-19011632 Muneeb Malhotra (Pexels)
+categories/winter-essentials.jpg pexels-19169498 Maide Arslan (Pexels)
 categories/sale.jpg photo-1603124552328-a43fb49ee4ff Dollar Gill
 banners/bridal-promo.jpg photo-1707665231479-69e9fd2d4a7f Talha Hadi
 banners/newsletter.jpg photo-1634990107480-1422c742f9b5 faizan khan

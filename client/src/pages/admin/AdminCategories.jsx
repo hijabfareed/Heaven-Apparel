@@ -103,6 +103,7 @@ export default function AdminCategories() {
                         <p className="font-serif text-base leading-tight">{c.name}</p>
                         <p className="text-xs text-ink-muted">/category/{c.slug}</p>
                         {c.filter !== 'none' && <Badge tone="gold" className="mt-1">Built-in</Badge>}
+                        {c.parent && <Badge tone="maroon" className="mt-1">Sub-category of {c.parent.name}</Badge>}
                       </div>
                     </div>
                   </td>

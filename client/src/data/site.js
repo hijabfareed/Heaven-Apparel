@@ -27,11 +27,8 @@ export const navLinks = [
   { label: 'Casual Pret', to: '/category/casual-pret' },
   { label: 'Luxury Pret', to: '/category/luxury-pret' },
   { label: 'Formals', to: '/category/formals' },
-  { label: 'Winter Dresses', to: '/category/winter-dresses' },
-  { label: 'Shawls', to: '/category/shawls' },
-  { label: 'Ponchos', to: '/category/ponchos' },
-  { label: 'Coats', to: '/category/coats' },
-  { label: 'Caps', to: '/category/caps' },
+  { label: 'Winter Wear', to: '/category/winter-wear' },
+  { label: 'Winter Essentials', to: '/category/winter-essentials', child: true }, // sub-category of Winter Wear
   { label: 'Sale', to: '/category/sale', highlight: true },
 ];
 

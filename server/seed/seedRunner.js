@@ -18,8 +18,12 @@ export const seedDatabase = async ({ log = true } = {}) => {
 
   // 1) Categories
   await Category.deleteMany({});
-  const createdCategories = await Category.create(categories);
+  // `parent` is written as a slug in the seed data; it is linked in a second step, once every id exists
+  const createdCategories = await Category.create(categories.map(({ parent, ...c }) => c));
   const idBySlug = Object.fromEntries(createdCategories.map((c) => [c.slug, c._id]));
+  for (const c of categories.filter((x) => x.parent)) {
+    await Category.updateOne({ slug: c.slug }, { parent: idBySlug[c.parent] });
+  }
   say(`Seeded ${createdCategories.length} categories`);
 
   // 2) Products. createdAt is staggered so "Newest" sorting has a stable order.
