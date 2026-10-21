@@ -20,6 +20,14 @@ const Svg = ({ className = 'h-5 w-5', children, fill = 'none' }) => (
   </svg>
 );
 
+export const EyeIcon = (p) => <Svg {...p}><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></Svg>;
+export const EyeOffIcon = (p) => (
+  <Svg {...p}>
+    <path d="M3 3l18 18" />
+    <path d="M6.7 6.9C3.9 8.6 2 12 2 12s3.6 6.5 10 6.5c1.6 0 3-.4 4.3-1M10.2 5.7c.6-.1 1.1-.2 1.8-.2 6.4 0 10 6.5 10 6.5s-.9 1.6-2.4 3.1" />
+    <path d="M9.9 9.9a3 3 0 004.2 4.2" />
+  </Svg>
+);
 export const MenuIcon = (p) => <Svg {...p}><path d="M4 7h16M4 12h16M4 17h16" /></Svg>;
 export const CloseIcon = (p) => <Svg {...p}><path d="M6 6l12 12M18 6L6 18" /></Svg>;
 export const SearchIcon = (p) => <Svg {...p}><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4-4" /></Svg>;

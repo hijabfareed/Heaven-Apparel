@@ -11,6 +11,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { errorMessage } from '../utils/format.js';
 import Container from '../components/ui/Container.jsx';
 import Input from '../components/ui/Input.jsx';
+import PasswordInput from '../components/ui/PasswordInput.jsx';
 import Button from '../components/ui/Button.jsx';
 
 const EMAIL_REGEX = /^\S+@\S+\.\S+$/;
@@ -70,7 +71,7 @@ export default function Login() {
         <span className="gold-rule" />
         <form onSubmit={onSubmit} noValidate className="mt-8 space-y-5">
           <Input label="Email" type="email" name="email" autoComplete="email" value={form.email} onChange={onChange} error={errors.email} />
-          <Input label="Password" type="password" name="password" autoComplete="current-password" value={form.password} onChange={onChange} error={errors.password} />
+          <PasswordInput label="Password" name="password" autoComplete="current-password" value={form.password} onChange={onChange} error={errors.password} />
           {serverError === 'admin' ? (
             <p className="text-sm text-sale" role="alert">
               This is an admin account. Admins sign in on the <Link to="/admin/login" className="underline">admin login page</Link>.

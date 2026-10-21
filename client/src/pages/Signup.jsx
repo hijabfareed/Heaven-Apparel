@@ -10,6 +10,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { errorMessage } from '../utils/format.js';
 import Container from '../components/ui/Container.jsx';
 import Input from '../components/ui/Input.jsx';
+import PasswordInput from '../components/ui/PasswordInput.jsx';
 import Button from '../components/ui/Button.jsx';
 
 const EMAIL_REGEX = /^\S+@\S+\.\S+$/;
@@ -66,8 +67,8 @@ export default function Signup() {
         <form onSubmit={onSubmit} noValidate className="mt-8 space-y-5">
           <Input label="Full name" name="name" autoComplete="name" value={form.name} onChange={onChange} error={errors.name} />
           <Input label="Email" type="email" name="email" autoComplete="email" value={form.email} onChange={onChange} error={errors.email} />
-          <Input label="Password" type="password" name="password" autoComplete="new-password" value={form.password} onChange={onChange} error={errors.password} hint="At least 8 characters with a letter and a number" />
-          <Input label="Confirm password" type="password" name="confirm" autoComplete="new-password" value={form.confirm} onChange={onChange} error={errors.confirm} />
+          <PasswordInput label="Password" name="password" autoComplete="new-password" value={form.password} onChange={onChange} error={errors.password} hint="At least 8 characters with a letter and a number" />
+          <PasswordInput label="Confirm password" name="confirm" autoComplete="new-password" value={form.confirm} onChange={onChange} error={errors.confirm} />
           {serverError && <p className="text-sm text-sale" role="alert">{serverError}</p>}
           <Button type="submit" fullWidth loading={submitting}>Create account</Button>
         </form>
