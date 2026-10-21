@@ -525,6 +525,21 @@ test('Day 18: product form is validated (old price, price, category, missing ima
   assert.equal(asCustomer.status, 403);
 });
 
+test('Day 18: the development fallback saves an upload into client/public/assets/uploads', async () => {
+  const fs = await import('node:fs');
+  const { saveLocally, localUploadsEnabled } = await import('../config/cloudinary.js');
+  assert.equal(localUploadsEnabled, false); // tests (and production) never write to the client folder on their own
+  // a 1x1 PNG
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+  const saved = await saveLocally(png, 'heaven-apparel/categories');
+  try {
+    assert.match(saved.secure_url, /^\/assets\/uploads\/categories-\d+-[0-9a-f]{8}\.png$/);
+    assert.ok(fs.existsSync(saved.localFile));
+  } finally {
+    fs.unlinkSync(saved.localFile);
+  }
+});
+
 test('Day 18: uploading a file without Cloudinary keys gives a clear 503 message', async () => {
   const cats = (await api('GET', '/categories')).body.data.categories;
   const form = productForm({

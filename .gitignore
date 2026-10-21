@@ -8,3 +8,5 @@ dist
 .env.*.local
 # Local scratch files
 scratch/
+# Images uploaded through the admin panel while developing (live sites use Cloudinary)
+client/public/assets/uploads/

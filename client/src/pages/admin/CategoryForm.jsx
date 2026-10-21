@@ -205,7 +205,7 @@ export default function CategoryForm() {
             />
             <Button type="button" variant="outline" size="sm" onClick={useLink}>Use</Button>
           </div>
-          <p className="text-xs text-ink-muted">Shown as the category tile on the home page (main categories only). Upload needs Cloudinary keys.</p>
+          <p className="text-xs text-ink-muted">Shown as the category tile on the home page (main categories only). Uploads are saved in the project while developing; a live site needs Cloudinary keys.</p>
           {errors.image && <p className="text-xs text-sale" role="alert">{errors.image}</p>}
         </Card>
       </div>

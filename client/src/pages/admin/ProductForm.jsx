@@ -364,7 +364,7 @@ export default function ProductForm() {
             <Button type="button" variant="outline" fullWidth onClick={() => fileInput.current?.click()} disabled={totalImages >= MAX_IMAGES}>
               Upload images
             </Button>
-            <p className="text-xs text-ink-muted">JPG, PNG or WebP up to 5 MB. Uploads go to Cloudinary when you save.</p>
+            <p className="text-xs text-ink-muted">JPG, PNG or WebP up to 5 MB. Uploads are saved in the project while developing and go to Cloudinary on a live site.</p>
 
             <div className="flex gap-2">
               <input
