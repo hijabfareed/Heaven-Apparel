@@ -11,7 +11,7 @@ import { useCart } from '../context/CartContext.jsx';
 import { useWishlist } from '../context/WishlistContext.jsx';
 import useFetch from '../hooks/useFetch.js';
 import { COLOR_HEX } from '../data/constants.js';
-import { fabricCare, defaultCare, shippingInfo, returnsInfo } from '../data/productInfo.js';
+import { useContent } from '../context/ContentContext.jsx';
 import { formatPrice, discountPercent } from '../utils/format.js';
 import { whatsappLink, isInquiryOnly } from '../utils/whatsapp.js';
 import Container from '../components/ui/Container.jsx';
@@ -38,6 +38,11 @@ export default function ProductDetail() {
   const [color, setColor] = useState('');
   const [quantity, setQuantity] = useState(1);
   const [tab, setTab] = useState(TABS[0]);
+  // fabric notes, shipping and returns text and the WhatsApp number are editable in Admin > Site content
+  const fabrics = useContent('fabricCare');
+  const shipping = useContent('shipping');
+  const returns = useContent('returns');
+  const { whatsapp } = useContent('site');
   const [justAdded, setJustAdded] = useState(false);
   const [message, setMessage] = useState('');
 
@@ -75,7 +80,8 @@ export default function ProductDetail() {
   const inquiry = isInquiryOnly(product);
   const outOfStock = product.stock < 1;
   const needsSize = product.sizes.length > 0;
-  const care = fabricCare[product.fabric] || defaultCare;
+  const fabricNote = fabrics.items.find((f) => f.fabric === product.fabric);
+  const care = fabricNote ? { feel: fabricNote.feel, care: fabricNote.care } : { feel: fabrics.defaultFeel, care: fabrics.defaultCare };
   const maxQty = Math.max(1, Math.min(10, product.stock));
   const wished = has(product._id);
 
@@ -193,7 +199,7 @@ export default function ProductDetail() {
               {inquiry ? (
                 <>
                   <a
-                    href={whatsappLink(product)}
+                    href={whatsappLink(product, whatsapp)}
                     target="_blank"
                     rel="noreferrer"
                     className="flex w-full items-center justify-center gap-2 bg-[#1F8A4C] px-6 py-4 text-sm font-medium uppercase tracking-widest text-white hover:bg-[#17703c]"
@@ -257,8 +263,8 @@ export default function ProductDetail() {
                 )}
                 {tab === 'Shipping and Returns' && (
                   <div className="space-y-4">
-                    <ul className="list-disc space-y-2 pl-5">{shippingInfo.map((t) => <li key={t}>{t}</li>)}</ul>
-                    <ul className="list-disc space-y-2 pl-5">{returnsInfo.map((t) => <li key={t}>{t}</li>)}</ul>
+                    <ul className="list-disc space-y-2 pl-5">{shipping.lines.map((t, i) => <li key={`${t}-${i}`}>{t}</li>)}</ul>
+                    <ul className="list-disc space-y-2 pl-5">{returns.lines.map((t, i) => <li key={`${t}-${i}`}>{t}</li>)}</ul>
                   </div>
                 )}
               </div>

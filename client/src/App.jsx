@@ -7,6 +7,7 @@
 //   3. everything else -> 404
 // ---------------------------------------------------------------------------
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { ContentProvider } from './context/ContentContext.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { WishlistProvider } from './context/WishlistContext.jsx';
 import { CategoriesProvider } from './context/CategoriesContext.jsx';
@@ -36,6 +37,8 @@ import AdminCategories from './pages/admin/AdminCategories.jsx';
 import CategoryForm from './pages/admin/CategoryForm.jsx';
 import AdminAdmins from './pages/admin/AdminAdmins.jsx';
 import AdminAccount from './pages/admin/AdminAccount.jsx';
+import AdminContent from './pages/admin/AdminContent.jsx';
+import AdminContentEdit from './pages/admin/AdminContentEdit.jsx';
 import AdminForgotPassword from './pages/admin/AdminForgotPassword.jsx';
 import AdminResetPassword from './pages/admin/AdminResetPassword.jsx';
 import NotFound from './pages/NotFound.jsx';
@@ -52,6 +55,7 @@ const Placeholder = ({ title }) => (
 export default function App() {
   return (
     <BrowserRouter>
+      <ContentProvider>
       <AuthProvider>
         <CategoriesProvider>
         <WishlistProvider>
@@ -100,6 +104,9 @@ export default function App() {
                   <Route path="categories" element={<AdminCategories />} />
                   <Route path="categories/new" element={<CategoryForm />} />
                   <Route path="categories/:id/edit" element={<CategoryForm />} />
+                  {/* Site content: the words and photos of every section of the website */}
+                  <Route path="content" element={<AdminContent />} />
+                  <Route path="content/:key" element={<AdminContentEdit />} />
                   {/* My account: change password (every admin) */}
                   <Route path="account" element={<AdminAccount />} />
                   {/* Admin accounts: super admins only */}
@@ -115,6 +122,7 @@ export default function App() {
         </WishlistProvider>
         </CategoriesProvider>
       </AuthProvider>
+      </ContentProvider>
     </BrowserRouter>
   );
 }

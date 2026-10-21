@@ -771,6 +771,74 @@ test('Day 20: a category with products cannot be deleted; an empty one can; buil
   assert.match(protectedDelete.body.message, /built-in/);
 });
 
+// ============================ SITE CONTENT (admin-editable text and images) ==================
+test('Content: anyone can read it, and it starts empty (the website uses its built-in defaults)', async () => {
+  const { status, body } = await api('GET', '/content');
+  assert.equal(status, 200);
+  assert.deepEqual(body.data.content, {});
+});
+
+test('Content: only admins can save a section; once saved it is public', async () => {
+  const data = { title: 'Wedding season', points: ['One', 'Two'], items: [{ label: 'A', image: '/assets/banners/bridal-promo.jpg' }] };
+  const anon = await api('PUT', '/content/promo', { body: { data } });
+  assert.equal(anon.status, 401);
+  const customer = await api('PUT', '/content/promo', { token: ctx.userToken, body: { data } });
+  assert.equal(customer.status, 403);
+
+  const saved = await api('PUT', '/content/promo', { token: ctx.adminToken, body: { data } });
+  assert.equal(saved.status, 200);
+  assert.deepEqual(saved.body.data.data, data);
+
+  const read = await api('GET', '/content'); // no token needed
+  assert.deepEqual(read.body.data.content.promo, data);
+  assert.ok(read.body.data.updatedAt.promo);
+
+  // saving again replaces the whole section
+  const again = await api('PUT', '/content/promo', { token: ctx.adminToken, body: { data: { title: 'New title' } } });
+  assert.equal(again.status, 200);
+  assert.deepEqual((await api('GET', '/content')).body.data.content.promo, { title: 'New title' });
+});
+
+test('Content: harmful or oversized content is refused', async () => {
+  const put = (data, key = 'promo') => api('PUT', `/content/${key}`, { token: ctx.adminToken, body: { data } });
+
+  assert.equal((await api('PUT', '/content/promo', { token: ctx.adminToken, body: {} })).status, 400); // no data
+  assert.equal((await put([1, 2])).status, 400); // data must be an object
+  assert.equal((await put({ link: 'javascript:alert(1)' })).status, 400); // script links
+  assert.equal((await put({ link: '  DATA:text/html;base64,AAAA' })).status, 400);
+  assert.equal((await put({ text: 'x'.repeat(6001) })).status, 400); // one text too long
+  assert.equal((await put({ list: Array.from({ length: 61 }, (_, i) => i) })).status, 400); // list too long
+  assert.equal((await put({ a: { b: { c: { d: { e: { f: 1 } } } } } })).status, 400); // nested too deep
+  assert.equal((await put({ 'bad field!': 'x' })).status, 400); // field names
+  const proto = JSON.parse('{"__proto__": {"admin": true}}'); // an OWN property called __proto__
+  assert.equal((await put(proto)).status, 400);
+  assert.equal((await put({ ok: 'fine' }, 'bad key!')).status, 400); // section names
+  // links that are fine
+  assert.equal((await put({ a: '/category/sale', b: 'https://example.com', c: '#top', d: 'Offer: 10% off' })).status, 200);
+});
+
+test('Content: reset puts a section back to the defaults; images can be uploaded only by admins', async () => {
+  const customer = await api('DELETE', '/content/promo', { token: ctx.userToken });
+  assert.equal(customer.status, 403);
+  const reset = await api('DELETE', '/content/promo', { token: ctx.adminToken });
+  assert.equal(reset.status, 200);
+  assert.equal((await api('GET', '/content')).body.data.content.promo, undefined);
+
+  // uploads: protected, and a clear message when no Cloudinary keys are set (tests never write files)
+  const form = () => {
+    const f = new FormData();
+    f.append('image', new Blob([Buffer.from('fake-image')], { type: 'image/png' }), 'photo.png');
+    return f;
+  };
+  assert.equal((await apiForm('POST', '/content/upload', form())).status, 401);
+  assert.equal((await apiForm('POST', '/content/upload', form(), ctx.userToken)).status, 403);
+  const noKeys = await apiForm('POST', '/content/upload', form(), ctx.adminToken);
+  assert.equal(noKeys.status, 503);
+  assert.match(noKeys.body.message, /Cloudinary/i);
+  const noFile = await apiForm('POST', '/content/upload', new FormData(), ctx.adminToken);
+  assert.equal(noFile.status, 400);
+});
+
 test('Sub-categories: Winter Essentials sits under Winter Wear, with rules for parents', async () => {
   const cats = (await api('GET', '/categories')).body.data.categories;
   const winter = cats.find((c) => c.slug === 'winter-wear');

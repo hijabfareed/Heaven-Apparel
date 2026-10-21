@@ -8,11 +8,14 @@
 // ---------------------------------------------------------------------------
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { fetchCategories } from '../services/productService.js';
-import { navLinks as staticLinks, menuImages, menuExtras } from '../data/site.js';
+import { navLinks as staticLinks } from '../data/site.js';
+import { useContent } from './ContentContext.jsx';
 
 const CategoriesContext = createContext(null);
 
 export function CategoriesProvider({ children }) {
+  // menu thumbnails and quick links are editable in Admin > Site content
+  const menu = useContent('menu');
   // useState: the categories from the API
   const [categories, setCategories] = useState([]);
 
@@ -36,6 +39,7 @@ export function CategoriesProvider({ children }) {
   // quick links that are not categories; `image` is the menu thumbnail.
   const links = useMemo(() => {
     if (!categories.length) return staticLinks;
+    const menuImages = Object.fromEntries(menu.thumbnails.map((t) => [t.slug, t.image]));
     const toLink = (c, level) => ({
       label: c.name,
       to: `/category/${c.slug}`,
@@ -46,7 +50,7 @@ export function CategoriesProvider({ children }) {
     });
     // filter + map: the quick links that sit under one category
     const extrasFor = (slug, level) =>
-      menuExtras.filter((e) => e.under === slug).map((e) => ({ label: e.label, to: e.to, image: e.image, level, child: true, extra: true }));
+      menu.quickLinks.filter((e) => e.under === slug).map((e) => ({ label: e.label, to: e.to, image: e.image, level, child: true, extra: true }));
     const list = [];
     // filter + forEach: walk the top-level categories, then add the ones that belong to each
     categories
@@ -56,7 +60,7 @@ export function CategoriesProvider({ children }) {
         categories.filter((k) => k.parent?.slug === c.slug).forEach((k) => list.push(toLink(k, 1), ...extrasFor(k.slug, 2)));
       });
     return list;
-  }, [categories]);
+  }, [categories, menu]);
 
   const value = useMemo(() => ({ categories, links, reload }), [categories, links, reload]);
   return <CategoriesContext.Provider value={value}>{children}</CategoriesContext.Provider>;

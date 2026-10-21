@@ -10,6 +10,7 @@
 import { Link } from 'react-router-dom';
 import { useWishlist } from '../../context/WishlistContext.jsx';
 import { useCart } from '../../context/CartContext.jsx';
+import { useContent } from '../../context/ContentContext.jsx';
 import { formatPrice, discountPercent } from '../../utils/format.js';
 import { whatsappLink, isInquiryOnly } from '../../utils/whatsapp.js';
 import { SIZE_CHIP_CATEGORIES } from '../../data/constants.js';
@@ -17,6 +18,7 @@ import Badge from '../ui/Badge.jsx';
 import { HeartIcon, WhatsAppIcon } from '../ui/Icons.jsx';
 
 export default function ProductCard({ product }) {
+  const { whatsapp } = useContent('site'); // business WhatsApp number (Admin > Site content)
   const { has, toggle } = useWishlist();
   const { addItem } = useCart();
 
@@ -95,7 +97,7 @@ export default function ProductCard({ product }) {
         <div className="mt-auto pt-3">
           {inquiry ? (
             <a
-              href={whatsappLink(product)}
+              href={whatsappLink(product, whatsapp)}
               target="_blank"
               rel="noreferrer"
               className="inline-flex w-full items-center justify-center gap-2 border border-[#1F8A4C] px-3 py-2.5 text-[11px] font-medium uppercase tracking-widest text-[#1F8A4C] transition hover:bg-[#1F8A4C] hover:text-white"

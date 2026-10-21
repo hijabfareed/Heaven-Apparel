@@ -8,7 +8,7 @@
 // ---------------------------------------------------------------------------
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { brand } from '../../data/site.js';
+import { useContent } from '../../context/ContentContext.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useWishlist } from '../../context/WishlistContext.jsx';
 import { useCart } from '../../context/CartContext.jsx';
@@ -74,6 +74,7 @@ function AccountMenu({ user, isAdmin, onLogout }) {
 }
 
 export default function Header() {
+  const site = useContent('site'); // brand name: editable in Admin > Site content
   const { pathname } = useLocation();
   const isHome = pathname === '/';
 
@@ -124,9 +125,9 @@ export default function Header() {
           </div>
 
           {/* Centre: brand name in a Roman-capitals display face */}
-          <Link to="/" className="text-center" aria-label={`${brand.name} home`}>
+          <Link to="/" className="text-center" aria-label={`${site.brandName} home`}>
             <span className="block whitespace-nowrap font-logo text-[15px] font-medium uppercase tracking-[0.16em] sm:text-2xl sm:tracking-[0.2em] lg:text-[28px]">
-              Heaven Apparel
+              {site.brandName}
             </span>
           </Link>
 

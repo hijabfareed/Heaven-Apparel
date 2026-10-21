@@ -10,7 +10,7 @@
 import { useMemo, useState } from 'react';
 import { useParams, useSearchParams, Link } from 'react-router-dom';
 import { fetchProducts, fetchCategory } from '../services/productService.js';
-import { collectionBySlug } from '../data/collections.js';
+import { useCollections } from '../context/ContentContext.jsx';
 import { SORT_OPTIONS } from '../data/constants.js';
 import { productTypeLabels } from '../data/site.js';
 import useFetch from '../hooks/useFetch.js';
@@ -27,6 +27,7 @@ const toList = (v) => (v ? v.split(',').filter(Boolean) : []);
 
 export default function ProductListing({ mode }) {
   const { slug } = useParams();
+  const { bySlug: collectionBySlug } = useCollections(); // names and taglines are editable in Admin > Site content
   const [params, setParams] = useSearchParams();
   // useState: whether the mobile filter drawer is open
   const [drawerOpen, setDrawerOpen] = useState(false);

@@ -8,6 +8,7 @@
 // ---------------------------------------------------------------------------
 import { Link } from 'react-router-dom';
 import { fetchCategories } from '../../services/productService.js';
+import { useContent } from '../../context/ContentContext.jsx';
 import useFetch from '../../hooks/useFetch.js';
 import Container from '../ui/Container.jsx';
 import SectionHeading from '../ui/SectionHeading.jsx';
@@ -15,6 +16,7 @@ import { Skeleton } from '../ui/Skeleton.jsx';
 import Reveal from '../product/Reveal.jsx';
 
 export default function CategoryGrid() {
+  const heading = useContent('categories'); // editable in Admin > Site content
   const { data: categories, loading } = useFetch(fetchCategories, []);
   // filter: keep the top-level categories, except "sale" (sub-categories have a parent)
   const tiles = (categories || []).filter((c) => c.slug !== 'sale' && !c.parent);
@@ -22,7 +24,7 @@ export default function CategoryGrid() {
   return (
     <Reveal className="bg-sand-dots py-16 sm:py-24">
       <Container>
-        <SectionHeading eyebrow="Explore" title="Shop by Category" subtitle="From everyday lawn to wedding couture, find your occasion." />
+        <SectionHeading eyebrow={heading.eyebrow} title={heading.title} subtitle={heading.subtitle} />
         <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-8 lg:grid-cols-3">
           {loading
             ? Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="arch aspect-[3/4]" />)

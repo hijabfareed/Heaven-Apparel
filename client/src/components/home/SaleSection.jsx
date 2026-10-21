@@ -9,6 +9,7 @@ import { Link } from 'react-router-dom';
 import { fetchProducts } from '../../services/productService.js';
 import useFetch from '../../hooks/useFetch.js';
 import { discountPercent } from '../../utils/format.js';
+import { useContent } from '../../context/ContentContext.jsx';
 import Container from '../ui/Container.jsx';
 import ProductSlider from '../product/ProductSlider.jsx';
 import Reveal from '../product/Reveal.jsx';
@@ -17,6 +18,7 @@ import Reveal from '../product/Reveal.jsx';
 const SALE_SLIDE = 'flex w-[62%] shrink-0 sm:w-[36%] lg:w-[31.8%]';
 
 export default function SaleSection() {
+  const sale = useContent('sale'); // the words are editable in Admin > Site content
   const { data, loading, error } = useFetch(() => fetchProducts({ onSale: true, limit: 8 }), []);
   const products = data?.products;
 
@@ -37,17 +39,17 @@ export default function SaleSection() {
             {/* thin inner gold frame that follows the arch */}
             <span className="arch pointer-events-none absolute inset-3 border border-gold-400/50" />
 
-            <p className="font-script text-4xl leading-none text-gold-400 sm:text-5xl">Limited time</p>
-            <h2 className="mt-3 font-hero text-6xl uppercase leading-none tracking-[0.08em] sm:text-7xl">Sale</h2>
+            <p className="font-script text-4xl leading-none text-gold-400 sm:text-5xl">{sale.script}</p>
+            <h2 className="mt-3 font-hero text-6xl uppercase leading-none tracking-[0.08em] sm:text-7xl">{sale.title}</h2>
             <span className="gold-rule" />
             {maxOff > 0 && (
               <p className="mt-5 font-logo text-sm uppercase tracking-[0.3em] text-gold-400">Up to {maxOff}% off</p>
             )}
             <p className="mt-3 max-w-[220px] text-sm leading-relaxed text-ivory/85">
-              Selected favourites at special prices, while stock lasts.
+              {sale.text}
             </p>
             <span className="mt-7 inline-block border border-ivory px-7 py-3 text-xs font-medium uppercase tracking-[0.25em] transition-colors group-hover:bg-ivory group-hover:text-maroon">
-              Shop the Sale
+              {sale.buttonLabel}
             </span>
           </Link>
 
@@ -58,7 +60,7 @@ export default function SaleSection() {
               loading={loading}
               error={error}
               slideClass={SALE_SLIDE}
-              emptyText="New offers coming soon."
+              emptyText={sale.emptyText}
             />
           </div>
         </div>

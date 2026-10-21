@@ -8,7 +8,7 @@
 // ---------------------------------------------------------------------------
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { announcement } from '../../data/site.js';
+import { useContent } from '../../context/ContentContext.jsx';
 import { CloseIcon } from '../ui/Icons.jsx';
 
 const SEEN_KEY = 'ha_promo_seen';
@@ -23,15 +23,17 @@ const alreadySeen = () => {
 };
 
 export default function PromoPopup() {
+  // the words (and an on/off switch) are editable in Admin > Site content
+  const announcement = useContent('popup');
   // useState: whether the pop-up is visible
   const [open, setOpen] = useState(false);
 
   // useEffect: show it once after a short delay (unless already seen this session)
   useEffect(() => {
-    if (alreadySeen()) return undefined;
+    if (!announcement.enabled || alreadySeen()) return undefined;
     const timer = setTimeout(() => setOpen(true), 1200);
     return () => clearTimeout(timer);
-  }, []);
+  }, [announcement.enabled]);
 
   const close = () => {
     setOpen(false);
@@ -50,7 +52,7 @@ export default function PromoPopup() {
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
 
-  if (!open) return null;
+  if (!open || !announcement.enabled) return null;
 
   return (
     <div className="fixed inset-0 z-[80] flex items-center justify-center px-4">

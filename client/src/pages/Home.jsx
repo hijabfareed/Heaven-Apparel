@@ -6,6 +6,7 @@
 // rhythm: hero, trust strip, new arrivals, categories, sale, promo banner,
 // featured, best sellers, Instagram, newsletter.
 // ---------------------------------------------------------------------------
+import { useContent } from '../context/ContentContext.jsx';
 import HeroBanner from '../components/home/HeroBanner.jsx';
 import FeaturesStrip from '../components/home/FeaturesStrip.jsx';
 import NewArrivalsTabs from '../components/home/NewArrivalsTabs.jsx';
@@ -17,6 +18,9 @@ import InstagramSection from '../components/home/InstagramSection.jsx';
 import NewsletterSection from '../components/home/NewsletterSection.jsx';
 
 export default function Home() {
+  // the section headings are editable in Admin > Site content
+  const spotted = useContent('spotted');
+  const bestSellers = useContent('bestSellers');
   return (
     <>
       <HeroBanner />
@@ -26,13 +30,13 @@ export default function Home() {
       <SaleSection />
       <PromoBanner />
       <ProductSection
-        eyebrow="Customer favourites"
-        title="Spotted"
-        subtitle="Pieces our customers love to wear"
+        eyebrow={spotted.eyebrow}
+        title={spotted.title}
+        subtitle={spotted.subtitle}
         query={{ featured: true }}
-        linkTo="/category/new-arrivals"
+        linkTo={spotted.linkTo}
       />
-      <ProductSection eyebrow="Most loved" title="Best Sellers" query={{ bestSeller: true }} className="bg-sand-dots" />
+      <ProductSection eyebrow={bestSellers.eyebrow} title={bestSellers.title} query={{ bestSeller: true }} className="bg-sand-dots" />
       <InstagramSection />
       <NewsletterSection />
     </>

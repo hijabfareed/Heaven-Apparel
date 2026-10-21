@@ -7,10 +7,12 @@
 // backend endpoint).
 // ---------------------------------------------------------------------------
 import { useState } from 'react';
+import { useContent } from '../../context/ContentContext.jsx';
 import Container from '../ui/Container.jsx';
 import Reveal from '../product/Reveal.jsx';
 
 export default function NewsletterSection() {
+  const news = useContent('newsletter'); // words and photo are editable in Admin > Site content
   const [email, setEmail] = useState('');
   const [state, setState] = useState('idle'); // idle | done | error
 
@@ -30,39 +32,39 @@ export default function NewsletterSection() {
           <div className="relative grid items-center lg:grid-cols-[1.25fr_0.75fr]">
             {/* ---------- Text + form ---------- */}
             <div className="px-7 py-12 text-center sm:px-14 sm:py-16 lg:text-left">
-              <p className="font-script text-4xl leading-none text-gold-400 sm:text-5xl">Stay in touch</p>
-              <h2 className="mt-2 text-3xl uppercase tracking-luxe sm:text-4xl">Join the Heaven Circle</h2>
+              <p className="font-script text-4xl leading-none text-gold-400 sm:text-5xl">{news.script}</p>
+              <h2 className="mt-2 text-3xl uppercase tracking-luxe sm:text-4xl">{news.title}</h2>
               <span className="gold-rule lg:!ml-0" />
               <p className="mx-auto mt-5 max-w-md text-sm leading-relaxed text-ivory/85 sm:text-base lg:mx-0">
-                Be the first to hear about new collections, private sales and styling notes.
+                {news.text}
               </p>
 
               {state === 'done' ? (
-                <p className="mt-7 text-lg text-gold-400">Thank you. You are on the list.</p>
+                <p className="mt-7 text-lg text-gold-400">{news.thanks}</p>
               ) : (
                 <form onSubmit={onSubmit} noValidate className="mx-auto mt-7 flex max-w-md flex-col gap-3 sm:flex-row lg:mx-0">
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Your email address"
+                    placeholder={news.placeholder}
                     aria-label="Email address"
                     className="min-w-0 flex-1 rounded-full border border-gold/60 bg-ivory px-6 py-3.5 text-sm text-ink focus:border-gold-400 focus:outline-none"
                   />
                   <button className="rounded-full bg-gold px-8 py-3.5 text-xs font-medium uppercase tracking-widest text-white transition-colors hover:bg-gold-600">
-                    Subscribe
+                    {news.buttonLabel}
                   </button>
                 </form>
               )}
               {state === 'error' && <p className="mt-3 text-xs text-gold-400">Please enter a valid email address.</p>}
-              <p className="mt-4 text-[11px] text-ivory/60">No spam. Unsubscribe at any time.</p>
+              <p className="mt-4 text-[11px] text-ivory/60">{news.note}</p>
             </div>
 
             {/* ---------- Arch photo (large screens) ---------- */}
             <div className="relative hidden self-end lg:block">
               <div className="arch mx-auto mt-10 h-[340px] w-[260px] overflow-hidden ring-2 ring-gold/70">
                 <img
-                  src="/assets/banners/newsletter.jpg"
+                  src={news.image}
                   alt=""
                   loading="lazy"
                   className="h-full w-full object-cover"

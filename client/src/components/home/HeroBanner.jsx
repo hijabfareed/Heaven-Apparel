@@ -8,7 +8,7 @@
 // ---------------------------------------------------------------------------
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { heroSlides } from '../../data/heroSlides.js';
+import { useContent } from '../../context/ContentContext.jsx';
 import { ChevronLeft, ChevronRight } from '../ui/Icons.jsx';
 
 const INTERVAL = 5500;
@@ -27,10 +27,13 @@ const SIDE_SHADE = {
 };
 
 export default function HeroBanner() {
+  // the slides (photos and words) are editable in Admin > Site content
+  const { slides, buttonLabel } = useContent('hero');
   // useState: index of the visible slide and whether the pointer is hovering
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const count = heroSlides.length;
+  const count = slides.length;
+  const current = count ? index % count : 0; // stays valid if an admin removes slides
 
   // useCallback: stable "go to slide n" helper (wraps around at both ends)
   const go = useCallback((n) => setIndex((n + count) % count), [count]);
@@ -43,6 +46,8 @@ export default function HeroBanner() {
     return () => clearTimeout(timer);
   }, [paused, index, count]);
 
+  if (!count) return null;
+
   return (
     <section
       className="relative h-[100svh] min-h-[560px] w-full overflow-hidden bg-black"
@@ -51,12 +56,12 @@ export default function HeroBanner() {
       aria-roledescription="carousel"
       aria-label="Featured collections"
     >
-      {/* heroSlides.map: all slides are stacked; only the active one is visible */}
-      {heroSlides.map((s, i) => {
-        const active = i === index;
+      {/* slides.map: all slides are stacked; only the active one is visible */}
+      {slides.map((s, i) => {
+        const active = i === current;
         return (
           <div
-            key={s.id}
+            key={s.id || i}
             className={`absolute inset-0 transition-opacity duration-[1200ms] ${active ? 'z-10 opacity-100' : 'pointer-events-none z-0 opacity-0'}`}
             aria-hidden={!active}
           >
@@ -69,10 +74,10 @@ export default function HeroBanner() {
             />
             {/* Shading: bottom (phones + readability) and the text side (desktop) */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/5 to-black/30" />
-            <div className={`absolute inset-0 ${SIDE_SHADE[s.align]}`} />
+            <div className={`absolute inset-0 ${SIDE_SHADE[s.align] || SIDE_SHADE.left}`} />
 
             {/* key={index} restarts the entrance animation each time the slide appears */}
-            <div className={`absolute inset-0 flex px-[7vw] pb-24 pt-28 ${ALIGN[s.align]}`}>
+            <div className={`absolute inset-0 flex px-[7vw] pb-24 pt-28 ${ALIGN[s.align] || ALIGN.left}`}>
               {active && (
                 <div key={index} className="max-w-xl animate-fade-up text-white">
                   <p className="whitespace-nowrap font-script text-6xl leading-[0.9] drop-shadow-lg sm:text-7xl lg:text-8xl">{s.script}</p>
@@ -86,7 +91,7 @@ export default function HeroBanner() {
                     tabIndex={active ? 0 : -1}
                     className="mt-3 block whitespace-nowrap font-hero text-5xl uppercase leading-none tracking-[0.03em] transition-colors hover:text-gold-400 sm:mt-4 sm:text-6xl lg:text-7xl"
                   >
-                    Shop Now
+                    {buttonLabel}
                   </Link>
                 </div>
               )}
@@ -113,13 +118,13 @@ export default function HeroBanner() {
 
       {/* Dots */}
       <div className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 gap-2">
-        {heroSlides.map((s, i) => (
+        {slides.map((s, i) => (
           <button
-            key={s.id}
+            key={s.id || i}
             onClick={() => go(i)}
             aria-label={`Show slide ${i + 1}`}
-            aria-current={i === index}
-            className={`h-1.5 rounded-full transition-all ${i === index ? 'w-9 bg-white' : 'w-3 bg-white/50 hover:bg-white/80'}`}
+            aria-current={i === current}
+            className={`h-1.5 rounded-full transition-all ${i === current ? 'w-9 bg-white' : 'w-3 bg-white/50 hover:bg-white/80'}`}
           />
         ))}
       </div>

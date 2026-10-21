@@ -16,7 +16,7 @@ import { createProduct, updateProduct } from '../../services/adminProductService
 import { fetchCategories, fetchProduct } from '../../services/productService.js';
 import useFetch from '../../hooks/useFetch.js';
 import { ALL_SIZES, COLOR_HEX } from '../../data/constants.js';
-import { collections } from '../../data/collections.js';
+import { useCollections } from '../../context/ContentContext.jsx';
 import { errorMessage } from '../../utils/format.js';
 import Input from '../../components/ui/Input.jsx';
 import Button from '../../components/ui/Button.jsx';
@@ -41,6 +41,7 @@ const Label = ({ children }) => (
 );
 
 export default function ProductForm() {
+  const { list: collections } = useCollections(); // collection names come from Admin > Site content
   const { id } = useParams(); // undefined on /new
   const isEdit = Boolean(id);
   const navigate = useNavigate();

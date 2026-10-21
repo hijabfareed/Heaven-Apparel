@@ -12,6 +12,7 @@ const links = [
   { to: '/admin/products', label: 'Products' },
   { to: '/admin/orders', label: 'Orders' },
   { to: '/admin/categories', label: 'Categories' },
+  { to: '/admin/content', label: 'Site content' },
 ];
 
 export default function AdminLayout() {

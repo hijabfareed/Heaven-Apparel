@@ -7,7 +7,7 @@
 // (public/assets/instagram) are stand-ins used nowhere else on the site; a live
 // feed would need the Instagram API.
 // ---------------------------------------------------------------------------
-import { instagramHandle, instagramTiles, socialLinks } from '../../data/site.js';
+import { useContent } from '../../context/ContentContext.jsx';
 import Container from '../ui/Container.jsx';
 import { InstagramIcon } from '../ui/Icons.jsx';
 import Reveal from '../product/Reveal.jsx';
@@ -20,9 +20,11 @@ const COLUMN_SHAPES = [
 ];
 
 export default function InstagramSection() {
-  const profile = socialLinks.find((s) => s.label === 'Instagram')?.href;
+  // words and photos are editable in Admin > Site content; the handle and link are part of the brand details there
+  const insta = useContent('instagram');
+  const { instagramUrl: profile, instagramHandle } = useContent('site');
   // Split the flat photo list into columns of two: [[0,1],[2,3],[4,5]]
-  const columns = [0, 1, 2].map((c) => instagramTiles.slice(c * 2, c * 2 + 2));
+  const columns = [0, 1, 2].map((c) => insta.photos.slice(c * 2, c * 2 + 2));
 
   return (
     <Reveal className="relative overflow-hidden py-16 sm:py-24">
@@ -33,8 +35,8 @@ export default function InstagramSection() {
         <div className="grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           {/* ---------- Text side ---------- */}
           <div className="relative text-center lg:text-left">
-            <p className="font-script text-3xl leading-none text-gold sm:text-4xl">Join the family</p>
-            <h2 className="mt-2 text-3xl font-medium uppercase tracking-luxe text-maroon sm:text-4xl">Follow Us</h2>
+            <p className="font-script text-3xl leading-none text-gold sm:text-4xl">{insta.eyebrow}</p>
+            <h2 className="mt-2 text-3xl font-medium uppercase tracking-luxe text-maroon sm:text-4xl">{insta.title}</h2>
             <span className="gold-rule lg:!ml-0" />
 
             <a
@@ -50,7 +52,7 @@ export default function InstagramSection() {
             </a>
 
             <p className="mx-auto mt-5 max-w-sm text-sm leading-relaxed text-ink-soft sm:text-base lg:mx-0">
-              New arrivals, styling ideas and a peek behind the scenes. Tag us in your Heaven Apparel looks to be featured.
+              {insta.text}
             </p>
 
             <a
@@ -59,7 +61,7 @@ export default function InstagramSection() {
               rel="noreferrer"
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-maroon px-9 py-3.5 text-xs font-medium uppercase tracking-[0.22em] text-ivory shadow-soft transition-colors hover:bg-maroon-600"
             >
-              Follow on Instagram
+              {insta.buttonLabel}
             </a>
           </div>
 
@@ -88,9 +90,9 @@ export default function InstagramSection() {
                       <div className={`relative overflow-hidden bg-ivory-100 ${COLUMN_SHAPES[c][r]}`}>
                         <img
                           src={tile.src}
-                          alt={tile.alt}
+                          alt={tile.alt || ''}
                           loading="lazy"
-                          style={{ objectPosition: tile.position }}
+                          style={{ objectPosition: tile.position || '50% 30%' }}
                           className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                         />
                         {/* small Instagram badge, always visible (also on touch screens) */}
