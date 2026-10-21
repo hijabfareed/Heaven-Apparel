@@ -11,7 +11,7 @@ export const collections = [
     tagline: 'Warm khaddar, wool and velvet in full-sleeve silhouettes',
     image: '/assets/hero/festive-luxury.jpg',
     imagePosition: '58% 30%',
-    cardImage: '/assets/products/shawl-rust-wool.jpg',
+    cardImage: '/assets/products/shawl-rust-printed.jpg',
   },
   {
     slug: 'spring-bloom-26',

@@ -26,8 +26,6 @@ products/formal-lilac-embroidered.jpg photo-1705920824583-0e783235394d Muneeb Ma
 products/formal-grey-embroidered.jpg photo-1736849559257-a3d038f8ecb8 SKG Photography
 products/formal-teal-embroidered.jpg photo-1747847470997-73ae2cd1cfaa Naeem Ad
 products/shawl-dpink-wool.jpg photo-1641059363072-de3ace5f3928 Aydin sefidi
-products/shawl-brown-wool.jpg photo-1681720381881-19c355d5f4d4 Omid Ajorlo
-products/shawl-rust-wool.jpg photo-1546427433-3dcdbf417000 Eugene Zhyvchik
 products/shawl-beige-embroidered.jpg photo-1773439877634-e6ef9f571c12 Muneeb Malhotra
 products/shawl-navy-embroidered.jpg photo-1550045178-5df4d0ae22d0 Gemilang Sinuyudhan
 products/shawl-white-lawn.jpg photo-1579298158786-c208ccea6446 Apostolos Vamvouras
@@ -44,3 +42,5 @@ instagram/green-anarkali.jpg photo-1743229995546-2922b49e7d1e Naseebo
 instagram/navy-maroon-gowns.jpg photo-1756483509254-3cc48a5a15b2 iKshana Productions
 instagram/black-gold-floral.jpg photo-1609748106547-a7059fbf2a1b Bulbul Ahmed
 instagram/pale-blue-dress.jpg photo-1616583936499-d4116e7e2e76 Ardy Arjun
+products/shawl-taupe-embroidered.jpg pexels-18898085 Muneeb Malhotra (Pexels)
+products/shawl-rust-printed.jpg pexels-19281313 Muneeb Malhotra (Pexels)

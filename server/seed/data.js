@@ -19,7 +19,7 @@ export const categories = [
   { name: 'Casual Pret', slug: 'casual-pret', order: 3, filter: 'none', image: `${P}pret-pink-solid.jpg`, description: 'Stitched everyday dresses that are ready to wear.' },
   { name: 'Luxury Pret', slug: 'luxury-pret', order: 4, filter: 'none', image: `${P}pret-maroon-embroidered.jpg`, description: 'Hand-finished ready-to-wear for dinners and festive days.' },
   { name: 'Formals', slug: 'formals', order: 5, filter: 'none', image: `${P}formal-gold-embroidered.jpg`, description: 'Heavily embellished wedding and occasion couture.' },
-  { name: 'Winter Wear', slug: 'winter-wear', order: 6, filter: 'none', image: `${P}shawl-rust-wool.jpg`, description: 'Warm, fully covered and modest pieces for the cold months.' },
+  { name: 'Winter Wear', slug: 'winter-wear', order: 6, filter: 'none', image: `${P}shawl-rust-printed.jpg`, description: 'Warm, fully covered and modest pieces for the cold months.' },
   { name: 'Sale', slug: 'sale', order: 7, filter: 'sale', image: `${P}unstitched-rust-printed.jpg`, description: 'Selected favourites at special prices.' },
 ];
 
@@ -161,15 +161,15 @@ export const products = [
   // ---------------- WINTER WEAR (full coverage, modest pieces only) ----------------
   {
     name: 'Taupe Shawl', fabric: 'Wool Blend', category: 'winter-wear', collectionSlug: 'winter-warmth-26', price: 9500,
-    images: gallery('shawl-brown-wool.jpg', 'taupe-shawl'),
-    sizes: ['Free Size'], colors: ['Grey'], stock: 30, isBestSeller: true,
-    text: 'A generous open-weave wool blend shawl in warm taupe. Wrap it over the head and shoulders for full, warm coverage.',
+    images: gallery('shawl-taupe-embroidered.jpg', 'taupe-shawl'),
+    sizes: ['Free Size'], colors: ['Beige'], stock: 30, isBestSeller: true,
+    text: 'A generous wool blend shawl in warm taupe with a fine embroidered border. Wrap it over the head and shoulders for full, warm coverage.',
   },
   {
-    name: 'Plaid Poncho', fabric: 'Wool Blend', category: 'winter-wear', collectionSlug: 'winter-warmth-26', price: 14500,
-    images: gallery('shawl-rust-wool.jpg', 'plaid-poncho'),
-    sizes: ['S/M', 'L/XL'], colors: ['Red', 'Black'], stock: 14, isFeatured: true,
-    text: 'A full-length wool blend poncho in a bold red and black plaid. It falls below the hip and covers the arms completely.',
+    name: 'Rust Wool Shawl', fabric: 'Wool Blend', category: 'winter-wear', collectionSlug: 'winter-warmth-26', price: 14500,
+    images: gallery('shawl-rust-printed.jpg', 'rust-wool-shawl'),
+    sizes: ['Free Size'], colors: ['Rust'], stock: 14, isFeatured: true,
+    text: 'A full-size printed wool blend shawl in rich rust with a tonal border and a finished edge. It drapes over the head and shoulders for full, warm coverage.',
   },
   {
     name: 'Ash Khaddar', fabric: 'Khaddar', category: 'winter-wear', collectionSlug: 'winter-warmth-26', price: 12500,

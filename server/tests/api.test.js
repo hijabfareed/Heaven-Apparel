@@ -439,7 +439,7 @@ test('Day 18: admin creates a product from a multipart form with category and im
     name: 'Admin Test Shawl', fabric: 'Wool Blend', description: 'Created by the admin product form test.',
     category: winter._id, collectionSlug: 'winter-warmth-26', price: '9900', oldPrice: '', stock: '12',
     sizes: 'Free Size', colors: 'Grey,Black', isFeatured: 'true', isNewArrival: 'false', isBestSeller: 'false',
-    existingImages: '/assets/products/shawl-brown-wool.jpg,/assets/products/gallery/taupe-shawl-2.jpg',
+    existingImages: '/assets/products/shawl-taupe-embroidered.jpg,/assets/products/gallery/taupe-shawl-2.jpg',
   });
   const { status, body } = await apiForm('POST', '/products', form, ctx.adminToken);
   assert.equal(status, 201);
@@ -466,7 +466,7 @@ test('Day 18: admin edits a product: new category, sale price and removing an im
   const sale = cats.find((c) => c.slug === 'sale');
   const form = productForm({
     price: '7500', oldPrice: '9900', stock: '0', category: sale._id,
-    existingImages: '/assets/products/shawl-brown-wool.jpg', // dropped the second image
+    existingImages: '/assets/products/shawl-taupe-embroidered.jpg', // dropped the second image
   });
   const { status, body } = await apiForm('PUT', `/products/${ctx.adminProductId}`, form, ctx.adminToken);
   assert.equal(status, 200);
