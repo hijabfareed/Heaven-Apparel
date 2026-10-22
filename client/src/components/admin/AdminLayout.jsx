@@ -43,7 +43,7 @@ export default function AdminLayout() {
               to={l.to}
               end={l.end}
               className={({ isActive }) =>
-                `block shrink-0 px-4 py-2.5 text-xs uppercase tracking-widest transition-colors ${
+                `block shrink-0 px-4 py-2.5 text-xs font-semibold uppercase tracking-widest transition-colors ${
                   isActive ? 'bg-ivory text-maroon' : 'text-ivory/80 hover:bg-maroon-600'
                 }`
               }
@@ -54,8 +54,8 @@ export default function AdminLayout() {
         </nav>
 
         <div className="hidden border-t border-ivory/15 p-5 text-xs md:absolute md:bottom-0 md:block md:w-60">
-          <p className="truncate text-ivory/80">{user?.name}</p>
-          <div className="mt-3 flex gap-4 uppercase tracking-widest">
+          <p className="truncate font-semibold text-ivory/80">{user?.name}</p>
+          <div className="mt-3 flex gap-4 font-semibold uppercase tracking-widest">
             <Link to="/" className="text-gold-400 hover:text-white">View store</Link>
             <button onClick={logout} className="hover:text-white">Logout</button>
           </div>
