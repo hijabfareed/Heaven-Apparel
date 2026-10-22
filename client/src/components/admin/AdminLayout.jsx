@@ -31,7 +31,7 @@ export default function AdminLayout() {
         <div className="flex items-center justify-between px-5 py-4 md:block md:py-8">
           <Link to="/admin" className="block">
             <span className="block whitespace-nowrap font-logo text-[15px] font-medium uppercase tracking-[0.16em]">Heaven Apparel</span>
-            <span className="mt-1 block text-[10px] uppercase tracking-[0.4em] text-gold-400">Admin</span>
+            <span className="mt-1 block text-[10px] uppercase tracking-[0.3em] text-gold-400">Admin Dashboard</span>
           </Link>
         </div>
 
@@ -43,7 +43,7 @@ export default function AdminLayout() {
               to={l.to}
               end={l.end}
               className={({ isActive }) =>
-                `block shrink-0 px-4 py-2.5 text-xs font-semibold uppercase tracking-widest transition-colors ${
+                `block shrink-0 px-4 py-3 text-sm font-semibold uppercase tracking-widest transition-colors ${
                   isActive ? 'bg-ivory text-maroon' : 'text-ivory/80 hover:bg-maroon-600'
                 }`
               }
