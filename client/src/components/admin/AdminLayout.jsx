@@ -62,7 +62,7 @@ export default function AdminLayout() {
         </div>
       </aside>
 
-      <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-10">
+      <main className="admin-area min-w-0 flex-1 p-4 sm:p-6 lg:p-10">
         {/* Mobile-only account bar (sidebar footer is hidden on small screens) */}
         <div className="mb-4 flex items-center justify-between text-xs uppercase tracking-widest md:hidden">
           <Link to="/" className="text-maroon">View store</Link>
