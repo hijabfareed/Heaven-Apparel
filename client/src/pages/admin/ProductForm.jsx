@@ -4,7 +4,7 @@
 //   - basic info (name, fabric, description)
 //   - pricing + stock (old price turns the item into a sale item)
 //   - category and seasonal collection assignment
-//   - sizes and colours (toggle chips)
+//   - sizes (toggle chips). Colours are not edited here: a product keeps the colours it has
 //   - tags (featured / new arrival / best seller)
 //   - images: upload files (sent to Cloudinary by the server), add an image
 //     link, remove images, the first image is the main one
@@ -15,7 +15,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { createProduct, updateProduct } from '../../services/adminProductService.js';
 import { fetchCategories, fetchProduct } from '../../services/productService.js';
 import useFetch from '../../hooks/useFetch.js';
-import { ALL_SIZES, COLOR_HEX } from '../../data/constants.js';
+import { ALL_SIZES } from '../../data/constants.js';
 import { useCollections } from '../../context/ContentContext.jsx';
 import { errorMessage } from '../../utils/format.js';
 import Input from '../../components/ui/Input.jsx';
@@ -30,7 +30,7 @@ const MAX_IMAGES = 6;
 const EMPTY = {
   name: '', fabric: '', description: '', category: '', collectionSlug: '',
   price: '', oldPrice: '', stock: '10',
-  sizes: [], colors: [], isFeatured: false, isNewArrival: false, isBestSeller: false,
+  sizes: [], isFeatured: false, isNewArrival: false, isBestSeller: false,
 };
 
 const fieldClass = (error) =>
@@ -69,7 +69,7 @@ export default function ProductForm() {
       name: p.name, fabric: p.fabric, description: p.description,
       category: p.category?._id || '', collectionSlug: p.collectionSlug || '',
       price: String(p.price), oldPrice: p.oldPrice ? String(p.oldPrice) : '', stock: String(p.stock),
-      sizes: p.sizes || [], colors: p.colors || [],
+      sizes: p.sizes || [],
       isFeatured: p.isFeatured, isNewArrival: p.isNewArrival, isBestSeller: p.isBestSeller,
     });
     setKept(p.images || []);
@@ -164,7 +164,6 @@ export default function ProductForm() {
       data.append(k, String(form[k]).trim())
     );
     data.append('sizes', form.sizes.join(','));
-    data.append('colors', form.colors.join(','));
     ['isFeatured', 'isNewArrival', 'isBestSeller'].forEach((k) => data.append(k, String(form[k])));
     data.append('existingImages', kept.join(','));
     files.forEach((f) => data.append('images', f.file));
@@ -248,7 +247,7 @@ export default function ProductForm() {
           </Card>
 
           <Card className="space-y-6">
-            <h2 className="text-sm uppercase tracking-luxe">Sizes and colours</h2>
+            <h2 className="text-sm uppercase tracking-luxe">Sizes</h2>
             <div>
               <Label>Sizes (leave empty for unstitched fabric)</Label>
               <div className="flex flex-wrap gap-2">
@@ -265,22 +264,6 @@ export default function ProductForm() {
                   );
                 })}
               </div>
-            </div>
-            <div>
-              <Label>Colours</Label>
-              <div className="flex flex-wrap gap-2.5">
-                {Object.entries(COLOR_HEX).map(([name, hex]) => {
-                  const on = form.colors.includes(name);
-                  return (
-                    <button
-                      type="button" key={name} title={name} aria-label={name} aria-pressed={on} onClick={() => toggleIn('colors', name)}
-                      className={`h-9 w-9 rounded-full border-2 transition ${on ? 'border-gold ring-2 ring-gold/40' : 'border-ivory-200'}`}
-                      style={{ backgroundColor: hex }}
-                    />
-                  );
-                })}
-              </div>
-              {form.colors.length > 0 && <p className="mt-2 text-xs text-ink-soft">Selected: {form.colors.join(', ')}</p>}
             </div>
           </Card>
         </div>
