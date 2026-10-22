@@ -115,3 +115,8 @@
 .admin-area svg.w-6 { width: 2.1rem; }
 .admin-area svg.h-8 { height: 2.6rem; }
 .admin-area svg.w-8 { width: 2.6rem; }
+
+/* Descriptions and paragraphs stay normal weight in the admin area. Only headings, labels,
+   buttons and lines that are explicitly marked bold/semibold/medium keep their weight. */
+.admin-area p:not(.font-bold):not(.font-semibold):not(.font-medium) { font-weight: 400; }
+.admin-area textarea { font-weight: 400 !important; }
