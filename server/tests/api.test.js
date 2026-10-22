@@ -218,6 +218,17 @@ test('Day 7: the type filter returns only that kind of item (menu quick links)',
   assert.equal(none.body.data.products.length, 0);
 });
 
+test('Prices: bridal (Formals and Wedding Formals) is 50k or more; every other product is 5k to 30k', async () => {
+  const all = (await api('GET', '/products?limit=100')).body.data.products;
+  const bridal = (p) => p.category.slug === 'formals' || p.collectionSlug === 'wedding-formals-26';
+  const outside = all.filter((p) => !bridal(p) && (p.price < 5000 || p.price > 30000)).map((p) => p.name);
+  assert.deepEqual(outside, []);
+  const oldOutside = all.filter((p) => !bridal(p) && p.oldPrice && (p.oldPrice < 5000 || p.oldPrice > 30000)).map((p) => p.name);
+  assert.deepEqual(oldOutside, []);
+  const bridalBelow = all.filter((p) => bridal(p) && p.price < 50000).map((p) => p.name);
+  assert.deepEqual(bridalBelow, []);
+});
+
 test('Day 7: smart categories include flagged products (sale, new arrivals)', async () => {
   const sale = await api('GET', '/products?category=sale&limit=48');
   assert.ok(sale.body.data.products.every((p) => p.oldPrice > p.price));
@@ -243,7 +254,8 @@ test('Day 7: get product by slug and by id; 404 for unknown', async () => {
 
 test('Day 7: formals over Rs. 90,000 are flagged inquiry-only', async () => {
   const { body } = await api('GET', '/products?category=formals');
-  assert.ok(body.data.products.every((p) => p.isInquiryOnly === true));
+  assert.ok(body.data.products.some((p) => p.isInquiryOnly));
+  assert.ok(body.data.products.every((p) => p.isInquiryOnly === p.price > 90000));
   const luxury = await api('GET', '/products?category=luxury-pret');
   assert.ok(luxury.body.data.products.every((p) => p.isInquiryOnly === false));
 });

@@ -116,31 +116,25 @@ export const products = [
 
   // ---------------- LUXURY PRET ----------------
   {
-    name: 'Jade Organza', fabric: 'Organza', category: 'luxury-pret', collectionSlug: 'wedding-formals-26', price: 68000,
+    name: 'Jade Organza', fabric: 'Organza', category: 'luxury-pret', collectionSlug: 'spring-bloom-26', price: 28500,
     images: photos('pret-jade-organza.jpg'),
     sizes: STITCHED, colors: ['Teal', 'Green'], stock: 8, isFeatured: true,
     text: 'A jade-green organza gown with tonal embroidery and a flowing dupatta, hand-finished and fully lined.',
   },
   {
-    name: 'Saffron Jacquard', fabric: 'Self Jacquard', category: 'luxury-pret', collectionSlug: 'wedding-formals-26', price: 48500,
+    name: 'Saffron Jacquard', fabric: 'Self Jacquard', category: 'luxury-pret', collectionSlug: 'spring-bloom-26', price: 29500,
     images: photos('pret-mustard-embroidered.jpg'),
     sizes: STITCHED, colors: ['Mustard'], stock: 10, isNewArrival: true,
     text: 'Saffron-yellow self jacquard with fine zari detail, finished with a striped dupatta.',
   },
   {
-    name: 'Scarlet Chiffon', fabric: 'Chiffon', category: 'luxury-pret', collectionSlug: 'wedding-formals-26', price: 78000,
+    name: 'Scarlet Chiffon', fabric: 'Chiffon', category: 'luxury-pret', collectionSlug: 'spring-bloom-26', price: 29000,
     images: photos('pret-red-embroidered.jpg'),
     sizes: STITCHED, colors: ['Red'], stock: 6, isFeatured: true,
     text: 'Embroidered chiffon in scarlet red with cutwork detail on a fully lined shirt, with a matching dupatta.',
   },
-  {
-    name: 'Dove Organza', fabric: 'Organza', category: 'luxury-pret', collectionSlug: 'wedding-formals-26', price: 55000,
-    images: photos('formal-grey-embroidered.jpg'),
-    sizes: STITCHED, colors: ['Grey'], stock: 7,
-    text: 'Dove-grey organza with silver threadwork and delicate scalloped borders for evening occasions.',
-  },
 
-  // ---------------- FORMALS (inquiry on WhatsApp, above Rs. 90,000) ----------------
+  // ---------------- FORMALS (the bridal pieces; inquiry on WhatsApp above Rs. 90,000) ----------------
   {
     name: 'Crimson Silk', fabric: 'Pure Raw Silk', category: 'formals', collectionSlug: 'wedding-formals-26', price: 125000,
     images: photos('formal-dpink-embroidered.jpg'),
@@ -164,6 +158,12 @@ export const products = [
     images: photos('formal-teal-embroidered.jpg'),
     sizes: STITCHED, colors: ['Teal', 'Blue'], stock: 2, isFeatured: true,
     text: 'Our signature bridal couture: peacock-blue raw silk with a heavily embroidered dupatta, hand-finished over 400 hours.',
+  },
+  {
+    name: 'Dove Organza', fabric: 'Organza', category: 'formals', collectionSlug: 'wedding-formals-26', price: 55000,
+    images: photos('formal-grey-embroidered.jpg'),
+    sizes: STITCHED, colors: ['Grey'], stock: 7,
+    text: 'Dove-grey organza with silver threadwork and delicate scalloped borders for evening occasions.',
   },
 
   // ---------------- WINTER WEAR: stitched suits (full sleeves, modest lengths) and shawls ----------------
@@ -274,28 +274,28 @@ export const products = [
 
   // coats
   {
-    name: 'Mocha Long Coat', fabric: 'Wool Blend', category: 'winter-essentials', collectionSlug: 'winter-warmth-26', price: 36500,
+    name: 'Mocha Long Coat', fabric: 'Wool Blend', category: 'winter-essentials', collectionSlug: 'winter-warmth-26', price: 28900,
     type: 'coat',
     images: photos('coat-mocha-long.jpg'),
     sizes: STITCHED, colors: ['Brown'], stock: 10, isNewArrival: true,
     text: 'A long mocha wool blend coat with a tie belt and a relaxed fit that falls below the knee. Fully lined.',
   },
   {
-    name: 'Teal Wool Coat', fabric: 'Wool Blend', category: 'winter-essentials', collectionSlug: 'winter-warmth-26', price: 31500,
+    name: 'Teal Wool Coat', fabric: 'Wool Blend', category: 'winter-essentials', collectionSlug: 'winter-warmth-26', price: 29800,
     type: 'coat',
     images: photos('coat-teal-wool.jpg'),
     sizes: STITCHED, colors: ['Teal'], stock: 8,
     text: 'A double-breasted teal wool blend coat with a notched collar, cut long for full, warm coverage.',
   },
   {
-    name: 'Forest Long Coat', fabric: 'Wool Blend', category: 'winter-essentials', collectionSlug: 'winter-warmth-26', price: 38500,
+    name: 'Forest Long Coat', fabric: 'Wool Blend', category: 'winter-essentials', collectionSlug: 'winter-warmth-26', price: 26900,
     type: 'coat',
     images: photos('coat-forest-long.jpg'),
     sizes: STITCHED, colors: ['Green'], stock: 7,
     text: 'A dark forest-green long wool blend coat with a wide collar and a clean, straight cut.',
   },
   {
-    name: 'Burgundy Belted Coat', fabric: 'Wool Blend', category: 'winter-essentials', collectionSlug: 'winter-warmth-26', price: 34500,
+    name: 'Burgundy Belted Coat', fabric: 'Wool Blend', category: 'winter-essentials', collectionSlug: 'winter-warmth-26', price: 27500,
     type: 'coat',
     images: photos('coat-burgundy-belted.jpg'),
     sizes: STITCHED, colors: ['Maroon'], stock: 9,
@@ -304,28 +304,28 @@ export const products = [
 
   // caps
   {
-    name: 'Stone Knit Beanie', fabric: 'Acrylic Wool', category: 'winter-essentials', collectionSlug: 'winter-warmth-26', price: 1900,
+    name: 'Stone Knit Beanie', fabric: 'Acrylic Wool', category: 'winter-essentials', collectionSlug: 'winter-warmth-26', price: 5200,
     type: 'cap',
     images: photos('cap-stone-beanie.jpg'),
     sizes: FREE, colors: ['Grey'], stock: 60,
     text: 'A soft ribbed beanie in stone grey. Stretchy, warm and easy to wear with a scarf or a shawl.',
   },
   {
-    name: 'Black Pompom Cap', fabric: 'Acrylic Wool', category: 'winter-essentials', collectionSlug: 'winter-warmth-26', price: 2400,
+    name: 'Black Pompom Cap', fabric: 'Acrylic Wool', category: 'winter-essentials', collectionSlug: 'winter-warmth-26', price: 6400,
     type: 'cap',
     images: photos('cap-black-pompom.jpg'),
     sizes: FREE, colors: ['Black'], stock: 45, isBestSeller: true,
     text: 'A black knitted cap with a pompom and flecks of red and green. Warm and cosy for cold mornings.',
   },
   {
-    name: 'Ivory Wool Cap', fabric: 'Wool Blend', category: 'winter-essentials', collectionSlug: 'winter-warmth-26', price: 2200,
+    name: 'Ivory Wool Cap', fabric: 'Wool Blend', category: 'winter-essentials', collectionSlug: 'winter-warmth-26', price: 5600,
     type: 'cap',
     images: photos('cap-ivory-wool.jpg'),
     sizes: FREE, colors: ['Ivory'], stock: 40,
     text: 'An ivory wool cap with a deep folded cuff. Warm, soft and close fitting.',
   },
   {
-    name: 'Blush Knit Cap', fabric: 'Acrylic Wool', category: 'winter-essentials', collectionSlug: 'winter-warmth-26', price: 2300,
+    name: 'Blush Knit Cap', fabric: 'Acrylic Wool', category: 'winter-essentials', collectionSlug: 'winter-warmth-26', price: 5900,
     type: 'cap',
     images: photos('cap-blush-knit.jpg'),
     sizes: FREE, colors: ['Pink'], stock: 38,
