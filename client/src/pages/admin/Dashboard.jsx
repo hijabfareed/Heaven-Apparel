@@ -15,9 +15,9 @@ import { StatusBadge, STATUSES } from '../../components/orders/OrderParts.jsx';
 // One big number tile
 const Stat = ({ label, value, note }) => (
   <Card>
-    <p className="text-xs uppercase tracking-widest text-ink-muted">{label}</p>
-    <p className="mt-2 font-serif text-3xl text-maroon">{value}</p>
-    {note && <p className="mt-1 text-xs text-ink-soft">{note}</p>}
+    <p className="text-sm font-bold uppercase tracking-widest text-ink-soft">{label}</p>
+    <p className="mt-2 font-serif text-4xl font-bold text-maroon">{value}</p>
+    {note && <p className="mt-1 text-sm text-ink-soft">{note}</p>}
   </Card>
 );
 
@@ -26,8 +26,8 @@ export default function Dashboard() {
 
   return (
     <div>
-      <h1 className="text-2xl uppercase tracking-luxe sm:text-3xl">Dashboard</h1>
-      <p className="mt-1 text-sm text-ink-soft">A quick look at how the store is doing.</p>
+      <h1 className="text-3xl font-bold uppercase tracking-luxe sm:text-4xl">Dashboard</h1>
+      <p className="mt-2 text-base text-ink-soft">A quick look at how the store is doing.</p>
 
       {error && <p className="mt-6 text-sale">{error}</p>}
 
@@ -47,13 +47,13 @@ export default function Dashboard() {
       {data && (
         <div className="mt-8 grid gap-4 lg:grid-cols-[320px_1fr]">
           <Card>
-            <h2 className="text-sm uppercase tracking-luxe">Orders by status</h2>
+            <h2 className="text-lg font-bold uppercase tracking-luxe">Orders by status</h2>
             <ul className="mt-4 space-y-3">
               {/* STATUSES.map: one row per lifecycle status with its count */}
               {STATUSES.map((s) => (
-                <li key={s} className="flex items-center justify-between text-sm">
+                <li key={s} className="flex items-center justify-between text-base">
                   <StatusBadge status={s} />
-                  <span className="font-medium">{data.ordersByStatus[s] || 0}</span>
+                  <span className="font-bold">{data.ordersByStatus[s] || 0}</span>
                 </li>
               ))}
             </ul>
@@ -61,20 +61,20 @@ export default function Dashboard() {
 
           <Card className="overflow-x-auto">
             <div className="flex items-center justify-between">
-              <h2 className="text-sm uppercase tracking-luxe">Recent orders</h2>
-              <Link to="/admin/orders" className="text-xs uppercase tracking-widest text-maroon hover:text-gold">View all</Link>
+              <h2 className="text-lg font-bold uppercase tracking-luxe">Recent orders</h2>
+              <Link to="/admin/orders" className="text-sm font-bold uppercase tracking-widest text-maroon hover:text-gold">View all</Link>
             </div>
             {data.recentOrders.length === 0 ? (
-              <p className="mt-4 text-sm text-ink-soft">No orders yet.</p>
+              <p className="mt-4 text-base text-ink-soft">No orders yet.</p>
             ) : (
-              <table className="mt-4 w-full min-w-[520px] text-left text-sm">
-                <thead className="text-xs uppercase tracking-widest text-ink-muted">
+              <table className="mt-4 w-full min-w-[520px] text-left text-base">
+                <thead className="text-sm font-bold uppercase tracking-widest text-ink-soft">
                   <tr><th className="pb-2">Order</th><th>Customer</th><th>Date</th><th>Status</th><th className="text-right">Total</th></tr>
                 </thead>
                 <tbody>
                   {data.recentOrders.map((o) => (
                     <tr key={o._id} className="border-t border-ivory-200">
-                      <td className="py-3 font-medium"><Link to={`/admin/orders/${o._id}`} className="hover:text-gold">{o.orderNumber}</Link></td>
+                      <td className="py-3 font-bold"><Link to={`/admin/orders/${o._id}`} className="hover:text-gold">{o.orderNumber}</Link></td>
                       <td>{o.user?.name || o.shippingAddress?.fullName}</td>
                       <td>{formatDate(o.createdAt)}</td>
                       <td><StatusBadge status={o.status} /></td>
@@ -88,7 +88,7 @@ export default function Dashboard() {
         </div>
       )}
 
-      <p className="mt-8 text-xs text-ink-muted">
+      <p className="mt-8 text-sm text-ink-soft">
         Category management arrives on Day 20.{' '}
         <Link to="/" className="underline">Back to store</Link>
       </p>
