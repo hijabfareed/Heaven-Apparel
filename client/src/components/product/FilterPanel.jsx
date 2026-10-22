@@ -1,11 +1,10 @@
 // ---------------------------------------------------------------------------
 // FilterPanel.jsx
-// Size chips, colour swatches and a price range. It is a "controlled" view:
+// Size chips and a price range. It is a "controlled" view:
 // it receives the current filter values and calls `onChange(patch)` with only
 // what changed. The page (ProductListing) owns the state in the URL.
 // ---------------------------------------------------------------------------
 import { useEffect, useState } from 'react';
-import { COLOR_HEX } from '../../data/constants.js';
 import { formatPrice } from '../../utils/format.js';
 
 const FILTER_SIZES = ['XS', 'S', 'M', 'L', 'XL'];
@@ -25,7 +24,7 @@ const Group = ({ title, children }) => (
   </div>
 );
 
-export default function FilterPanel({ sizes, colors, minPrice, maxPrice, onChange, onClear, hasFilters }) {
+export default function FilterPanel({ sizes, minPrice, maxPrice, onChange, onClear, hasFilters }) {
   // useState: the typed (not yet applied) min and max price
   const [min, setMin] = useState(minPrice);
   const [max, setMax] = useState(maxPrice);
@@ -63,25 +62,6 @@ export default function FilterPanel({ sizes, colors, minPrice, maxPrice, onChang
               >
                 {s}
               </button>
-            );
-          })}
-        </div>
-      </Group>
-
-      <Group title="Colour">
-        <div className="flex flex-wrap gap-2.5">
-          {Object.entries(COLOR_HEX).map(([name, hex]) => {
-            const on = colors.includes(name);
-            return (
-              <button
-                key={name}
-                title={name}
-                aria-label={name}
-                aria-pressed={on}
-                onClick={() => onChange({ color: toggleIn(colors, name).join(',') })}
-                className={`h-8 w-8 rounded-full border-2 transition ${on ? 'border-gold ring-2 ring-gold/40' : 'border-ivory-200'}`}
-                style={{ backgroundColor: hex }}
-              />
             );
           })}
         </div>

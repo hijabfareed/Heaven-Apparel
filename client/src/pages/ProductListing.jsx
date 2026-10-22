@@ -4,7 +4,7 @@
 //   /category/:slug     products of a category
 //   /collection/:slug   products of a seasonal collection
 //   /search?q=...       full-text search results (Day 16)
-// ALL filter state lives in the URL query string (?size=M&color=Black&page=2)
+// ALL filter state lives in the URL query string (?size=M&page=2)
 // so pages can be bookmarked, shared and the back button works.
 // ---------------------------------------------------------------------------
 import { useMemo, useState } from 'react';
@@ -35,7 +35,6 @@ export default function ProductListing({ mode }) {
   // ---- read filters from the URL ----
   const q = params.get('q') || '';
   const sizes = toList(params.get('size'));
-  const colors = toList(params.get('color'));
   const minPrice = params.get('minPrice') || '';
   const maxPrice = params.get('maxPrice') || '';
   const type = params.get('type') || ''; // quick filter from the menu (shawl, poncho, coat, cap)
@@ -59,7 +58,7 @@ export default function ProductListing({ mode }) {
     if (type) next.set('type', type); // the menu's quick filter stays
     setParams(next);
   };
-  const hasFilters = Boolean(sizes.length || colors.length || minPrice || maxPrice);
+  const hasFilters = Boolean(sizes.length || minPrice || maxPrice);
 
   // ---- heading info ----
   // useFetch: category details (name + description) for the page heading
@@ -83,7 +82,6 @@ export default function ProductListing({ mode }) {
       q: mode === 'search' ? q : undefined,
       type: type || undefined,
       size: sizes.join(','),
-      color: colors.join(','),
       minPrice,
       maxPrice,
       sort,
@@ -105,7 +103,6 @@ export default function ProductListing({ mode }) {
   const filterPanel = (
     <FilterPanel
       sizes={sizes}
-      colors={colors}
       minPrice={minPrice}
       maxPrice={maxPrice}
       hasFilters={hasFilters}
@@ -175,7 +172,7 @@ export default function ProductListing({ mode }) {
           onClick={() => setDrawerOpen(true)}
           className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest lg:hidden"
         >
-          <FilterIcon className="h-4 w-4" /> Filters{hasFilters ? ` (${sizes.length + colors.length + (minPrice || maxPrice ? 1 : 0)})` : ''}
+          <FilterIcon className="h-4 w-4" /> Filters{hasFilters ? ` (${sizes.length + (minPrice || maxPrice ? 1 : 0)})` : ''}
         </button>
         <p className="hidden text-sm text-ink-soft lg:block">
           {pagination ? `${pagination.total} product${pagination.total === 1 ? '' : 's'}` : ''}
@@ -207,12 +204,6 @@ export default function ProductListing({ mode }) {
                 <button key={`s-${s}`} onClick={() => removeValue('size', sizes, s)}
                   className="flex items-center gap-1 bg-ivory-100 px-3 py-1.5 text-xs">
                   Size {s} <CloseIcon className="h-3 w-3" />
-                </button>
-              ))}
-              {colors.map((c) => (
-                <button key={`c-${c}`} onClick={() => removeValue('color', colors, c)}
-                  className="flex items-center gap-1 bg-ivory-100 px-3 py-1.5 text-xs">
-                  {c} <CloseIcon className="h-3 w-3" />
                 </button>
               ))}
               {(minPrice || maxPrice) && (

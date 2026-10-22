@@ -5,11 +5,12 @@
 // groups). Save sends the whole section to the server and the site shows it
 // at once; "Reset to original" deletes the saved changes.
 // ---------------------------------------------------------------------------
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { contentSchema } from '../../data/contentSchema.js';
 import { contentDefaults } from '../../data/contentDefaults.js';
 import { saveContent, resetContent } from '../../services/contentService.js';
+import { fetchCategoriesWithCounts } from '../../services/adminCategoryService.js';
 import { useContent, useContentState } from '../../context/ContentContext.jsx';
 import { errorMessage } from '../../utils/format.js';
 import { FieldEditor, checkContent, prepareContent } from '../../components/admin/ContentFields.jsx';
@@ -21,18 +22,33 @@ import { Spinner } from '../../components/ui/Skeleton.jsx';
 // a deep copy, so editing never touches the values the website is showing
 const clone = (value) => JSON.parse(JSON.stringify(value));
 
-function Editor({ sectionKey, schema }) {
+// The menu photos form lists EVERY category the shop has, so it is filled from the live category list.
+// A category that already has a photo keeps it; a new one gets its own card photo as the starting point.
+// Categories that were deleted drop out of the list.
+const withLiveCategories = (menu, categories) => {
+  const saved = Object.fromEntries((menu.thumbnails || []).map((t) => [t.slug, t.image]));
+  return {
+    ...menu,
+    thumbnails: categories.map((c) => ({ slug: c.slug, image: saved[c.slug] || c.image })),
+    // a shortcut whose category has been deleted is dropped; the others stay as saved
+    quickLinks: (menu.quickLinks || []).filter((q) => categories.some((c) => c.slug === q.under)),
+  };
+};
+
+function Editor({ sectionKey, schema, liveCategories }) {
   const { overrides, reload } = useContentState();
   const current = useContent(sectionKey); // defaults + saved changes
+  // the menu section starts from the live categories; every other section uses its own saved values
+  const starting = sectionKey === 'menu' && liveCategories ? withLiveCategories(current, liveCategories) : current;
   const changed = Boolean(overrides[sectionKey]);
 
   // useState: the form values, the last message, busy flag and the reset confirmation
-  const [data, setData] = useState(() => clone(current));
+  const [data, setData] = useState(() => clone(starting));
   const [message, setMessage] = useState({ type: '', text: '' });
   const [saving, setSaving] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
 
-  const dirty = JSON.stringify(data) !== JSON.stringify(current);
+  const dirty = JSON.stringify(data) !== JSON.stringify(starting);
 
   const onSave = async (e) => {
     e.preventDefault();
@@ -131,6 +147,13 @@ export default function AdminContentEdit() {
   const { key } = useParams();
   const { loaded } = useContentState();
   const schema = contentSchema[key];
+  // useState: the live category list, needed by the menu section (null until it arrives)
+  const [liveCategories, setLiveCategories] = useState(null);
+  // useEffect: load the categories only when the menu section is opened
+  useEffect(() => {
+    if (key !== 'menu') return;
+    fetchCategoriesWithCounts().then(setLiveCategories).catch(() => setLiveCategories([]));
+  }, [key]);
   if (!schema) {
     return (
       <div>
@@ -142,7 +165,9 @@ export default function AdminContentEdit() {
   // Wait until the saved changes have arrived from the server: the form starts from what the site
   // shows now, so opening it earlier would fill it with the original values and a save would overwrite
   // the changes that were already made.
-  if (!loaded) return <div className="flex min-h-[40vh] items-center justify-center"><Spinner className="h-8 w-8" /></div>;
+  if (!loaded || (key === 'menu' && liveCategories === null)) {
+    return <div className="flex min-h-[40vh] items-center justify-center"><Spinner className="h-8 w-8" /></div>;
+  }
   // key={key}: opening another section starts with a fresh form
-  return <Editor key={key} sectionKey={key} schema={schema} />;
+  return <Editor key={key} sectionKey={key} schema={schema} liveCategories={liveCategories} />;
 }
