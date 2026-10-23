@@ -58,7 +58,18 @@ export default function MobileDrawer({ open, onClose, user, onLogout }) {
                   className={`flex items-center gap-3 uppercase tracking-widest ${style.row} ${l.highlight ? 'text-sale' : ''}`}
                 >
                   {l.image && (
-                    <img src={l.image} alt="" loading="lazy" className={`shrink-0 bg-ivory-100 object-cover object-top ring-1 ring-gold/30 ${style.thumb}`} />
+                    <img
+                      src={l.image}
+                      alt=""
+                      loading="lazy"
+                      // a broken menu photo falls back to the category photo, then is hidden
+                      onError={(e) => {
+                        const img = e.currentTarget;
+                        if (l.fallbackImage && img.getAttribute('src') !== l.fallbackImage) img.src = l.fallbackImage;
+                        else img.style.display = 'none';
+                      }}
+                      className={`shrink-0 bg-ivory-100 object-cover object-top ring-1 ring-gold/30 ${style.thumb}`}
+                    />
                   )}
                   <span className={style.text}>{l.label}</span>
                 </Link>

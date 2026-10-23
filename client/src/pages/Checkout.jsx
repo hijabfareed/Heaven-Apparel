@@ -7,6 +7,7 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
+import { useToast } from '../context/ToastContext.jsx';
 import { useCart } from '../context/CartContext.jsx';
 import { placeOrder } from '../services/orderService.js';
 import { cities } from '../data/site.js';
@@ -23,6 +24,7 @@ export default function Checkout() {
   const { shopper: user } = useAuth();
   const { items, subtotal, shipping, total, resetLocal, ready } = useCart();
   const navigate = useNavigate();
+  const { show } = useToast();
 
   // useState: form fields, validation errors, server error and submit flag
   const [form, setForm] = useState({
@@ -81,6 +83,7 @@ export default function Checkout() {
         notes: form.notes.trim(),
       });
       resetLocal(); // the server already emptied the cart; clear the local copy
+      show('Thank you! Your order has been placed.');
       navigate(`/order-confirmation/${order._id}`, { replace: true });
     } catch (err) {
       setServerError(errorMessage(err, 'Could not place your order'));

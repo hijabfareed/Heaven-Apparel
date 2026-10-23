@@ -6,56 +6,66 @@
 //   2. /admin pages inside <AdminRoute> (admins only) with <AdminLayout>
 //   3. everything else -> 404
 // ---------------------------------------------------------------------------
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { ContentProvider } from './context/ContentContext.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { WishlistProvider } from './context/WishlistContext.jsx';
 import { CategoriesProvider } from './context/CategoriesContext.jsx';
 import { CartProvider } from './context/CartContext.jsx';
+import { ToastProvider } from './context/ToastContext.jsx';
 import Layout from './components/layout/Layout.jsx';
 import { ProtectedRoute, AdminRoute, SuperAdminRoute } from './components/layout/ProtectedRoute.jsx';
 import AdminLayout from './components/admin/AdminLayout.jsx';
 import Home from './pages/Home.jsx';
-import Login from './pages/Login.jsx';
-import Signup from './pages/Signup.jsx';
-import ProductListing from './pages/ProductListing.jsx';
-import ProductDetail from './pages/ProductDetail.jsx';
-import InfoPage from './pages/InfoPage.jsx';
-import Cart from './pages/Cart.jsx';
-import Wishlist from './pages/Wishlist.jsx';
-import Checkout from './pages/Checkout.jsx';
-import OrderConfirmation from './pages/OrderConfirmation.jsx';
-import Orders from './pages/Orders.jsx';
-import OrderDetail from './pages/OrderDetail.jsx';
-import AdminLogin from './pages/admin/AdminLogin.jsx';
-import Dashboard from './pages/admin/Dashboard.jsx';
-import Products from './pages/admin/Products.jsx';
-import ProductForm from './pages/admin/ProductForm.jsx';
-import AdminOrders from './pages/admin/AdminOrders.jsx';
-import AdminOrderDetail from './pages/admin/AdminOrderDetail.jsx';
-import AdminCategories from './pages/admin/AdminCategories.jsx';
-import CategoryForm from './pages/admin/CategoryForm.jsx';
-import AdminAdmins from './pages/admin/AdminAdmins.jsx';
-import AdminAccount from './pages/admin/AdminAccount.jsx';
-import AdminContent from './pages/admin/AdminContent.jsx';
-import AdminContentEdit from './pages/admin/AdminContentEdit.jsx';
-import AdminForgotPassword from './pages/admin/AdminForgotPassword.jsx';
-import AdminResetPassword from './pages/admin/AdminResetPassword.jsx';
-import NotFound from './pages/NotFound.jsx';
+const Login = lazy(() => import('./pages/Login.jsx'));
+const Signup = lazy(() => import('./pages/Signup.jsx'));
+const ProductListing = lazy(() => import('./pages/ProductListing.jsx'));
+const ProductDetail = lazy(() => import('./pages/ProductDetail.jsx'));
+const InfoPage = lazy(() => import('./pages/InfoPage.jsx'));
+const Cart = lazy(() => import('./pages/Cart.jsx'));
+const Wishlist = lazy(() => import('./pages/Wishlist.jsx'));
+const ForgotPassword = lazy(() => import('./pages/ForgotPassword.jsx'));
+const ResetPassword = lazy(() => import('./pages/ResetPassword.jsx'));
+const Checkout = lazy(() => import('./pages/Checkout.jsx'));
+const OrderConfirmation = lazy(() => import('./pages/OrderConfirmation.jsx'));
+const Orders = lazy(() => import('./pages/Orders.jsx'));
+const OrderDetail = lazy(() => import('./pages/OrderDetail.jsx'));
+const AdminLogin = lazy(() => import('./pages/admin/AdminLogin.jsx'));
+const Dashboard = lazy(() => import('./pages/admin/Dashboard.jsx'));
+const Products = lazy(() => import('./pages/admin/Products.jsx'));
+const ProductForm = lazy(() => import('./pages/admin/ProductForm.jsx'));
+const AdminOrders = lazy(() => import('./pages/admin/AdminOrders.jsx'));
+const AdminCustomers = lazy(() => import('./pages/admin/AdminCustomers.jsx'));
+const AdminOrderDetail = lazy(() => import('./pages/admin/AdminOrderDetail.jsx'));
+const AdminCategories = lazy(() => import('./pages/admin/AdminCategories.jsx'));
+const CategoryForm = lazy(() => import('./pages/admin/CategoryForm.jsx'));
+const AdminAdmins = lazy(() => import('./pages/admin/AdminAdmins.jsx'));
+const AdminAccount = lazy(() => import('./pages/admin/AdminAccount.jsx'));
+const AdminContent = lazy(() => import('./pages/admin/AdminContent.jsx'));
+const AdminContentEdit = lazy(() => import('./pages/admin/AdminContentEdit.jsx'));
+const AdminForgotPassword = lazy(() => import('./pages/admin/AdminForgotPassword.jsx'));
+const AdminResetPassword = lazy(() => import('./pages/admin/AdminResetPassword.jsx'));
+const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 import ScrollButtons from './components/layout/ScrollButtons.jsx';
 
 export default function App() {
   return (
     <BrowserRouter>
+      <ToastProvider>
       <ContentProvider>
       <AuthProvider>
         <CategoriesProvider>
         <WishlistProvider>
           <CartProvider>
+            {/* pages load when first opened; this keeps the first download small */}
+            <Suspense fallback={<div className="min-h-[50vh]" aria-busy="true" />}>
             <Routes>
               <Route element={<Layout />}>
                 <Route path="/" element={<Home />} />
                 <Route path="/login" element={<Login />} />
+                <Route path="/forgot-password" element={<ForgotPassword />} />
+                <Route path="/reset-password/:token" element={<ResetPassword />} />
                 <Route path="/signup" element={<Signup />} />
 
                 {/* Catalogue */}
@@ -92,6 +102,7 @@ export default function App() {
                   <Route path="products/new" element={<ProductForm />} />
                   <Route path="products/:id/edit" element={<ProductForm />} />
                   <Route path="orders" element={<AdminOrders />} />
+                  <Route path="customers" element={<AdminCustomers />} />
                   <Route path="orders/:id" element={<AdminOrderDetail />} />
                   <Route path="categories" element={<AdminCategories />} />
                   <Route path="categories/new" element={<CategoryForm />} />
@@ -108,6 +119,7 @@ export default function App() {
                 </Route>
               </Route>
             </Routes>
+            </Suspense>
             {/* floating up / down scroll buttons, shown on every screen */}
             <ScrollButtons />
           </CartProvider>
@@ -115,6 +127,7 @@ export default function App() {
         </CategoriesProvider>
       </AuthProvider>
       </ContentProvider>
+      </ToastProvider>
     </BrowserRouter>
   );
 }

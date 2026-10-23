@@ -10,6 +10,7 @@
 // ---------------------------------------------------------------------------
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useAuth } from './AuthContext.jsx';
+import { useToast } from './ToastContext.jsx';
 import {
   getServerWishlist, addServerWishlistItem, removeServerWishlistItem, mergeServerWishlist,
 } from '../services/wishlistService.js';
@@ -28,6 +29,7 @@ const readGuest = () => {
 export function WishlistProvider({ children }) {
   // admins use the admin panel, not the shop: they get the guest wishlist here
   const { shopper: user, loading: authLoading } = useAuth();
+  const { show } = useToast();
 
   // useState: the saved product ids. A logged-in user's ids are fetched below.
   const [ids, setIds] = useState(readGuest);
@@ -69,6 +71,7 @@ export function WishlistProvider({ children }) {
   const toggle = useCallback(
     async (id) => {
       const wished = ids.includes(id);
+      show(wished ? 'Removed from your wishlist' : 'Saved to your wishlist');
       setIds((prev) => (wished ? prev.filter((x) => x !== id) : [...prev, id]));
       if (!user) return;
       try {
@@ -79,7 +82,7 @@ export function WishlistProvider({ children }) {
         getServerWishlist().then((r) => setIds(r.productIds)).catch(() => {});
       }
     },
-    [ids, user]
+    [ids, user, show]
   );
 
   // useMemo: the context value only changes when `ids` changes

@@ -69,9 +69,17 @@ export default function Login() {
       <div className="mx-auto max-w-md border border-ivory-200 bg-white p-8 sm:p-10">
         <h1 className="text-center text-2xl uppercase tracking-luxe">Login</h1>
         <span className="gold-rule" />
+        {location.state?.passwordReset && (
+          <p className="mt-6 border border-gold/50 bg-gold-50 px-4 py-3 text-center text-sm" role="status">
+            Your password has been updated. Sign in with your new password.
+          </p>
+        )}
         <form onSubmit={onSubmit} noValidate className="mt-8 space-y-5">
           <Input label="Email" type="email" name="email" autoComplete="email" value={form.email} onChange={onChange} error={errors.email} />
           <PasswordInput label="Password" name="password" autoComplete="current-password" value={form.password} onChange={onChange} error={errors.password} />
+          <p className="-mt-3 text-right text-xs">
+            <Link to="/forgot-password" className="text-ink-soft underline underline-offset-4 hover:text-maroon">Forgot password?</Link>
+          </p>
           {serverError === 'admin' ? (
             <p className="text-sm text-sale" role="alert">
               This is an admin account. Admins sign in on the <Link to="/admin/login" className="underline">admin login page</Link>.

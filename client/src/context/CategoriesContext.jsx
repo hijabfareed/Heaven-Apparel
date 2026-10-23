@@ -47,6 +47,7 @@ export function CategoriesProvider({ children }) {
       level,
       child: level > 0,
       image: menuImages[c.slug] || c.image,
+      fallbackImage: c.image, // used if the menu photo is missing or broken
     });
     // filter + map: the quick links that sit under one category
     const extrasFor = (slug, level) =>

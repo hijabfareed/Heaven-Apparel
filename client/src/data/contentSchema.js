@@ -192,7 +192,7 @@ export const contentSchema = {
     path: '/',
     help: 'The brand name in the header and footer, the footer text and the contact details that appear on every page and on the Contact page.',
     fields: [
-      text('brandName', 'Brand name', { required: true }), text('tagline', 'Tagline'), area('footerText', 'Footer sentence', { rows: 2 }),
+      text('brandName', 'Brand name', { required: true }), text('tagline', 'Tagline'), area('footerText', 'Footer sentence', { rows: 2 }), area('footerDetail', 'Footer description (below the sentence)', { rows: 3 }),
       text('phone', 'Phone'), text('email', 'Email'), text('address', 'Address'), text('hours', 'Opening hours'),
       text('whatsapp', 'WhatsApp number', { hint: 'Country code first, no + or spaces. Example: 923001234567' }),
       link('instagramUrl', 'Instagram link'), text('instagramHandle', 'Instagram handle', { hint: 'Example: @hf.stack' }),

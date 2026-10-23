@@ -7,6 +7,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { fetchProduct, fetchRelated } from '../services/productService.js';
+import Reviews from '../components/product/Reviews.jsx';
 import { useCart } from '../context/CartContext.jsx';
 import { useWishlist } from '../context/WishlistContext.jsx';
 import useFetch from '../hooks/useFetch.js';
@@ -272,6 +273,13 @@ export default function ProductDetail() {
           </div>
         </div>
       </Container>
+
+      {/* ---- Reviews ---- */}
+      <section className="py-14">
+        <Container>
+          <Reviews productId={product._id} />
+        </Container>
+      </section>
 
       {/* ---- Related ---- */}
       <section className="bg-ivory-100 py-14">

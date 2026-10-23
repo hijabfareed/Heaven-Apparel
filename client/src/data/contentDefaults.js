@@ -111,6 +111,7 @@ export const contentDefaults = {
     brandName: brand.name,
     tagline: brand.tagline,
     footerText: 'Hand-finished in Pakistan and delivered to your door.',
+    footerDetail: 'Pakistani dresses and modest winter wear, hand-finished in Pakistan and delivered to your door. Pay on delivery, and chat with us on WhatsApp or Instagram for help choosing your size.',
     phone: contact.phone,
     email: contact.email,
     address: contact.address,

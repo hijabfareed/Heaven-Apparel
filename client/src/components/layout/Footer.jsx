@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------------------
 // Footer.jsx
-// Warm charcoal footer (gold accents) in four columns: brand + social icons, Shop links,
-// Customer Care links and Contact details (with a WhatsApp chat link). A gold
+// Warm charcoal footer (gold accents) in three columns: brand, description and social
+// icons; Customer Care links; and Contact details (with a WhatsApp chat link). A gold
 // line and a bottom bar (centred copyright and developer credit)
 // finish it. The newsletter signup lives in the card above the footer, so it
 // is not repeated here.
@@ -9,7 +9,6 @@
 import { Link } from 'react-router-dom';
 import { customerCare } from '../../data/site.js';
 import { useContent } from '../../context/ContentContext.jsx';
-import { useCategories } from '../../context/CategoriesContext.jsx';
 import Container from '../ui/Container.jsx';
 import {
   InstagramIcon,
@@ -19,11 +18,14 @@ import {
 // social network name -> its icon
 const SOCIAL_ICONS = {
   Instagram: InstagramIcon,
+  WhatsApp: WhatsAppIcon,
+  Email: MailIcon,
 };
 
 // Small gold column heading with a short rule under it
+// The title is centred in a band as tall as the logo, so every column's text starts on the same line
 const ColumnTitle = ({ children }) => (
-  <div>
+  <div className="flex h-32 flex-col justify-center">
     <h3 className="font-logo text-sm uppercase tracking-[0.25em] text-gold-400">{children}</h3>
     <span className="mt-3 block h-px w-10 bg-gold/60" />
   </div>
@@ -34,21 +36,34 @@ const linkClass = 'transition-colors hover:text-gold-400';
 export default function Footer() {
   // brand words, contact details and the Instagram link are editable in Admin > Site content
   const site = useContent('site');
-  const socialLinks = site.instagramUrl ? [{ label: 'Instagram', href: site.instagramUrl }] : [];
-  // the Shop column lists the categories the admin has created
-  const { links: navLinks } = useCategories();
+  const socialLinks = [
+    ...(site.instagramUrl ? [{ label: 'Instagram', href: site.instagramUrl }] : []),
+    ...(site.whatsapp ? [{ label: 'WhatsApp', href: `https://wa.me/${site.whatsapp}` }] : []),
+    ...(site.email ? [{ label: 'Email', href: `mailto:${site.email}` }] : []),
+  ];
   return (
     <footer className="bg-[#1d1a18] text-ivory">
       {/* gold line along the top edge */}
       <div className="h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
 
-      <Container className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1fr_1.3fr] lg:gap-10">
-        {/* ---------- Brand + social ---------- */}
+      <Container className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.3fr] lg:gap-10">
+        {/* ---------- Brand + description + social ---------- */}
         <div>
-          <p className="font-logo text-2xl uppercase leading-none tracking-[0.2em]">{site.brandName}</p>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-ivory/75">
-            {site.tagline}. {site.footerText}
-          </p>
+          {/* same band height as the column titles (see ColumnTitle) */}
+          <div className="flex h-32 flex-col justify-center">
+            <img
+              src="/assets/brand/heaven-apparel-mark.png"
+              alt=""
+              width="160"
+              height="192"
+              className="h-24 w-auto self-start"
+            />
+            <p className="mt-3 font-logo text-base uppercase tracking-[0.2em] text-gold-400">{site.brandName}</p>
+          </div>
+          {/* one paragraph, justified to the column width so both edges line up */}
+          {site.footerDetail && (
+            <p className="mt-5 text-sm leading-relaxed text-ivory/75 [text-align:justify]">{site.footerDetail}</p>
+          )}
           <ul className="mt-6 flex gap-3">
             {/* socialLinks.map: one round icon button per network */}
             {socialLinks.map((s) => {
@@ -71,20 +86,8 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* ---------- Shop ---------- */}
-        <div>
-          <ColumnTitle>Shop</ColumnTitle>
-          <ul className="mt-5 space-y-3 text-sm text-ivory/80">
-            {navLinks.filter((l) => !l.extra).map((l) => (
-              <li key={l.to} className={l.child ? 'pl-4' : ''}>
-                <Link to={l.to} className={linkClass}>{l.child ? `- ${l.label}` : l.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
         {/* ---------- Customer care ---------- */}
-        <div>
+        <div className="lg:pl-12">
           <ColumnTitle>Customer Care</ColumnTitle>
           <ul className="mt-5 space-y-3 text-sm text-ivory/80">
             {customerCare.map((l) => (
