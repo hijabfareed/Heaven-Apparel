@@ -10,6 +10,7 @@ import Cart from '../models/Cart.js';
 import Product from '../models/Product.js';
 import { ApiError, asyncHandler, sendSuccess } from '../utils/apiResponse.js';
 import { FREE_SHIPPING_THRESHOLD, SHIPPING_FEE } from '../utils/constants.js';
+import { sendOrderStatusEmail } from '../utils/orderEmail.js';
 
 // HA-YYMMDD-#### (random suffix is enough here; the unique index is the safety net)
 const makeOrderNumber = () => {
@@ -77,6 +78,14 @@ export const createOrder = asyncHandler(async (req, res) => {
   );
   cart.items = [];
   await cart.save();
+
+  // Confirmation email. A mail failure must not fail an order that is already saved.
+  try {
+    await order.populate('user', 'name email');
+    await sendOrderStatusEmail(order);
+  } catch (err) {
+    console.error(`Order ${order.orderNumber} confirmation email failed:`, err.message);
+  }
 
   sendSuccess(res, { order }, 'Order placed', 201);
 });

@@ -16,6 +16,7 @@ import Product from '../models/Product.js';
 import User from '../models/User.js';
 import { ApiError, asyncHandler, sendSuccess } from '../utils/apiResponse.js';
 import { ORDER_STATUSES } from '../utils/constants.js';
+import { sendOrderStatusEmail } from '../utils/orderEmail.js';
 import mongoose from 'mongoose';
 
 // Escape user text before using it inside a RegExp (prevents regex injection)
@@ -87,8 +88,10 @@ export const updateOrderStatus = asyncHandler(async (req, res) => {
   if (!order) throw new ApiError(404, 'Order not found');
 
   const { status } = req.body;
+  let movedForward = false;
   if (status !== order.status) {
     const newIndex = ORDER_STATUSES.indexOf(status);
+    movedForward = newIndex > ORDER_STATUSES.indexOf(order.status);
     // filter: keep only history steps up to the new status
     order.statusHistory = order.statusHistory.filter((h) => ORDER_STATUSES.indexOf(h.status) <= newIndex);
     // Jumping ahead (e.g. Pending -> Shipped) also records the steps passed on the way,
@@ -103,6 +106,15 @@ export const updateOrderStatus = asyncHandler(async (req, res) => {
   }
 
   await order.populate('user', 'name email');
+
+  // Tell the customer about each forward step. A mail failure must not undo the status change.
+  if (movedForward) {
+    try {
+      await sendOrderStatusEmail(order);
+    } catch (err) {
+      console.error(`Order ${order.orderNumber} status email failed:`, err.message);
+    }
+  }
   sendSuccess(res, { order }, `Order moved to ${status}`);
 });
 

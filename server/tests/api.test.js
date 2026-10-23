@@ -12,6 +12,7 @@ process.env.NODE_ENV = 'test';
 process.env.USE_MEMORY_DB = 'true';
 process.env.JWT_SECRET = 'test-secret';
 process.env.AUTH_RATE_LIMIT = '100'; // enough for the many login/reset calls below; the last test still hits it
+process.env.SMTP_HOST = ''; // never send real mail from tests: emails are recorded in sentMessages instead
 
 let server;
 let base;
@@ -668,6 +669,35 @@ test('Day 19: status updates need admin, validate the value and are recorded in 
   // the customer sees the new status on their own order page
   const mine = await api('GET', `/orders/${ctx.orderId}`, { token: ctx.userToken });
   assert.equal(mine.body.data.order.status, 'Shipped');
+});
+
+test('Emails: customer gets a mail when an order is confirmed, packed, shipped and delivered', async () => {
+  const { sentMessages } = await import('../utils/mailer.js');
+  const url = `/admin/orders/${ctx.orderId}/status`;
+  const subjectsFor = (orderNumber) =>
+    sentMessages.filter((m) => m.subject.includes(orderNumber)).map((m) => m.subject);
+  const orderNumber = (await api('GET', `/orders/${ctx.orderId}`, { token: ctx.userToken })).body.data.order.orderNumber;
+
+  // Placing the order sent the confirmation to the address typed at checkout
+  const confirmed = sentMessages.find((m) => m.subject.includes(orderNumber));
+  assert.equal(confirmed.to, 'ayesha@example.com');
+  assert.match(confirmed.subject, /confirmed/);
+  assert.match(confirmed.text, /Track your order/);
+
+  // Confirmed + packed + shipped so far (the status test above moved it to Shipped)
+  assert.equal(subjectsFor(orderNumber).length, 3);
+  assert.match(subjectsFor(orderNumber)[1], /packed/);
+  assert.match(subjectsFor(orderNumber)[2], /shipped/);
+
+  await api('PUT', url, { token: ctx.adminToken, body: { status: 'Delivered' } });
+  const all = subjectsFor(orderNumber);
+  assert.equal(all.length, 4);
+  assert.match(all[3], /delivered/);
+
+  // Setting the same status again, or moving back, sends nothing
+  await api('PUT', url, { token: ctx.adminToken, body: { status: 'Delivered' } });
+  await api('PUT', url, { token: ctx.adminToken, body: { status: 'Processing' } });
+  assert.equal(subjectsFor(orderNumber).length, 4);
 });
 
 test('Day 19: moving an order backwards removes the later steps; setting the same status changes nothing', async () => {

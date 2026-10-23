@@ -24,6 +24,17 @@ const transporter = mailConfigured
 // Messages that were NOT really sent (development / tests): newest last
 export const sentMessages = [];
 
+// Sends any email: real SMTP when configured, otherwise recorded in `sentMessages`
+export const sendEmail = async ({ to, subject, text, html }) => {
+  if (transporter) {
+    await transporter.sendMail({ from: smtp.from, to, subject, text, html });
+    return;
+  }
+  sentMessages.push({ to, subject, text });
+  if (sentMessages.length > 20) sentMessages.shift();
+  if (config.nodeEnv !== 'test') console.log(`\n[email not configured] "${subject}" for ${to}\n`);
+};
+
 export const sendPasswordResetEmail = async ({ to, name, link }) => {
   const subject = 'Reset your Heaven Apparel admin password';
   const text =
