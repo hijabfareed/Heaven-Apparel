@@ -15,7 +15,6 @@ import { CartProvider } from './context/CartContext.jsx';
 import Layout from './components/layout/Layout.jsx';
 import { ProtectedRoute, AdminRoute, SuperAdminRoute } from './components/layout/ProtectedRoute.jsx';
 import AdminLayout from './components/admin/AdminLayout.jsx';
-import Container from './components/ui/Container.jsx';
 import Home from './pages/Home.jsx';
 import Login from './pages/Login.jsx';
 import Signup from './pages/Signup.jsx';
@@ -23,6 +22,7 @@ import ProductListing from './pages/ProductListing.jsx';
 import ProductDetail from './pages/ProductDetail.jsx';
 import InfoPage from './pages/InfoPage.jsx';
 import Cart from './pages/Cart.jsx';
+import Wishlist from './pages/Wishlist.jsx';
 import Checkout from './pages/Checkout.jsx';
 import OrderConfirmation from './pages/OrderConfirmation.jsx';
 import Orders from './pages/Orders.jsx';
@@ -43,14 +43,6 @@ import AdminForgotPassword from './pages/admin/AdminForgotPassword.jsx';
 import AdminResetPassword from './pages/admin/AdminResetPassword.jsx';
 import NotFound from './pages/NotFound.jsx';
 import ScrollButtons from './components/layout/ScrollButtons.jsx';
-
-// Placeholder for features scheduled for later days (wishlist page = Day 21)
-const Placeholder = ({ title }) => (
-  <Container className="py-24 text-center">
-    <h1 className="text-3xl uppercase tracking-luxe">{title}</h1>
-    <p className="mt-4 text-ink-soft">Coming soon.</p>
-  </Container>
-);
 
 export default function App() {
   return (
@@ -73,7 +65,7 @@ export default function App() {
                 <Route path="/product/:slug" element={<ProductDetail />} />
                 <Route path="/info/:slug" element={<InfoPage />} />
                 <Route path="/cart" element={<Cart />} />
-                <Route path="/wishlist" element={<Placeholder title="Wishlist" />} />
+                <Route path="/wishlist" element={<Wishlist />} />
 
                 {/* Logged-in customers only */}
                 <Route element={<ProtectedRoute />}>

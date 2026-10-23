@@ -33,6 +33,11 @@ export const cartAddRules = [
   body('size').optional({ values: 'falsy' }).isString().trim().isLength({ max: 10 }),
   body('color').optional({ values: 'falsy' }).isString().trim().isLength({ max: 30 }),
 ];
+export const wishlistAddRules = [body('productId').isMongoId().withMessage('Invalid product')];
+export const wishlistMergeRules = [
+  body('productIds').isArray({ max: 100 }).withMessage('Send a list of product ids'),
+  body('productIds.*').isMongoId().withMessage('Invalid product'),
+];
 export const cartUpdateRules = [
   body('quantity').isInt({ min: 1, max: 10 }).withMessage('Quantity must be 1 to 10'),
 ];

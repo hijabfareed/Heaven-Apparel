@@ -995,6 +995,65 @@ test('Day 20: removing admin access works, but not for yourself', async () => {
 
 // ====================== PASSWORD CHANGE / RESET (admin) =====================
 // A throw-away admin is used here so the shared test tokens (ctx.userToken, ctx.adminToken) stay valid.
+// ============================ DAY 21 ========================================
+test('Day 21: wishlist requires login', async () => {
+  const { status } = await api('GET', '/wishlist');
+  assert.equal(status, 401);
+});
+
+test('Day 21: save, remove and list wishlist products (no duplicates, unknown products refused)', async () => {
+  const lawn = (await api('GET', '/products/butter-lawn')).body.data.product;
+  const chiffon = (await api('GET', '/products/sage-chiffon')).body.data.product;
+
+  const empty = await api('GET', '/wishlist', { token: ctx.userToken });
+  assert.deepEqual(empty.body.data.productIds, []);
+
+  const saved = await api('POST', '/wishlist/items', { token: ctx.userToken, body: { productId: lawn._id } });
+  assert.equal(saved.status, 200);
+  assert.deepEqual(saved.body.data.productIds, [lawn._id]);
+
+  // saving the same product twice keeps one copy
+  const again = await api('POST', '/wishlist/items', { token: ctx.userToken, body: { productId: lawn._id } });
+  assert.deepEqual(again.body.data.productIds, [lawn._id]);
+
+  await api('POST', '/wishlist/items', { token: ctx.userToken, body: { productId: chiffon._id } });
+  const list = await api('GET', '/wishlist', { token: ctx.userToken });
+  assert.deepEqual(list.body.data.productIds, [lawn._id, chiffon._id]);
+
+  const badId = await api('POST', '/wishlist/items', { token: ctx.userToken, body: { productId: 'nope' } });
+  assert.equal(badId.status, 400);
+  const unknown = await api('POST', '/wishlist/items', {
+    token: ctx.userToken, body: { productId: '64b000000000000000000000' },
+  });
+  assert.equal(unknown.status, 404);
+
+  const removed = await api('DELETE', `/wishlist/items/${lawn._id}`, { token: ctx.userToken });
+  assert.deepEqual(removed.body.data.productIds, [chiffon._id]);
+  // removing something that is not saved is fine
+  const removedAgain = await api('DELETE', `/wishlist/items/${lawn._id}`, { token: ctx.userToken });
+  assert.equal(removedAgain.status, 200);
+  const badRemove = await api('DELETE', '/wishlist/items/nope', { token: ctx.userToken });
+  assert.equal(badRemove.status, 404);
+});
+
+test('Day 21: a guest wishlist merges at login: duplicates and unknown ids are ignored', async () => {
+  const lawn = (await api('GET', '/products/butter-lawn')).body.data.product;
+  const khaddar = (await api('GET', '/products/teal-khaddar')).body.data.product;
+
+  const merged = await api('POST', '/wishlist/merge', {
+    token: ctx.userToken,
+    body: { productIds: [lawn._id, khaddar._id, '64b000000000000000000000', khaddar._id] },
+  });
+  assert.equal(merged.status, 200);
+  const ids = merged.body.data.productIds;
+  assert.equal(ids.length, 3); // chiffon from before, plus lawn (already there) and khaddar once
+  assert.ok(ids.includes(khaddar._id));
+  assert.ok(!ids.includes('64b000000000000000000000'));
+
+  const invalid = await api('POST', '/wishlist/merge', { token: ctx.userToken, body: { productIds: 'lawn' } });
+  assert.equal(invalid.status, 400);
+});
+
 const PW = { name: 'Password Test Admin', email: 'pw.admin@example.com', password: 'Original123' };
 
 test('Password: change-password needs the current password and signs out older sessions', async () => {

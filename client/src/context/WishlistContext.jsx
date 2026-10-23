@@ -1,34 +1,86 @@
 // ---------------------------------------------------------------------------
 // WishlistContext.jsx
-// Keeps the list of wishlisted product ids and shares it with the whole app
-// (heart icons on cards + the counter in the header). Saved in localStorage
-// so it survives a refresh. (A full wishlist page + server sync is Day 21.)
+// Keeps the ids of the saved products and shares them with the whole app
+// (heart icons, the header counter and the /wishlist page).
+// Two storage back-ends, like the cart:
+//   GUEST      -> ids kept in localStorage (key "ha_wishlist")
+//   LOGGED IN  -> ids kept on the server (Wishlist collection)
+// When a guest logs in, the guest ids are merged into the server wishlist and
+// the local copy is cleared.
 // ---------------------------------------------------------------------------
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { useAuth } from './AuthContext.jsx';
+import {
+  getServerWishlist, addServerWishlistItem, removeServerWishlistItem, mergeServerWishlist,
+} from '../services/wishlistService.js';
 
 const WishlistContext = createContext(null);
 const STORAGE_KEY = 'ha_wishlist';
 
+const readGuest = () => {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  } catch {
+    return [];
+  }
+};
+
 export function WishlistProvider({ children }) {
-  // useState: array of product ids. Lazy initialiser reads localStorage once.
-  const [ids, setIds] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-    } catch {
-      return [];
-    }
-  });
+  // admins use the admin panel, not the shop: they get the guest wishlist here
+  const { shopper: user, loading: authLoading } = useAuth();
 
-  // useEffect: write to localStorage every time the list changes
+  // useState: the saved product ids. A logged-in user's ids are fetched below.
+  const [ids, setIds] = useState(readGuest);
+  // useRef: which user the ids were last synced for (avoids double merges)
+  const syncedFor = useRef(null);
+
+  // Guests: keep the ids in localStorage so a refresh keeps them
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
-  }, [ids]);
+    if (!user) localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+  }, [ids, user]);
 
-  // useCallback: keeps the function identity stable between renders so
-  // child components that receive it do not re-render needlessly
-  const toggle = useCallback((id) => {
-    setIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
-  }, []);
+  // useEffect: react to login / logout
+  //  - login: merge the guest ids into the server wishlist (or just load it)
+  //  - logout: go back to the guest wishlist
+  useEffect(() => {
+    if (authLoading) return;
+    const userId = user?._id || user?.id || null;
+    if (syncedFor.current === userId) return;
+    syncedFor.current = userId;
+
+    if (!userId) {
+      setIds(readGuest());
+      return;
+    }
+    (async () => {
+      try {
+        const guest = readGuest();
+        const result = guest.length ? await mergeServerWishlist(guest) : await getServerWishlist();
+        localStorage.removeItem(STORAGE_KEY);
+        setIds(result.productIds);
+      } catch {
+        // keep what we have; the next save will show any problem
+      }
+    })();
+  }, [user, authLoading]);
+
+  // Save or remove one product. The heart updates at once; the server is then
+  // told, and if it refuses, the list is reloaded from the server.
+  const toggle = useCallback(
+    async (id) => {
+      const wished = ids.includes(id);
+      setIds((prev) => (wished ? prev.filter((x) => x !== id) : [...prev, id]));
+      if (!user) return;
+      try {
+        const result = wished ? await removeServerWishlistItem(id) : await addServerWishlistItem(id);
+        setIds(result.productIds);
+      } catch {
+        // the server refused: show what it actually has
+        getServerWishlist().then((r) => setIds(r.productIds)).catch(() => {});
+      }
+    },
+    [ids, user]
+  );
 
   // useMemo: the context value only changes when `ids` changes
   const value = useMemo(

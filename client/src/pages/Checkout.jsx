@@ -14,6 +14,7 @@ import { PK_PHONE_REGEX } from '../data/constants.js';
 import { formatPrice, errorMessage } from '../utils/format.js';
 import Container from '../components/ui/Container.jsx';
 import Input from '../components/ui/Input.jsx';
+import PhoneInput from '../components/ui/PhoneInput.jsx';
 import Button from '../components/ui/Button.jsx';
 import Card from '../components/ui/Card.jsx';
 import { Spinner } from '../components/ui/Skeleton.jsx';
@@ -48,8 +49,9 @@ export default function Checkout() {
     const next = {};
     if (form.fullName.trim().length < 2) next.fullName = 'Enter your full name';
     // Remove spaces and dashes before testing: "0300 123-4567" is accepted
-    if (!PK_PHONE_REGEX.test(form.phone.replace(/[\s-]/g, ''))) {
-      next.phone = 'Enter a valid mobile number, e.g. 0300 1234567';
+    // form.phone holds the digits after +92, e.g. 3001234567
+    if (!PK_PHONE_REGEX.test(`+92${form.phone}`)) {
+      next.phone = 'Enter a valid mobile number, e.g. 300 1234567';
     }
     if (form.email && !/^\S+@\S+\.\S+$/.test(form.email.trim())) next.email = 'Enter a valid email';
     if (!form.city) next.city = 'Select your city';
@@ -69,7 +71,7 @@ export default function Checkout() {
       const order = await placeOrder({
         shippingAddress: {
           fullName: form.fullName.trim(),
-          phone: form.phone.replace(/[\s-]/g, ''),
+          phone: `+92${form.phone}`,
           email: form.email.trim(),
           city: form.city,
           address: form.address.trim(),
@@ -97,7 +99,7 @@ export default function Checkout() {
           <h2 className="text-lg uppercase tracking-luxe">Delivery details</h2>
           <div className="grid gap-5 sm:grid-cols-2">
             <Input label="Full name" name="fullName" value={form.fullName} onChange={onChange} error={errors.fullName} autoComplete="name" />
-            <Input label="Mobile number" name="phone" type="tel" value={form.phone} onChange={onChange} error={errors.phone} placeholder="0300 1234567" autoComplete="tel" />
+            <PhoneInput label="Mobile number" name="phone" value={form.phone} onChange={onChange} error={errors.phone} placeholder="300 1234567" />
           </div>
           <Input label="Email (optional)" name="email" type="email" value={form.email} onChange={onChange} error={errors.email} autoComplete="email" />
           <div className="grid gap-5 sm:grid-cols-2">
