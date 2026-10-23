@@ -14,7 +14,7 @@ The database is MongoDB Atlas. Images go to Cloudinary, and password-reset email
 1. Create a cluster and a database user.
 2. Allow the Railway server to connect (Atlas network access).
 3. Copy the connection string. It goes in `MONGO_URI` below.
-4. Run the seed once from your computer, pointed at Atlas, to create categories, products and the first super admin:
+4. Run the seed once from your computer, pointed at Atlas, to create categories, products and the first super admin. Set `SEED_ADMIN_PASSWORD` in `server/.env` first. The seed refuses to run when `NODE_ENV=production`, because it replaces the whole catalogue, and it never changes an existing admin's password:
 
    ```bash
    cd server
@@ -32,7 +32,8 @@ Set these variables in Railway:
 | `NODE_ENV` | `production` |
 | `CLIENT_URL` | the live site address, e.g. `https://heavenapparel.vercel.app` (no trailing slash) |
 | `MONGO_URI` | the Atlas connection string |
-| `JWT_SECRET` | a long random string (generate with the command in `server/.env.example`) |
+| `JWT_SECRET` | a random string of at least 32 characters (generate with the command in `server/.env.example`). The server refuses to start without it. |
+| `TRUST_PROXY` | `1` (Railway sits in front of the API). Lets rate limits see each visitor's own IP. |
 | `JWT_EXPIRES_IN` | e.g. `7d` |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | your email account (reset emails and order emails) |
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | required on a live server for image uploads |

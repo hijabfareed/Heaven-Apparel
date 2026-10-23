@@ -10,22 +10,27 @@ import { fileURLToPath } from 'url';
 dotenv.config({ path: fileURLToPath(new URL('../.env', import.meta.url)) });
 
 const env = process.env;
+const nodeEnv = env.NODE_ENV || 'development';
+const isProduction = nodeEnv === 'production';
 
 export const config = {
   port: Number(env.PORT) || 5000,
-  nodeEnv: env.NODE_ENV || 'development',
+  nodeEnv,
+  // Number of reverse-proxy hops in front of the app (Railway: 1). Rate limits use the client IP.
+  trustProxy: Number(env.TRUST_PROXY) || (isProduction ? 1 : 0),
   clientUrl: env.CLIENT_URL || 'http://localhost:5173',
   // Fallback requested in the brief: a local MongoDB when MONGO_URI is empty.
   mongoUri: env.MONGO_URI || 'mongodb://127.0.0.1:27017/heaven-apparel',
   mongoUriWasProvided: Boolean(env.MONGO_URI),
   useMemoryDb: env.USE_MEMORY_DB === 'true',
-  // A dev-only default keeps the server bootable; production must set a real secret.
-  jwtSecret: env.JWT_SECRET || 'dev-only-secret-change-me',
+  // Development and tests use a fixed secret; production must set JWT_SECRET (checked below).
+  jwtSecret: env.JWT_SECRET || (isProduction ? '' : 'dev-only-secret-change-me'),
   jwtExpiresIn: env.JWT_EXPIRES_IN || '7d',
   seedAdmin: {
     name: env.SEED_ADMIN_NAME || 'Heaven Admin',
     email: env.SEED_ADMIN_EMAIL || 'admin@heavenapparel.pk',
-    password: env.SEED_ADMIN_PASSWORD || 'Admin@12345',
+    // The fixed password is for development and tests only; the seed refuses to use it in production.
+    password: env.SEED_ADMIN_PASSWORD || (isProduction ? '' : 'Admin@12345'),
   },
   // Outgoing email (password reset links). Leave SMTP_HOST empty to print the link in the server console instead.
   smtp: {
@@ -42,3 +47,8 @@ export const config = {
     apiSecret: env.CLOUDINARY_API_SECRET,
   },
 };
+
+// Refuse to start in production with a weak or missing signing secret: anyone who knows it can forge logins.
+if (isProduction && config.jwtSecret.length < 32) {
+  throw new Error('JWT_SECRET must be set to a random string of at least 32 characters in production.');
+}

@@ -22,6 +22,10 @@ import contentRoutes from './routes/contentRoutes.js';
 
 const app = express();
 
+// Behind a hosting proxy (Railway), the client IP is in X-Forwarded-For. Trust only the configured hops,
+// so each visitor gets their own rate-limit bucket instead of sharing the proxy's.
+if (config.trustProxy) app.set('trust proxy', config.trustProxy);
+
 // Security headers (XSS protection, no sniffing, etc.)
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 // Only our frontend origin may call the API from a browser

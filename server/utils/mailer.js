@@ -55,7 +55,8 @@ export const sendPasswordResetEmail = async ({ to, name, link }) => {
   // Development fallback: show the link where the developer can see it
   sentMessages.push({ to, subject, link });
   if (sentMessages.length > 20) sentMessages.shift();
-  if (config.nodeEnv !== 'test') {
+  // A reset link is a login credential: print it only on a developer's own machine, never into production logs
+  if (config.nodeEnv === 'development') {
     console.log(`\n[email not configured] Password reset link for ${to}:\n${link}\n`);
   }
 };
