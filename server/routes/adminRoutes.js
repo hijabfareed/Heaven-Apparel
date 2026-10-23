@@ -4,8 +4,9 @@
 // ---------------------------------------------------------------------------
 import { Router } from 'express';
 import {
-  getStats, getAdminOrders, getAdminOrder, updateOrderStatus, listAdmins, createAdmin, removeAdmin, resetAdminPassword,
+  getStats, getAdminOrders, getAdminOrder, updateOrderStatus, getCustomers, listAdmins, createAdmin, removeAdmin, resetAdminPassword,
 } from '../controllers/adminController.js';
+import { deleteReview } from '../controllers/reviewController.js';
 import { validate } from '../middleware/validate.js';
 import { orderStatusRules, signupRules, adminResetRules } from '../middleware/validators.js';
 import { protect, adminOnly, superAdminOnly } from '../middleware/auth.js';
@@ -18,6 +19,12 @@ router.get('/stats', getStats);
 router.get('/orders', getAdminOrders);
 router.get('/orders/:id', getAdminOrder);
 router.put('/orders/:id/status', orderStatusRules, validate, updateOrderStatus);
+
+// Customers: accounts that shop (not admins) with their order totals
+router.get('/customers', getCustomers);
+
+// Review moderation
+router.delete('/reviews/:id', deleteReview);
 
 // Admin accounts: only a super admin may list, create or remove admins
 router.get('/admins', superAdminOnly, listAdmins);

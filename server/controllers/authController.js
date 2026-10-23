@@ -58,10 +58,11 @@ export const changePassword = asyncHandler(async (req, res) => {
 
 // POST /api/auth/forgot-password   body: { email }
 // ALWAYS answers the same way, whether or not the email exists, so nobody can use this to
-// find out which addresses are admins. Only admin accounts receive a reset link.
+// find out which addresses have an account. Customers get a link to the shop's reset page,
+// admins get a link to the admin reset page.
 export const forgotPassword = asyncHandler(async (req, res) => {
-  const reply = 'If that email belongs to an admin account, a reset link has been sent. It is valid for 30 minutes.';
-  const user = await User.findOne({ email: req.body.email, role: 'admin' });
+  const reply = 'If that email has an account, a reset link has been sent. It is valid for 30 minutes.';
+  const user = await User.findOne({ email: req.body.email });
 
   if (user) {
     const rawToken = crypto.randomBytes(32).toString('hex'); // what goes in the email link
@@ -70,7 +71,8 @@ export const forgotPassword = asyncHandler(async (req, res) => {
     user.resetPasswordExpires = new Date(Date.now() + 30 * 60 * 1000);
     await user.save();
 
-    const link = `${config.clientUrl}/admin/reset-password/${rawToken}`;
+    const page = user.role === 'admin' ? '/admin/reset-password' : '/reset-password';
+    const link = `${config.clientUrl}${page}/${rawToken}`;
     try {
       await sendPasswordResetEmail({ to: user.email, name: user.name, link });
     } catch (err) {
@@ -86,7 +88,6 @@ export const resetPassword = asyncHandler(async (req, res) => {
   const user = await User.findOne({
     resetPasswordToken: hashed,
     resetPasswordExpires: { $gt: new Date() }, // not expired
-    role: 'admin',
   }).select('+resetPasswordToken +resetPasswordExpires');
   if (!user) throw new ApiError(400, 'This reset link is invalid or has expired. Request a new one.');
 

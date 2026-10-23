@@ -1054,6 +1054,62 @@ test('Day 21: a guest wishlist merges at login: duplicates and unknown ids are i
   assert.equal(invalid.status, 400);
 });
 
+// ============================ DAY 22 ========================================
+test('Reviews: anyone can read a product\'s reviews; writing one needs a customer login', async () => {
+  const before = await api('GET', '/products/butter-lawn/reviews');
+  assert.equal(before.status, 200);
+  assert.equal(before.body.data.summary.count, 0);
+
+  const anon = await api('POST', '/products/butter-lawn/reviews', { body: { rating: 5, comment: 'Lovely fabric, very soft' } });
+  assert.equal(anon.status, 401);
+  const badRating = await api('POST', '/products/butter-lawn/reviews', { token: ctx.userToken, body: { rating: 6, comment: 'Lovely fabric, very soft' } });
+  assert.equal(badRating.status, 400);
+  const short = await api('POST', '/products/butter-lawn/reviews', { token: ctx.userToken, body: { rating: 5, comment: 'Nice' } });
+  assert.equal(short.status, 400);
+  const asAdmin = await api('POST', '/products/butter-lawn/reviews', { token: ctx.adminToken, body: { rating: 5, comment: 'Lovely fabric, very soft' } });
+  assert.equal(asAdmin.status, 403);
+  const missing = await api('GET', '/products/no-such-product/reviews');
+  assert.equal(missing.status, 404);
+});
+
+test('Reviews: a customer reviews once, the summary updates, and an admin can remove it', async () => {
+  const first = await api('POST', '/products/butter-lawn/reviews', {
+    token: ctx.userToken, body: { rating: 4, title: 'Lovely', comment: 'The lawn is soft and the print is sharp.' },
+  });
+  assert.equal(first.status, 201);
+  assert.equal(first.body.data.review.author, 'Test C.'); // shown as first name and initial only
+  assert.equal(first.body.data.summary.average, 4);
+  assert.equal(first.body.data.summary.count, 1);
+
+  const again = await api('POST', '/products/butter-lawn/reviews', {
+    token: ctx.userToken, body: { rating: 5, comment: 'Changed my mind, still lovely.' },
+  });
+  assert.equal(again.status, 409);
+
+  const list = await api('GET', '/products/butter-lawn/reviews');
+  assert.equal(list.body.data.reviews.length, 1);
+  assert.equal(list.body.data.summary.distribution[4], 1);
+
+  const reviewId = first.body.data.review._id;
+  const asCustomer = await api('DELETE', `/admin/reviews/${reviewId}`, { token: ctx.userToken });
+  assert.equal(asCustomer.status, 403);
+  const removed = await api('DELETE', `/admin/reviews/${reviewId}`, { token: ctx.adminToken });
+  assert.equal(removed.status, 200);
+  assert.equal(removed.body.data.summary.count, 0);
+});
+
+test('Customers: admins see shoppers with their order counts; customers cannot; admin accounts are not listed', async () => {
+  const asCustomer = await api('GET', '/admin/customers', { token: ctx.userToken });
+  assert.equal(asCustomer.status, 403);
+  const res = await api('GET', '/admin/customers', { token: ctx.adminToken });
+  assert.equal(res.status, 200);
+  const me = res.body.data.customers.find((c) => c.email === 'customer@example.com');
+  assert.ok(me);
+  assert.ok(me.orderCount >= 1);
+  assert.ok(me.totalSpent > 0);
+  assert.ok(!res.body.data.customers.some((c) => c.email === PW.email));
+});
+
 const PW = { name: 'Password Test Admin', email: 'pw.admin@example.com', password: 'Original123' };
 
 test('Password: change-password needs the current password and signs out older sessions', async () => {
@@ -1091,7 +1147,7 @@ test('Password: change-password needs the current password and signs out older s
   ctx.pwCurrent = 'Another123';
 });
 
-test('Password: forgot-password never reveals which emails exist and only emails admins', async () => {
+test('Password: forgot-password never reveals which emails exist; customers and admins get their own reset page', async () => {
   const { sentMessages } = await import('../utils/mailer.js');
   const before = sentMessages.length;
 
@@ -1104,11 +1160,14 @@ test('Password: forgot-password never reveals which emails exist and only emails
   // identical answer for all three
   assert.equal(unknown.body.message, admin.body.message);
   assert.equal(customer.body.message, admin.body.message);
-  // but only the admin got a (development) email
-  assert.equal(sentMessages.length, before + 1);
-  const mail = sentMessages[sentMessages.length - 1];
-  assert.equal(mail.to, PW.email);
-  assert.match(mail.link, /\/admin\/reset-password\/[a-f0-9]{64}$/);
+  // only the two real accounts got a (development) email, nothing for the unknown address
+  assert.equal(sentMessages.length, before + 2);
+  const [customerMail, adminMail] = sentMessages.slice(before);
+  assert.equal(customerMail.to, 'customer@example.com');
+  assert.match(customerMail.link, /\/reset-password\/[a-f0-9]{64}$/);
+  assert.doesNotMatch(customerMail.link, /\/admin\//);
+  assert.equal(adminMail.to, PW.email);
+  assert.match(adminMail.link, /\/admin\/reset-password\/[a-f0-9]{64}$/);
 
   const badEmail = await api('POST', '/auth/forgot-password', { body: { email: 'not-an-email' } });
   assert.equal(badEmail.status, 400);
@@ -1136,6 +1195,20 @@ test('Password: the emailed link sets a new password once and signs out old sess
   const login = await api('POST', '/auth/login', { body: { email: PW.email, password: 'Fresh12345' } });
   assert.equal(login.status, 200);
   ctx.pwCurrent = 'Fresh12345';
+});
+
+test('Password: a customer resets the password from their emailed link and signs in with the new one', async () => {
+  const { sentMessages } = await import('../utils/mailer.js');
+  const mail = [...sentMessages].reverse().find((m) => m.to === 'customer@example.com');
+  const token = mail.link.split('/').pop();
+
+  const ok = await api('POST', '/auth/reset-password', { body: { token, password: 'Customer12345' } });
+  assert.equal(ok.status, 200);
+  const login = await api('POST', '/auth/login', { body: { email: 'customer@example.com', password: 'Customer12345' } });
+  assert.equal(login.status, 200);
+  ctx.userToken = login.body.data.token; // the reset signed the old session out
+  const reuse = await api('POST', '/auth/reset-password', { body: { token, password: 'Another12345' } });
+  assert.equal(reuse.status, 400);
 });
 
 test('Password: an expired reset link is refused', async () => {

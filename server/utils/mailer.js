@@ -36,13 +36,13 @@ export const sendEmail = async ({ to, subject, text, html }) => {
 };
 
 export const sendPasswordResetEmail = async ({ to, name, link }) => {
-  const subject = 'Reset your Heaven Apparel admin password';
+  const subject = 'Reset your Heaven Apparel password';
   const text =
-    `Hello ${name},\n\nWe received a request to reset your admin password. ` +
+    `Hello ${name},\n\nWe received a request to reset your password. ` +
     `Open this link within 30 minutes to choose a new one:\n\n${link}\n\n` +
     'If you did not ask for this, you can ignore this email; your password will not change.\n\nHeaven Apparel';
   const html =
-    `<p>Hello ${name},</p><p>We received a request to reset your admin password. Click the button within 30 minutes to choose a new one.</p>` +
+    `<p>Hello ${name},</p><p>We received a request to reset your password. Click the button within 30 minutes to choose a new one.</p>` +
     `<p><a href="${link}" style="background:#6B1D2A;color:#fff;padding:12px 22px;text-decoration:none;display:inline-block">Reset password</a></p>` +
     `<p>Or paste this link into your browser:<br>${link}</p>` +
     '<p>If you did not ask for this, you can ignore this email; your password will not change.</p><p>Heaven Apparel</p>';

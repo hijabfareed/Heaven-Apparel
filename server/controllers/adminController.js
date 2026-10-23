@@ -169,3 +169,31 @@ export const resetAdminPassword = asyncHandler(async (req, res) => {
   await target.save();
   sendSuccess(res, null, `Password reset for ${target.name}`);
 });
+
+// ---------------------------------------------------------------------------
+// CUSTOMERS
+// GET /api/admin/customers  -> shopper accounts with how many orders they placed
+// and what they have spent (sum of all their orders).
+// ---------------------------------------------------------------------------
+export const getCustomers = asyncHandler(async (req, res) => {
+  const customers = await User.find({ role: 'user' }).select('name email createdAt').sort({ createdAt: -1 }).limit(500).lean();
+  const stats = await Order.aggregate([
+    { $match: { user: { $in: customers.map((c) => c._id) } } },
+    { $group: { _id: '$user', orderCount: { $sum: 1 }, totalSpent: { $sum: '$total' }, lastOrderAt: { $max: '$createdAt' } } },
+  ]);
+  const byUser = new Map(stats.map((s) => [String(s._id), s]));
+
+  const rows = customers.map((c) => {
+    const s = byUser.get(String(c._id));
+    return {
+      _id: c._id,
+      name: c.name,
+      email: c.email,
+      joinedAt: c.createdAt,
+      orderCount: s?.orderCount || 0,
+      totalSpent: s?.totalSpent || 0,
+      lastOrderAt: s?.lastOrderAt || null,
+    };
+  });
+  sendSuccess(res, { customers: rows });
+});

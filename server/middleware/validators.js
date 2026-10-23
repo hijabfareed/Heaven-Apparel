@@ -128,3 +128,9 @@ export const resetPasswordRules = [
 ];
 // A super admin sets a temporary password for another admin
 export const adminResetRules = [strongPassword('password', 'Temporary password')];
+
+export const reviewRules = [
+  body('rating').isInt({ min: 1, max: 5 }).withMessage('Choose a rating from 1 to 5'),
+  body('title').optional({ values: 'falsy' }).isString().trim().isLength({ max: 80 }).withMessage('Title is too long'),
+  body('comment').isString().trim().isLength({ min: 10, max: 1000 }).withMessage('Review must be 10 to 1000 characters'),
+];
