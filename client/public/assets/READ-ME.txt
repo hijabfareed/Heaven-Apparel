@@ -1,0 +1,15 @@
+THIS is the image folder of the Heaven Apparel website:  client/public/assets
+
+  hero/         home page top slideshow
+  categories/   home page category tiles
+  products/     one photo per product
+  menu/         thumbnails in the menu
+  instagram/    the Instagram "Follow Us" block
+  banners/      bridal feature and newsletter card
+  uploads/      pictures uploaded from the admin panel
+
+To SEE every image with its name and where it is used, open the file
+ALL-WEBSITE-IMAGES.html in the top folder of the project (double-click it).
+
+The other folder "public/assets" at the very top of the project belongs to an old
+prototype. It does NOT contain all the website images.

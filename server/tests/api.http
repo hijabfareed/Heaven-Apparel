@@ -1,0 +1,139 @@
+### ---------------------------------------------------------------------------
+### api.http: manual API requests. Open this file in VS Code with the
+### "REST Client" extension and click "Send Request" above each block.
+### Start the server first (npm run dev in /server).
+### ---------------------------------------------------------------------------
+@base = http://localhost:5000/api
+
+### Health check
+GET {{base}}/health
+
+### Signup (creates a customer)
+POST {{base}}/auth/signup
+Content-Type: application/json
+
+{ "name": "Ayesha Khan", "email": "ayesha@example.com", "password": "Secret123" }
+
+### Login (copy the token from the response into @token below)
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "ayesha@example.com", "password": "Secret123" }
+
+### Admin login (created by `npm run seed`)
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "admin@heavenapparel.pk", "password": "Admin@12345" }
+
+###
+@token = PASTE_TOKEN_HERE
+
+### Who am I? (protected)
+GET {{base}}/auth/me
+Authorization: Bearer {{token}}
+
+### Admin dashboard stats (admin token only, customers get 403)
+GET {{base}}/admin/stats
+Authorization: Bearer {{token}}
+
+### Categories
+GET {{base}}/categories
+
+### Products with filters
+GET {{base}}/products?category=unstitched&size=M&minPrice=5000&maxPrice=15000&sort=price-asc&page=1&limit=8
+
+### Product by slug
+GET {{base}}/products/butter-lawn
+
+### Search + suggestions
+GET {{base}}/products?q=silk
+###
+GET {{base}}/products/suggestions?q=butter
+
+### Cart (protected)
+GET {{base}}/cart
+Authorization: Bearer {{token}}
+
+### Orders (protected)
+GET {{base}}/orders/mine
+Authorization: Bearer {{token}}
+
+### ---------------- Day 18: admin product management (admin token) ----------------
+
+### Create a product (multipart form: also accepts image files in the "images" field)
+POST {{base}}/products
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=X
+
+--X
+Content-Disposition: form-data; name="name"
+
+Sample Product
+--X
+Content-Disposition: form-data; name="fabric"
+
+Cotton Lawn
+--X
+Content-Disposition: form-data; name="description"
+
+A sample product created from the REST client.
+--X
+Content-Disposition: form-data; name="category"
+
+PASTE_CATEGORY_ID
+--X
+Content-Disposition: form-data; name="price"
+
+7500
+--X
+Content-Disposition: form-data; name="stock"
+
+10
+--X
+Content-Disposition: form-data; name="existingImages"
+
+/assets/products/pret-pink-solid.jpg
+--X--
+
+### Admin table query: products assigned to exactly one category, newest first
+GET {{base}}/products?category=sale&exactCategory=true&page=1&limit=10
+
+### ---------------- Day 20: categories + admin accounts (admin token) ----------------
+
+### Categories with product counts (public)
+GET {{base}}/categories?counts=true
+
+### Create a category (multipart; use an "image" file field or imageUrl)
+POST {{base}}/categories
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=X
+
+--X
+Content-Disposition: form-data; name="name"
+
+Bridal Accessories
+--X
+Content-Disposition: form-data; name="description"
+
+Jewellery and potlis to complete the look.
+--X
+Content-Disposition: form-data; name="order"
+
+8
+--X
+Content-Disposition: form-data; name="imageUrl"
+
+/assets/products/formal-gold-embroidered.jpg
+--X--
+
+### List admin accounts (SUPER admin token only)
+GET {{base}}/admin/admins
+Authorization: Bearer {{token}}
+
+### Create a new admin (SUPER admin token only)
+POST {{base}}/admin/admins
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "Second Admin", "email": "second.admin@example.com", "password": "Secret123" }

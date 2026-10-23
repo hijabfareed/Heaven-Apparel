@@ -1,0 +1,55 @@
+// bootstrap-parts.scss
+// PURPOSE: load ONLY the Bootstrap CSS that React-Bootstrap's Modal, Offcanvas,
+// Accordion and Toast need. Importing all of bootstrap.min.css would restyle
+// headings, links, buttons and .container and fight with Tailwind, so we import
+// the individual SCSS "partials" instead.
+//
+// DATA FLOW: main.jsx imports this file once -> Vite compiles it with Sass ->
+// the resulting CSS is injected into the page before our Tailwind styles.
+
+// 1) Bootstrap's helper functions must come first (variables use them).
+@import 'bootstrap/scss/functions';
+
+// 2) Our overrides. Because Bootstrap variables use !default, any value we set
+//    BEFORE importing the variables file wins. This is how we theme Bootstrap.
+$font-family-sans-serif: 'Inter', system-ui, sans-serif;
+$body-color: #1d1b19;
+$body-bg: #fbf9f4;
+$border-radius: 0;
+$border-radius-sm: 0;
+$border-radius-lg: 0;
+$border-color: #e6dfd2;
+$primary: #c2a46f;
+
+$modal-content-border-width: 0;
+$modal-backdrop-opacity: 0.55;
+$offcanvas-horizontal-width: 420px;
+$offcanvas-border-width: 0;
+
+$accordion-button-active-bg: transparent;
+$accordion-button-active-color: #1d1b19;
+$accordion-button-focus-box-shadow: none;
+$accordion-border-color: #e6dfd2;
+$accordion-button-padding-x: 0;
+$accordion-body-padding-x: 0;
+
+$toast-background-color: #1d1b19;
+$toast-color: #f8f4ec;
+$toast-border-width: 0;
+$toast-max-width: 360px;
+
+// 3) The rest of Bootstrap's foundations (no CSS is output by these files).
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/variables-dark';
+@import 'bootstrap/scss/maps';
+@import 'bootstrap/scss/mixins';
+
+// 4) The CSS we actually ship: CSS variables, fade/collapse transitions,
+//    the close button and the four components we use.
+@import 'bootstrap/scss/root';
+@import 'bootstrap/scss/transitions';
+@import 'bootstrap/scss/close';
+@import 'bootstrap/scss/modal';
+@import 'bootstrap/scss/offcanvas';
+@import 'bootstrap/scss/accordion';
+@import 'bootstrap/scss/toasts';

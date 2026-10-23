@@ -1,0 +1,122 @@
+/* ---------------------------------------------------------------------------
+   index.css
+   Tailwind entry + global look: cream page with soft warm glows, a gold
+   diamond divider, a Mughal-style lattice pattern for maroon sections, arch
+   (mehrab) image frames, slider helpers and scroll-reveal.
+--------------------------------------------------------------------------- */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-ivory font-sans text-ink antialiased;
+    /* Two soft gold glows so the cream is never flat */
+    background-image:
+      radial-gradient(circle at 0% 0%, rgba(184, 146, 79, 0.12), transparent 38%),
+      radial-gradient(circle at 100% 22%, rgba(184, 146, 79, 0.08), transparent 42%);
+    background-repeat: no-repeat;
+  }
+  h1, h2, h3, h4 { @apply font-serif; }
+  /* Keyboard users get a clear focus ring, mouse users do not */
+  :focus-visible { @apply outline-2 outline-offset-2 outline-gold; }
+  img { @apply block; }
+}
+
+@layer components {
+  /* Gold diamond divider used under section headings */
+  .gold-rule {
+    position: relative;
+    display: block;
+    width: 132px;
+    height: 12px;
+    margin: 14px auto 0;
+    background:
+      linear-gradient(#B8924F, #B8924F) left center / 52px 1px no-repeat,
+      linear-gradient(#B8924F, #B8924F) right center / 52px 1px no-repeat;
+  }
+  .gold-rule::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    background: #B8924F;
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  /* Lattice (jaali) pattern for maroon sections: newsletter, admin login */
+  .bg-jaali {
+    background-color: #6b1d2a;
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(210, 178, 122, 0.18), transparent 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23D2B27A' stroke-opacity='0.28' stroke-width='1'%3E%3Cpath d='M32 4 60 32 32 60 4 32z'/%3E%3Cpath d='M32 16 48 32 32 48 16 32z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* Neutral warm-cream band with a fine gold dot texture, used between white-cream
+     sections (no pink or maroon tint) */
+  .bg-sand-dots {
+    background-color: #f7f3ea;
+    background-image: radial-gradient(rgba(184, 146, 79, 0.2) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+
+  /* Arch (mehrab) image frame */
+  .arch { border-top-left-radius: 999px; border-top-right-radius: 999px; }
+
+  /* Horizontal slider that hides its scrollbar and snaps card by card */
+  .slider { @apply flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2; scrollbar-width: none; }
+  .slider::-webkit-scrollbar { display: none; }
+  .slider > * { @apply snap-start; }
+}
+
+/* Scroll-reveal: elements start hidden and fade up when `.is-visible` is added
+   by the useReveal hook. Honour users who prefer reduced motion. */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* The floating scroll arrow bobs up and down gently (see ScrollButtons.jsx) */
+@keyframes arrowFloat {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(3px); }
+}
+.arrow-float { animation: arrowFloat 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .arrow-float { animation: none; }
+}
+
+/* ---------------------------------------------------------------------------
+   Admin area (.admin-area is set on the admin layout's main area):
+   text is one step bigger and bold, and icons are bigger and thicker.
+   These rules only apply inside the admin panel, not on the storefront.
+   --------------------------------------------------------------------------- */
+.admin-area .text-xs { font-size: 0.875rem; line-height: 1.25rem; font-weight: 700; }
+.admin-area .text-sm { font-size: 1rem; line-height: 1.5rem; font-weight: 700; }
+.admin-area .text-base { font-size: 1.125rem; line-height: 1.75rem; font-weight: 700; }
+.admin-area .text-lg { font-size: 1.3rem; line-height: 1.9rem; font-weight: 700; }
+.admin-area .text-2xl { font-size: 2rem; line-height: 2.4rem; font-weight: 700; }
+.admin-area .text-3xl { font-size: 2.5rem; line-height: 2.8rem; font-weight: 700; }
+.admin-area h1, .admin-area h2, .admin-area h3, .admin-area h4 { font-weight: 700; }
+.admin-area svg { stroke-width: 2.2; }
+.admin-area svg.h-3 { height: 1.05rem; }
+.admin-area svg.h-3\.5 { height: 1.25rem; }
+.admin-area svg.w-3\.5 { width: 1.25rem; }
+.admin-area svg.w-3 { width: 1.05rem; }
+.admin-area svg.h-4 { height: 1.4rem; }
+.admin-area svg.w-4 { width: 1.4rem; }
+.admin-area svg.h-5 { height: 1.7rem; }
+.admin-area svg.w-5 { width: 1.7rem; }
+.admin-area svg.h-6 { height: 2.1rem; }
+.admin-area svg.w-6 { width: 2.1rem; }
+.admin-area svg.h-8 { height: 2.6rem; }
+.admin-area svg.w-8 { width: 2.6rem; }
+
+/* Descriptions and paragraphs stay normal weight in the admin area. Only headings, labels,
+   buttons and lines that are explicitly marked bold/semibold/medium keep their weight. */
+.admin-area p:not(.font-bold):not(.font-semibold):not(.font-medium) { font-weight: 400; }
+.admin-area textarea { font-weight: 400 !important; }
