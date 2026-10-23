@@ -1,16 +1,13 @@
-// NewInTabs: "New in" products, one tab per category.
-// Follows the WAI-ARIA tabs pattern: arrow keys move between tabs,
-// only the active tab is in the Tab order, and the panel is labelled by its tab.
-
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import ProductCard from './ProductCard'
 import { products } from '../data/products'
 
 const tabs = [
+  { id: 'all', label: 'All New In' },
   { id: 'unstitched', label: 'Unstitched' },
-  { id: 'pret', label: 'Ready to wear' },
-  { id: 'formal', label: 'Formal' },
+  { id: 'pret', label: 'Luxury Pret' },
+  { id: 'formal', label: 'Formals' },
   { id: 'shawl', label: 'Shawls' },
 ]
 
@@ -18,11 +15,11 @@ export default function NewInTabs() {
   const [active, setActive] = useState(tabs[0].id)
   const tabRefs = useRef({})
 
-  // New arrivals first, then the rest of the category, 10 per tab (two desktop rows)
-  const items = products
-    .filter((p) => p.category === active)
-    .sort((a, b) => Number(b.isNew) - Number(a.isNew) || a.order - b.order)
-    .slice(0, 10)
+  const filtered = active === 'all'
+    ? products.filter((p) => p.isNew || p.off === 0)
+    : products.filter((p) => p.category === active)
+
+  const items = filtered.slice(0, 8)
 
   const onKeyDown = (e) => {
     const i = tabs.findIndex((t) => t.id === active)
@@ -37,17 +34,17 @@ export default function NewInTabs() {
     tabRefs.current[next.id]?.focus()
   }
 
+  const seeAllUrl = active === 'all' ? '/shop?sort=new' : `/shop?cat=${active}&sort=new`
+
   return (
-    <section className="section" aria-labelledby="arrivals-title">
+    <section className="section new-arrivals-section" aria-labelledby="arrivals-title">
       <div className="container">
-        <div className="section-head">
-          <h2 id="arrivals-title">New this season</h2>
-          <Link to={`/shop?cat=${active}&sort=new`} className="link-btn">
-            See all {tabs.find((t) => t.id === active).label.toLowerCase()}
-          </Link>
+        <div className="module-header">
+          <h2 id="arrivals-title" className="module-title">NEW ARRIVALS</h2>
+          <p className="module-subtitle">Freshly unveiled couture silhouettes &amp; signature season drops</p>
         </div>
 
-        <div className="tabs" role="tablist" aria-label="Category" onKeyDown={onKeyDown}>
+        <div className="tabs" role="tablist" aria-label="New arrivals category" onKeyDown={onKeyDown}>
           {tabs.map((t) => (
             <button
               key={t.id}
@@ -58,7 +55,7 @@ export default function NewInTabs() {
               aria-selected={active === t.id}
               aria-controls="newin-panel"
               tabIndex={active === t.id ? 0 : -1}
-              className="tab"
+              className={`tab ${active === t.id ? 'is-active' : ''}`}
               onClick={() => setActive(t.id)}
             >
               {t.label}
@@ -70,6 +67,12 @@ export default function NewInTabs() {
           {items.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
+        </div>
+
+        <div className="module-footer-action">
+          <Link to={seeAllUrl} className="btn btn-outline-wide">
+            View All New Arrivals
+          </Link>
         </div>
       </div>
     </section>

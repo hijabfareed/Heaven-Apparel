@@ -52,41 +52,53 @@ export default function Hero() {
             src={s.image}
             alt={s.alt}
             style={{ objectPosition: s.focus }}
-            // All slides load up front (hidden ones too) so each is ready before it fades in
             fetchpriority={i === 0 ? 'high' : 'low'}
           />
           <div className="hero-copy">
-            <p className="hero-title">{s.title}</p>
+            {s.eyebrow && <span className="hero-eyebrow">{s.eyebrow}</span>}
+            <h1 className="hero-title">{s.title}</h1>
             <p className="hero-sub">{s.sub}</p>
-            <Link to={s.to} className="hero-shop" tabIndex={i === index ? 0 : -1}>
-              Shop now
-            </Link>
+            <div className="hero-actions">
+              <Link to={s.to} className="hero-btn" tabIndex={i === index ? 0 : -1}>
+                <span>{s.cta || 'Shop Now'}</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </Link>
+            </div>
           </div>
         </div>
       ))}
 
       <button type="button" className="hero-arrow hero-prev" onClick={() => go(index - 1)} aria-label="Previous slide">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-          <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="1.4" />
+          <path d="M15 19l-7-7 7-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
       <button type="button" className="hero-arrow hero-next" onClick={() => go(index + 1)} aria-label="Next slide">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-          <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="1.4" />
+          <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
 
-      <div className="hero-dots">
-        {heroSlides.map((s, i) => (
-          <button
-            key={s.id}
-            type="button"
-            className={i === index ? 'is-active' : ''}
-            onClick={() => go(i)}
-            aria-label={`Show slide ${i + 1}: ${s.title}`}
-            aria-current={i === index}
-          />
-        ))}
+      <div className="hero-controls">
+        <div className="hero-counter" aria-hidden="true">
+          <span className="current">{String(index + 1).padStart(2, '0')}</span>
+          <span className="divider">/</span>
+          <span className="total">{String(count).padStart(2, '0')}</span>
+        </div>
+        <div className="hero-dots">
+          {heroSlides.map((s, i) => (
+            <button
+              key={s.id}
+              type="button"
+              className={i === index ? 'is-active' : ''}
+              onClick={() => go(i)}
+              aria-label={`Show slide ${i + 1}: ${s.title}`}
+              aria-current={i === index}
+            />
+          ))}
+        </div>
       </div>
     </section>
   )

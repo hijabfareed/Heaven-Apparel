@@ -8,38 +8,35 @@
 // TOUCH NOTE: phones have no hover. The first tap on a closed bolt opens it
 // (we cancel the navigation), the second tap on the open bolt follows the link.
 
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { bolts } from '../data/site'
 
 export default function BoltHero() {
-  const [active, setActive] = useState(0)
-
   return (
-    <div className="bolts" role="list">
-      {bolts.map((bolt, i) => (
+    <div className="collections-grid" role="list">
+      {bolts.map((bolt) => (
         <Link
           key={bolt.id}
           to={bolt.to}
           role="listitem"
-          className={`bolt ${active === i ? 'is-active' : ''}`}
-          style={{ '--i': i }} // CSS reads --i to stagger the unroll animation
-          onMouseEnter={() => setActive(i)}
-          onFocus={() => setActive(i)}
-          onClick={(e) => {
-            if (active !== i) {
-              e.preventDefault() // first tap only opens the bolt
-              setActive(i)
-            }
-          }}
+          className="collection-card"
           aria-label={`${bolt.title}: ${bolt.line}`}
         >
-          <img className="bolt-img" src={bolt.image} alt="" loading="lazy" decoding="async" />
-          <span className="bolt-label">
-            <span className="bolt-title">{bolt.title}</span>
-            <span className="bolt-line">{bolt.line}</span>
-            <span className="bolt-cta">Shop {bolt.title.toLowerCase()}</span>
-          </span>
+          <div className="collection-media">
+            <img className="collection-img" src={bolt.image} alt={bolt.title} loading="lazy" decoding="async" />
+            <div className="collection-overlay" />
+          </div>
+          <div className="collection-content">
+            <span className="collection-eyebrow">Collection</span>
+            <h3 className="collection-title">{bolt.title}</h3>
+            <p className="collection-desc">{bolt.line}</p>
+            <span className="collection-cta">
+              <span>Explore</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+          </div>
         </Link>
       ))}
     </div>

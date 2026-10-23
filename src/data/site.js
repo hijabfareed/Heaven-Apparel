@@ -1,143 +1,257 @@
-// Site-wide settings in ONE place.
-// Change a value here and every page that uses it updates.
-// All contact details below are PLACEHOLDERS: replace them with the client's real ones.
+// Site-wide settings for Heaven Apparel (Pakistan Luxury Store)
+// Matching pk.zainabchottani.com structure, typography, and collections.
 
 export const site = {
   name: 'Heaven Apparel',
-  tagline: "Women's fabric and clothing",
-  whatsapp: '923000000000', // international format, no + or spaces
+  subBrand: 'Haute Couture',
+  tagline: "Exclusive & Luxury Clothing Brand",
+  whatsapp: '923000000000',
   whatsappDisplay: '+92 300 0000000',
-  email: 'hello@heavenapparel.example',
-  hours: 'Monday to Saturday, 10 am to 8 pm',
+  email: 'care@heavenapparel.pk',
+  hours: 'Monday to Saturday, 10:00 AM – 8:00 PM PKT',
+  address: 'Fashion Avenue, Gulberg III, Lahore, Pakistan',
+  description: "Heaven Apparel's exclusive, classy, and beautiful collections involve all kinds of clothing like new arrivals, unstitched luxury lawn, casual pret, luxury pret, festive formals, and royal bridal couture. Crafted with the finest pure fabrics, intricate zardozi hand embroidery, and contemporary Pakistani silhouettes.",
 }
 
-// Delivery rules. The cart drawer's progress bar and the checkout total both read these.
+// Delivery rules for Pakistan store
 export const shipping = {
   freeOver: 3000,
   fee: 250,
+  flatRate: 250,
 }
 
-// Navigation. `sub` items create the dropdown under a top-level link.
-// Every `to` is a normal URL: the Shop page reads the query string (?cat=...) to filter.
+// Navigation matching pk.zainabchottani.com
 export const nav = [
-  { label: 'New arrivals', to: '/shop?sort=new' },
+  { label: 'New Arrivals', to: '/shop?sort=new' },
   {
     label: 'Unstitched',
     to: '/shop?cat=unstitched',
     sub: [
-      { label: 'Embroidered', to: '/shop?cat=unstitched&work=Embroidered' },
-      { label: 'Printed', to: '/shop?cat=unstitched&work=Printed' },
-      { label: 'Printed and embroidered', to: '/shop?cat=unstitched&work=Printed%20%26%20Embroidered' },
-      { label: '1 piece', to: '/shop?cat=unstitched&pieces=1' },
-      { label: '2 piece', to: '/shop?cat=unstitched&pieces=2' },
-      { label: '3 piece', to: '/shop?cat=unstitched&pieces=3' },
+      { label: 'All Unstitched', to: '/shop?cat=unstitched' },
+      { label: 'Embroidered Luxury Lawn', to: '/shop?cat=unstitched&work=Embroidered' },
+      { label: 'Printed & Embroidered', to: '/shop?cat=unstitched&work=Printed%20%26%20Embroidered' },
+      { label: 'Cotton Karandi & Chiffon', to: '/shop?cat=unstitched&fabric=karandi,chiffon' },
+      { label: '3 Piece Suits', to: '/shop?cat=unstitched&pieces=3' },
     ],
   },
   {
-    label: 'Ready to wear',
-    to: '/shop?cat=pret',
+    label: 'Casual Pret',
+    to: '/shop?cat=pret&work=Solid',
     sub: [
-      { label: 'Embroidered', to: '/shop?cat=pret&work=Embroidered' },
-      { label: 'Printed', to: '/shop?cat=pret&work=Printed' },
-      { label: 'Solid', to: '/shop?cat=pret&work=Solid' },
-      { label: 'Trousers', to: '/shop?cat=bottom' },
+      { label: 'All Casual Pret', to: '/shop?cat=pret' },
+      { label: 'Solid Co-ords', to: '/shop?cat=pret&work=Solid' },
+      { label: 'Printed Kurtas', to: '/shop?cat=pret&work=Printed' },
+      { label: 'Trousers & Bottoms', to: '/shop?cat=bottom' },
     ],
   },
-  { label: 'Formal', to: '/shop?cat=formal' },
+  {
+    label: 'Luxury Pret',
+    to: '/shop?cat=pret&work=Embroidered',
+    sub: [
+      { label: 'All Luxury Pret', to: '/shop?cat=pret&work=Embroidered' },
+      { label: 'Silk & Raw Silk Sets', to: '/shop?cat=pret&work=Embroidered' },
+      { label: 'Kaftans & Tunics', to: '/shop?cat=pret' },
+      { label: 'Festive Pret', to: '/shop?cat=pret&work=Embroidered' },
+    ],
+  },
+  {
+    label: 'Formals',
+    to: '/shop?cat=formal',
+    sub: [
+      { label: 'All Formals', to: '/shop?cat=formal' },
+      { label: 'Semi Formals', to: '/shop?cat=formal' },
+      { label: 'Embellished Peshwas', to: '/shop?cat=formal' },
+      { label: 'Pure Chiffon & Mukesh', to: '/shop?cat=formal&fabric=chiffon' },
+    ],
+  },
+  {
+    label: 'Bridals',
+    to: '/shop?cat=formal',
+    sub: [
+      { label: 'Bespoke Bridal Couture', to: '/shop?cat=formal' },
+      { label: 'Barat & Walima Lehengas', to: '/shop?cat=formal' },
+      { label: 'Mehndi & Mayun Ensembles', to: '/shop?cat=formal' },
+      { label: 'Book Bridal Appointment', to: '/contact' },
+    ],
+  },
   {
     label: 'Shawls',
     to: '/shop?cat=shawl',
     sub: [
-      { label: 'Wool and pashmina', to: '/shop?cat=shawl&fabric=wool' },
-      { label: 'Karandi and lawn', to: '/shop?cat=shawl&fabric=karandi,lawn' },
+      { label: 'Pure Pashmina & Wool', to: '/shop?cat=shawl&fabric=wool' },
+      { label: 'Embroidered Velvet Shawls', to: '/shop?cat=shawl' },
+      { label: 'Karandi & Chiffon Wraps', to: '/shop?cat=shawl&fabric=karandi' },
     ],
   },
   {
-    label: 'Sale',
+    label: 'Special Offers',
     to: '/shop?sale=1',
+    isSale: true,
     sub: [
-      { label: 'Up to 40% off', to: '/shop?sale=1&sort=discount' },
-      { label: 'Unstitched on sale', to: '/shop?sale=1&cat=unstitched' },
-      { label: 'Ready to wear on sale', to: '/shop?sale=1&cat=pret' },
-      { label: 'Formal on sale', to: '/shop?sale=1&cat=formal' },
-      { label: 'Shawls on sale', to: '/shop?sale=1&cat=shawl' },
+      { label: 'Up to 40% Off', to: '/shop?sale=1&sort=discount' },
+      { label: 'Unstitched on Sale', to: '/shop?sale=1&cat=unstitched' },
+      { label: 'Pret on Sale', to: '/shop?sale=1&cat=pret' },
+      { label: 'Formals on Sale', to: '/shop?sale=1&cat=formal' },
     ],
   },
 ]
 
-// Slides in the home page hero. `image` is a file in public/assets/hero/
-// (see public/assets/CREDITS.md); replace them with the brand's own campaign shots.
-// `align` puts the text on the left or right, away from the model.
-// `focus` is the part of the photo to keep in view when a phone crops it.
+// Campaign Hero Slides (pk.zainabchottani.com fashion campaigns)
 export const heroSlides = [
   {
-    id: 'formal',
-    image: '/assets/hero/bridal-red.jpg',
-    alt: 'A bride in a red dupatta and maroon velvet with gold jewellery',
-    focus: '68% 30%',
-    title: 'Noor-e-Shaam',
+    id: 'bridal-couture',
+    image: '/assets/hero/bridal-couture.jpg',
+    alt: 'Heaven Apparel Kehkashan Bridal Couture Collection',
+    focus: '80% 30%',
+    eyebrow: 'Heaven Apparel',
+    title: 'Kehkashan',
     sub: 'Bridal & Formals',
+    cta: 'Shop Now',
     to: '/shop?cat=formal',
     align: 'left',
   },
   {
-    id: 'unstitched',
-    image: '/assets/hero/formal-green-wall.jpg',
-    alt: 'A woman in a green embroidered outfit and dupatta against a lit wooden wall',
-    focus: '47% 30%',
-    title: 'Sabz Mehfil',
-    sub: 'Embroidered collection',
-    to: '/shop?cat=unstitched&work=Embroidered',
+    id: 'luxury-pret',
+    image: '/assets/hero/pret-luxury.jpg',
+    alt: 'Heaven Apparel Summer Edition Luxury Pret',
+    focus: '25% 30%',
+    eyebrow: 'Heaven Apparel',
+    title: 'Summer Edition',
+    sub: 'Luxury Pret 2026',
+    cta: 'Shop Now',
+    to: '/shop?cat=pret',
     align: 'right',
   },
   {
-    id: 'sale',
-    image: '/assets/hero/red-autumn.jpg',
-    alt: 'A woman in a red embroidered outfit by a lake in autumn',
-    focus: '25% 30%',
-    title: 'Winter Sale',
-    sub: 'Up to 40% off',
-    to: '/shop?sale=1',
-    align: 'right',
+    id: 'wild-bloom',
+    image: '/assets/hero/festive-luxury.jpg',
+    alt: 'Heaven Apparel Wild Bloom Floral Festive Collection',
+    focus: '60% 30%',
+    eyebrow: 'Heaven Apparel',
+    title: 'Wild Bloom',
+    sub: 'Festive & Lawn',
+    cta: 'Shop Now',
+    to: '/shop?cat=unstitched&work=Embroidered',
+    align: 'left',
+  },
+  {
+    id: 'heritage-festive',
+    image: '/assets/hero/bridal-luxury.jpg',
+    alt: 'Heaven Apparel Dastaan-e-Khaas Royal Festive Couture',
+    focus: '50% 35%',
+    eyebrow: 'Heaven Apparel',
+    title: 'Dastaan-e-Khaas',
+    sub: 'Royal Festive Couture',
+    cta: 'Shop Now',
+    to: '/shop?cat=formal',
+    align: 'center',
   },
 ]
 
-// The five panels in the home page collections section. `image` is a photo
-// from public/assets/products/; `focus` keeps the outfit in view when cropped.
-export const bolts = [
+// Categories Module (Banners from pk.zainabchottani.com)
+export const categoryModules = [
   {
     id: 'unstitched',
-    title: 'Unstitched',
-    line: 'Cloth by the suit, for your own tailor.',
+    title: 'UNSTITCHED',
+    subtitle: 'Luxury Lawn & Karandi Suits',
+    image: '/assets/categories/cat-unstitched.webp',
     to: '/shop?cat=unstitched',
-    image: '/assets/products/unstitched-teal-embroidered.jpg',
+    btnText: 'View All',
   },
   {
-    id: 'pret',
-    title: 'Ready to wear',
-    line: 'Stitched and ready for tomorrow.',
-    to: '/shop?cat=pret',
-    image: '/assets/products/pret-red-embroidered.jpg',
+    id: 'casual-pret',
+    title: 'CASUAL PRET',
+    subtitle: 'Daily Sophistication & Solids',
+    image: '/assets/categories/cat-casual-pret.webp',
+    to: '/shop?cat=pret&work=Solid',
+    btnText: 'View All',
   },
   {
-    id: 'formal',
-    title: 'Formal',
-    line: 'Chiffon and embellishment for the evening.',
+    id: 'luxury-pret',
+    title: 'LUXURY PRET',
+    subtitle: 'Embellished Silk & Chiffon',
+    image: '/assets/categories/cat-luxury-pret.webp',
+    to: '/shop?cat=pret&work=Embroidered',
+    btnText: 'View All',
+  },
+  {
+    id: 'semi-formals',
+    title: 'SEMI FORMALS',
+    subtitle: 'Festive Evening Wear',
+    image: '/assets/categories/cat-semi-formals.webp',
     to: '/shop?cat=formal',
-    image: '/assets/products/formal-dpink-embroidered.jpg',
+    btnText: 'View All',
   },
   {
-    id: 'shawl',
-    title: 'Shawls',
-    line: 'Wool, pashmina and karandi for the cold months.',
-    to: '/shop?cat=shawl',
-    image: '/assets/products/shawl-navy-embroidered.jpg',
+    id: 'formals',
+    title: 'FORMALS',
+    subtitle: 'Handcrafted Peshwas & Sets',
+    image: '/assets/categories/cat-formals.webp',
+    to: '/shop?cat=formal',
+    btnText: 'View All',
   },
   {
-    id: 'sale',
-    title: 'Sale',
-    line: 'Up to 40% off winter and summer cloth.',
-    to: '/shop?sale=1',
-    image: '/assets/products/unstitched-pink-printed.jpg',
+    id: 'bridals',
+    title: 'BRIDALS',
+    subtitle: 'Regal Couture & Lehengas',
+    image: '/assets/categories/cat-bridals.webp',
+    to: '/shop?cat=formal',
+    btnText: 'View All',
   },
 ]
+
+// Couture Module details
+export const coutureModule = {
+  title: 'HEAVEN COUTURE',
+  subtitle: 'Bespoke Handcrafted Bridal & Formal Masterpieces',
+  description: 'Step into the realm of timeless opulence. Each bridal ensemble is custom-created with centuries-old hand zardozi, dabka, and tilla artistry on pure organza and raw silk fabrics.',
+  image: '/assets/banners/banner-couture.webp',
+  to: '/shop?cat=formal',
+  ctaText: 'Shop Now',
+  inquireText: 'Book Bridal Appointment',
+}
+
+// Spotted / Editorial Lookbook Module
+export const spottedItems = [
+  {
+    id: 'look-1',
+    name: 'Eden Embroidered Ensemble',
+    category: 'Formals',
+    price: 'Rs. 39,500',
+    image: '/assets/products/formal-dpink-embroidered.jpg',
+    to: '/shop?cat=formal',
+  },
+  {
+    id: 'look-2',
+    name: 'Emerald Muse Peshwas',
+    category: 'Luxury Pret',
+    price: 'Rs. 49,500',
+    image: '/assets/products/formal-teal-embroidered.jpg',
+    to: '/shop?cat=pret',
+  },
+  {
+    id: 'look-3',
+    name: 'Afrozah Chiffon Edit',
+    category: 'Festive Formals',
+    price: 'Rs. 58,000',
+    image: '/assets/products/formal-lilac-embroidered.jpg',
+    to: '/shop?cat=formal',
+  },
+  {
+    id: 'look-4',
+    name: 'Mareena Velvet Shawl Look',
+    category: 'Heritage Shawls',
+    price: 'Rs. 28,500',
+    image: '/assets/products/shawl-black-embroidered.jpg',
+    to: '/shop?cat=shawl',
+  },
+]
+
+// Keeping bolts export for backwards compatibility
+export const bolts = categoryModules.slice(0, 5).map(c => ({
+  id: c.id,
+  title: c.title,
+  line: c.subtitle,
+  to: c.to,
+  image: c.image,
+}))

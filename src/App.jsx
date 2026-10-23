@@ -11,6 +11,7 @@ import Shop from './pages/Shop'
 import Product from './pages/Product'
 import Checkout from './pages/Checkout'
 import Contact from './pages/Contact'
+import Fabrics from './pages/Fabrics'
 import NotFound from './pages/NotFound'
 
 // React Router changes the page but doesn't scroll to the top by itself.
@@ -38,6 +39,7 @@ export default function App() {
           <Route path="/product/:id" element={<Product />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/fabrics" element={<Fabrics />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

@@ -14,6 +14,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import ProductCard from '../components/ProductCard'
+import SaleTags from '../components/SaleTags'
 import { matchesQuery } from '../components/SearchPanel'
 import { products, categories, fabrics, fabricById, workTypes, categoryLabel } from '../data/products'
 import { useStore } from '../context/StoreContext'
@@ -124,6 +125,9 @@ export default function Shop() {
   const title = saved ? 'Your wishlist' : q ? `Results for "${q}"` : cat ? categoryLabel(cat) : onSale ? 'Sale' : 'All products'
 
   return (
+    <>
+    {/* Sale landing: the discount tags sit above the grid until a level is picked */}
+    {onSale && !off && <SaleTags />}
     <div className="container shop">
       <header className="shop-head">
         <h1>{title}</h1>
@@ -269,5 +273,6 @@ export default function Shop() {
         </div>
       </div>
     </div>
+    </>
   )
 }

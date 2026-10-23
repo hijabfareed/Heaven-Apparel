@@ -56,6 +56,7 @@ export default function ProductForm() {
   const [files, setFiles] = useState([]); // newly chosen files: { file, preview }
   const [linkText, setLinkText] = useState('');
   const [errors, setErrors] = useState({});
+  const [submitted, setSubmitted] = useState(false); // after the first save attempt, errors update as the user fixes them
   const [serverError, setServerError] = useState('');
   const [saving, setSaving] = useState(false);
   // useRef: the hidden <input type="file"> so a button can open the file picker
@@ -148,8 +149,15 @@ export default function ProductForm() {
     return next;
   };
 
+  // useEffect: once the user has tried to save, re-check the form on every change so that a fixed
+  // field stops showing its error straight away (and the banner goes once everything is fine)
+  useEffect(() => {
+    if (submitted) setErrors(validate());
+  }, [form, kept, files, submitted]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const onSubmit = async (e) => {
     e.preventDefault();
+    setSubmitted(true);
     const found = validate();
     setErrors(found);
     setServerError('');
