@@ -41,6 +41,8 @@ export const config = {
     pass: env.SMTP_PASS,
     from: env.MAIL_FROM || 'Heaven Apparel <no-reply@heavenapparel.pk>',
   },
+  // Resend sends email over HTTPS, so it works on hosts that block SMTP ports
+  resendApiKey: env.RESEND_API_KEY,
   cloudinary: {
     cloudName: env.CLOUDINARY_CLOUD_NAME,
     apiKey: env.CLOUDINARY_API_KEY,
