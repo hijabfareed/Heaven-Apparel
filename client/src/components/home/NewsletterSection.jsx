@@ -60,9 +60,9 @@ export default function NewsletterSection() {
               <p className="mt-4 text-[11px] text-ivory/60">{news.note}</p>
             </div>
 
-            {/* ---------- Arch photo (large screens) ---------- */}
-            <div className="relative hidden self-end lg:block">
-              <div className="arch mx-auto mt-10 h-[340px] w-[260px] overflow-hidden ring-2 ring-gold/70">
+            {/* ---------- Arch photo (shown on every screen size) ---------- */}
+            <div className="relative self-end">
+              <div className="arch mx-auto mt-8 h-[240px] w-[190px] overflow-hidden ring-2 ring-gold/70 sm:mt-10 sm:h-[300px] sm:w-[230px] lg:h-[340px] lg:w-[260px]">
                 <img
                   src={news.image}
                   alt=""
