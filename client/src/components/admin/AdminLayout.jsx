@@ -66,7 +66,8 @@ export default function AdminLayout() {
         {/* Logo sits directly on the maroon sidebar (no card behind it) */}
         <Link to="/admin" onClick={() => setDrawerOpen(false)} className="block px-2 text-center">
           <img src="/assets/brand/heaven-apparel-mark.png" alt="Heaven Apparel" className="mx-auto h-16 w-auto" />
-          <span className="mt-3 block text-[10px] uppercase tracking-[0.3em] text-gold-400">Admin Dashboard</span>
+          <span className="mt-3 block font-logo text-[13px] uppercase tracking-[0.18em] text-ivory">Heaven Apparel</span>
+          <span className="mt-1 block text-[10px] uppercase tracking-[0.3em] text-gold-400">Admin Dashboard</span>
         </Link>
       </div>
 
