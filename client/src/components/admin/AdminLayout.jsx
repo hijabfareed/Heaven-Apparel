@@ -63,10 +63,10 @@ export default function AdminLayout() {
   const sidebar = (
     <div className="flex h-full flex-col">
       <div className="p-5">
-        {/* Logo card, like the brand card at the top of the reference dashboard */}
-        <Link to="/admin" onClick={() => setDrawerOpen(false)} className="block rounded-xl bg-ivory px-4 py-5 text-center">
-          <img src="/assets/brand/heaven-apparel-mark.png" alt="Heaven Apparel" className="mx-auto h-14 w-auto" />
-          <span className="mt-2 block text-[10px] uppercase tracking-[0.3em] text-maroon">Admin Dashboard</span>
+        {/* Logo sits directly on the maroon sidebar (no card behind it) */}
+        <Link to="/admin" onClick={() => setDrawerOpen(false)} className="block px-2 text-center">
+          <img src="/assets/brand/heaven-apparel-mark.png" alt="Heaven Apparel" className="mx-auto h-16 w-auto" />
+          <span className="mt-3 block text-[10px] uppercase tracking-[0.3em] text-gold-400">Admin Dashboard</span>
         </Link>
       </div>
 
