@@ -59,7 +59,7 @@ export default function InstagramSection() {
               href={profile}
               target="_blank"
               rel="noreferrer"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-maroon px-9 py-3.5 text-xs font-medium uppercase tracking-[0.22em] text-ivory shadow-soft transition-colors hover:bg-maroon-600"
+              className="mt-8 inline-flex items-center gap-2 border border-maroon px-7 py-4 text-xs font-medium uppercase tracking-[0.2em] text-maroon transition-colors hover:bg-maroon hover:text-ivory"
             >
               {insta.buttonLabel}
             </a>
