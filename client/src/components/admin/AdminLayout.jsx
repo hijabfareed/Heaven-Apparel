@@ -70,7 +70,7 @@ export default function AdminLayout() {
         </Link>
       </div>
 
-      <nav className="flex-1 overflow-y-auto px-3 pb-4" aria-label="Admin">
+      <nav className="thin-scroll flex-1 overflow-y-auto px-3 pb-4" aria-label="Admin">
         {/* allSections.map: a labelled group of links */}
         {allSections.map((section) => (
           <div key={section.title} className="mb-5">
