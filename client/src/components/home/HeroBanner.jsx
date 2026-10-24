@@ -68,7 +68,7 @@ export default function HeroBanner() {
             <img
               src={s.image}
               alt={`${s.script} ${s.caption}`}
-              className={`h-full w-full object-contain sm:object-cover ${active ? 'sm:animate-ken-burns' : ''}`}
+              className={`h-full w-full object-cover ${active ? 'animate-ken-burns' : ''}`}
               style={{ objectPosition: s.position }}
               loading={i === 0 ? 'eager' : 'lazy'}
             />
