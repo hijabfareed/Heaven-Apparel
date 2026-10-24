@@ -22,8 +22,8 @@ function IconLink({ to, onClick, label, title, count, children }) {
   const inner = (
     <>
       {children}
-      {count !== undefined && (
-        <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-black px-1 text-[10px] font-medium leading-none text-white">
+      {count > 0 && (
+        <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-maroon px-1 text-[10px] font-medium leading-none text-white ring-1 ring-ivory">
           {count}
         </span>
       )}
