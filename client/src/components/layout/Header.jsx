@@ -30,7 +30,7 @@ function IconLink({ to, onClick, label, title, count, children }) {
     </>
   );
   // colour is inherited from the header (white over the hero, dark when solid)
-  const cls = 'relative p-2 transition-opacity hover:opacity-70';
+  const cls = 'relative p-1.5 transition-opacity hover:opacity-70 sm:p-2';
   return to ? (
     <Link to={to} aria-label={label} title={title} className={cls}>{inner}</Link>
   ) : (
@@ -111,7 +111,7 @@ export default function Header() {
             : 'border-b border-ivory-200 bg-ivory/95 text-ink backdrop-blur'
         }`}
       >
-        <div className="mx-auto grid max-w-[1500px] grid-cols-[1fr_auto_1fr] items-center px-3 py-3 sm:px-6 lg:px-10">
+        <div className="mx-auto grid max-w-[1500px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-1 px-3 py-3 sm:grid-cols-[1fr_auto_1fr] sm:gap-0 sm:px-6 lg:px-10">
           {/* Left: menu button */}
           <div className="flex items-center">
             <button
@@ -126,7 +126,7 @@ export default function Header() {
 
           {/* Centre: brand name in a Roman-capitals display face */}
           <Link to="/" className="text-center" aria-label={`${site.brandName} home`}>
-            <span className="block whitespace-nowrap font-logo text-[15px] font-medium uppercase tracking-[0.16em] sm:text-2xl sm:tracking-[0.2em] lg:text-[28px]">
+            <span className="block whitespace-nowrap font-logo text-[13px] font-medium uppercase tracking-[0.1em] sm:text-2xl sm:tracking-[0.2em] lg:text-[28px]">
               {site.brandName}
             </span>
           </Link>
