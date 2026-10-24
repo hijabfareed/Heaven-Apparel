@@ -122,3 +122,9 @@
    buttons and lines that are explicitly marked bold/semibold/medium keep their weight. */
 .admin-area p:not(.font-bold):not(.font-semibold):not(.font-medium) { font-weight: 400; }
 .admin-area textarea { font-weight: 400 !important; }
+
+/* Slim scrollbar for the admin sidebar (instead of the wide default bar) */
+.thin-scroll { scrollbar-width: thin; scrollbar-color: rgba(201, 162, 39, 0.45) transparent; }
+.thin-scroll::-webkit-scrollbar { width: 4px; }
+.thin-scroll::-webkit-scrollbar-track { background: transparent; }
+.thin-scroll::-webkit-scrollbar-thumb { background: rgba(201, 162, 39, 0.45); border-radius: 4px; }
