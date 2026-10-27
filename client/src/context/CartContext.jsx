@@ -67,8 +67,12 @@ export function CartProvider({ children }) {
     syncedFor.current = userId;
 
     if (!userId) {
+      // Logged out: drop the signed-in user's cart from memory and from storage.
+      // The guest cart starts empty; without this, the previous user's lines
+      // would be saved as the guest cart and shown to the next visitor.
+      localStorage.removeItem(GUEST_KEY);
       setServerTotals(null);
-      setItems(readGuest());
+      setItems([]);
       setReady(true);
       return;
     }
