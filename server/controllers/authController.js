@@ -97,3 +97,41 @@ export const resetPassword = asyncHandler(async (req, res) => {
   await user.save();
   sendSuccess(res, null, 'Password updated. You can now sign in.');
 });
+
+// POST /api/auth/google   body: { credential }  (the ID token from Google Sign-In)
+// Google checks the token and tells us who the person is. We only trust it when it was
+// issued for OUR client ID and the Google email is verified. Existing customers with the
+// same email are linked; new people get a customer account. Admins must use email + password.
+export const googleLogin = asyncHandler(async (req, res) => {
+  if (!config.googleClientId) throw new ApiError(503, 'Google sign-in is not set up yet');
+  const { credential } = req.body;
+  if (!credential) throw new ApiError(400, 'Missing Google sign-in token');
+
+  const check = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`);
+  if (!check.ok) throw new ApiError(401, 'Google sign-in failed. Please try again.');
+  const info = await check.json();
+  if (info.aud !== config.googleClientId || info.email_verified !== 'true' || !info.email) {
+    throw new ApiError(401, 'Google sign-in failed. Please try again.');
+  }
+
+  const email = info.email.toLowerCase();
+  let user = await User.findOne({ $or: [{ googleId: info.sub }, { email }] });
+
+  if (user && user.role === 'admin') {
+    throw new ApiError(403, 'This is an admin account. Admins sign in with email and password.');
+  }
+  if (user && !user.googleId) {
+    // first Google sign-in for an existing customer: link it (updateOne skips password checks)
+    await User.updateOne({ _id: user._id }, { googleId: info.sub });
+  }
+  if (!user) {
+    user = await User.create({
+      name: (info.name || email.split('@')[0]).slice(0, 60),
+      email,
+      googleId: info.sub,
+      role: 'user',
+    });
+  }
+
+  sendSuccess(res, { user, token: generateToken(user) }, 'Logged in');
+});

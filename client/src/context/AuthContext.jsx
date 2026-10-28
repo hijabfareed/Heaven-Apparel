@@ -11,7 +11,7 @@
 // ---------------------------------------------------------------------------
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { TOKEN_KEY, USER_KEY } from '../services/api.js';
-import { loginRequest, signupRequest, meRequest, changePasswordRequest } from '../services/authService.js';
+import { loginRequest, signupRequest, meRequest, changePasswordRequest, googleLoginRequest } from '../services/authService.js';
 
 const AuthContext = createContext(null);
 
@@ -46,6 +46,7 @@ export function AuthProvider({ children }) {
 
   const login = useCallback(async (credentials) => persist(await loginRequest(credentials)), [persist]);
   const signup = useCallback(async (details) => persist(await signupRequest(details)), [persist]);
+  const loginWithGoogle = useCallback(async (credential) => persist(await googleLoginRequest(credential)), [persist]);
   // Changing the password signs out other sessions, so the server hands back a fresh token to keep this one
   const changePassword = useCallback(
     async (currentPassword, newPassword) => persist(await changePasswordRequest({ currentPassword, newPassword })),
@@ -93,10 +94,11 @@ export function AuthProvider({ children }) {
       isSuperAdmin: user?.role === 'admin' && Boolean(user?.isSuperAdmin),
       login,
       signup,
+      loginWithGoogle,
       changePassword,
       logout,
     }),
-    [user, loading, login, signup, changePassword, logout]
+    [user, loading, login, signup, loginWithGoogle, changePassword, logout]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

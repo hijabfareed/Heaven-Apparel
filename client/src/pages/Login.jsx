@@ -13,11 +13,12 @@ import Container from '../components/ui/Container.jsx';
 import Input from '../components/ui/Input.jsx';
 import PasswordInput from '../components/ui/PasswordInput.jsx';
 import Button from '../components/ui/Button.jsx';
+import GoogleSignInButton, { GOOGLE_CLIENT_ID } from '../components/auth/GoogleSignInButton.jsx';
 
 const EMAIL_REGEX = /^\S+@\S+\.\S+$/;
 
 export default function Login() {
-  const { shopper, login, logout } = useAuth();
+  const { shopper, login, logout, loginWithGoogle } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const from = location.state?.from;
@@ -64,6 +65,17 @@ export default function Login() {
     }
   };
 
+  // Google sign-in: the server checks the token, then we continue like a normal login
+  const onGoogle = async (credential) => {
+    setServerError('');
+    try {
+      await loginWithGoogle(credential);
+      navigate(from || '/', { replace: true });
+    } catch (err) {
+      setServerError(errorMessage(err, 'Google sign-in failed'));
+    }
+  };
+
   return (
     <Container className="py-14 sm:py-20">
       <div className="mx-auto max-w-md border border-ivory-200 bg-white p-8 sm:p-10">
@@ -73,6 +85,12 @@ export default function Login() {
           <p className="mt-6 border border-gold/50 bg-gold-50 px-4 py-3 text-center text-sm" role="status">
             Your password has been updated. Sign in with your new password.
           </p>
+        )}
+        {GOOGLE_CLIENT_ID && (
+          <div className="mt-8">
+            <GoogleSignInButton onCredential={onGoogle} onError={setServerError} />
+            <p className="my-6 text-center text-xs uppercase tracking-widest text-ink-muted">or</p>
+          </div>
         )}
         <form onSubmit={onSubmit} noValidate className="mt-8 space-y-5">
           <Input label="Email" type="email" name="email" autoComplete="email" value={form.email} onChange={onChange} error={errors.email} />

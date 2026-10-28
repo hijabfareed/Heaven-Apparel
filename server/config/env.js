@@ -19,6 +19,8 @@ export const config = {
   // Number of reverse-proxy hops in front of the app (Railway: 1). Rate limits use the client IP.
   trustProxy: Number(env.TRUST_PROXY) || (isProduction ? 1 : 0),
   clientUrl: env.CLIENT_URL || 'http://localhost:5173',
+  // OAuth client ID from Google Cloud (used to check Google sign-in tokens). Empty = Google sign-in off.
+  googleClientId: env.GOOGLE_CLIENT_ID || '',
   // Fallback requested in the brief: a local MongoDB when MONGO_URI is empty.
   mongoUri: env.MONGO_URI || 'mongodb://127.0.0.1:27017/heaven-apparel',
   mongoUriWasProvided: Boolean(env.MONGO_URI),
