@@ -129,7 +129,7 @@ export default function Header() {
             {/* The brand mark is drawn with a CSS mask so it can take the brand maroon (gold over the hero) */}
             <span
               aria-hidden="true"
-              className={`h-7 w-[23px] shrink-0 sm:h-9 sm:w-[30px] lg:h-11 lg:w-[37px] ${overlay ? 'bg-gold' : 'bg-maroon'}`}
+              className={`h-7 w-[23px] shrink-0 sm:h-9 sm:w-[30px] lg:h-11 lg:w-[37px] ${overlay ? 'bg-ivory' : 'bg-maroon'}`}
               style={{ WebkitMaskImage: "url(/assets/brand/heaven-apparel-mark.png)", maskImage: "url(/assets/brand/heaven-apparel-mark.png)", WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', maskPosition: 'center' }}
             />
             <span className="block whitespace-nowrap font-logo text-[13px] font-medium uppercase tracking-[0.1em] sm:text-2xl sm:tracking-[0.2em] lg:text-[28px]">
