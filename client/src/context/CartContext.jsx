@@ -29,8 +29,6 @@ const readGuest = () => {
   }
 };
 
-// Same line (product + size + colour) is the same cart row
-
 // Turn the server response into the shape the UI uses
 const fromServer = (cart) => ({
   items: cart.items.map((l) => ({ ...l, key: l._id })),
