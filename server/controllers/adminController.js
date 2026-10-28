@@ -14,6 +14,8 @@
 import Order from '../models/Order.js';
 import Product from '../models/Product.js';
 import User from '../models/User.js';
+import Cart from '../models/Cart.js';
+import Wishlist from '../models/Wishlist.js';
 import { ApiError, asyncHandler, sendSuccess } from '../utils/apiResponse.js';
 import { ORDER_STATUSES } from '../utils/constants.js';
 import { sendOrderStatusEmail } from '../utils/orderEmail.js';
@@ -175,6 +177,25 @@ export const resetAdminPassword = asyncHandler(async (req, res) => {
 // GET /api/admin/customers  -> shopper accounts with how many orders they placed
 // and what they have spent (sum of all their orders).
 // ---------------------------------------------------------------------------
+// DELETE /api/admin/customers/:id
+// Removes a shopper account with its cart and wishlist. A customer who has placed orders
+// cannot be deleted, so the order history stays intact (order records need the account).
+export const deleteCustomer = asyncHandler(async (req, res) => {
+  if (!mongoose.isValidObjectId(req.params.id)) throw new ApiError(404, 'Customer not found');
+  const target = await User.findOne({ _id: req.params.id, role: 'user' });
+  if (!target) throw new ApiError(404, 'Customer not found');
+
+  const hasOrders = await Order.exists({ user: target._id });
+  if (hasOrders) throw new ApiError(400, 'This customer has orders, so the account cannot be deleted. Order history is kept.');
+
+  await Promise.all([
+    Cart.deleteOne({ user: target._id }),
+    Wishlist.deleteOne({ user: target._id }),
+    User.deleteOne({ _id: target._id }),
+  ]);
+  sendSuccess(res, null, 'Customer account deleted');
+});
+
 export const getCustomers = asyncHandler(async (req, res) => {
   const customers = await User.find({ role: 'user' }).select('name email createdAt googleId').sort({ createdAt: -1 }).limit(500).lean();
   const stats = await Order.aggregate([
