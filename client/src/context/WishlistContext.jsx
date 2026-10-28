@@ -11,6 +11,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useAuth } from './AuthContext.jsx';
 import { useToast } from './ToastContext.jsx';
+import { useLoginPrompt } from './LoginPromptContext.jsx';
 import {
   getServerWishlist, addServerWishlistItem, removeServerWishlistItem, mergeServerWishlist,
 } from '../services/wishlistService.js';
@@ -30,6 +31,7 @@ export function WishlistProvider({ children }) {
   // admins use the admin panel, not the shop: they get the guest wishlist here
   const { shopper: user, loading: authLoading } = useAuth();
   const { show } = useToast();
+  const { askLogin } = useLoginPrompt();
 
   // useState: the saved product ids. A logged-in user's ids are fetched below.
   const [ids, setIds] = useState(readGuest);
@@ -51,7 +53,9 @@ export function WishlistProvider({ children }) {
     syncedFor.current = userId;
 
     if (!userId) {
-      setIds(readGuest());
+      // Logged out: clear the signed-in user's wishlist so it is not saved as the guest list
+      localStorage.removeItem(STORAGE_KEY);
+      setIds([]);
       return;
     }
     (async () => {
@@ -70,6 +74,11 @@ export function WishlistProvider({ children }) {
   // told, and if it refuses, the list is reloaded from the server.
   const toggle = useCallback(
     async (id) => {
+      // guests cannot save products: ask them to log in or create an account
+      if (!user) {
+        askLogin('save items to your wishlist');
+        return;
+      }
       const wished = ids.includes(id);
       show(wished ? 'Removed from your wishlist' : 'Saved to your wishlist');
       setIds((prev) => (wished ? prev.filter((x) => x !== id) : [...prev, id]));
@@ -82,7 +91,7 @@ export function WishlistProvider({ children }) {
         getServerWishlist().then((r) => setIds(r.productIds)).catch(() => {});
       }
     },
-    [ids, user, show]
+    [ids, user, show, askLogin]
   );
 
   // useMemo: the context value only changes when `ids` changes

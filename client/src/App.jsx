@@ -14,6 +14,7 @@ import { WishlistProvider } from './context/WishlistContext.jsx';
 import { CategoriesProvider } from './context/CategoriesContext.jsx';
 import { CartProvider } from './context/CartContext.jsx';
 import { ToastProvider } from './context/ToastContext.jsx';
+import { LoginPromptProvider } from './context/LoginPromptContext.jsx';
 import Layout from './components/layout/Layout.jsx';
 import { ProtectedRoute, AdminRoute, SuperAdminRoute } from './components/layout/ProtectedRoute.jsx';
 import AdminLayout from './components/admin/AdminLayout.jsx';
@@ -53,6 +54,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ToastProvider>
+      <LoginPromptProvider>
       <ContentProvider>
       <AuthProvider>
         <CategoriesProvider>
@@ -127,6 +129,7 @@ export default function App() {
         </CategoriesProvider>
       </AuthProvider>
       </ContentProvider>
+      </LoginPromptProvider>
       </ToastProvider>
     </BrowserRouter>
   );
