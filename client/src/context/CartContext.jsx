@@ -9,6 +9,7 @@
 // ---------------------------------------------------------------------------
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useAuth } from './AuthContext.jsx';
+import { useLoginPrompt } from './LoginPromptContext.jsx';
 import {
   getServerCart, addServerItem, updateServerItem, removeServerItem, clearServerCart, mergeServerCart,
 } from '../services/cartService.js';
@@ -40,6 +41,7 @@ const fromServer = (cart) => ({
 export function CartProvider({ children }) {
   // admins use the admin panel, not the shop: they get the guest cart here, never a server cart
   const { shopper: user, loading: authLoading } = useAuth();
+  const { askLogin } = useLoginPrompt();
 
   // useState: the lines shown in the UI, the server totals and whether the drawer is open
   const [items, setItems] = useState(readGuest);
@@ -110,25 +112,9 @@ export function CartProvider({ children }) {
         if (user) {
           applyServer(await addServerItem({ productId: product._id, size, color, quantity }));
         } else {
-          if (product.stock < 1) return { ok: false, message: `${product.name} is out of stock` };
-          setItems((prev) => {
-            const key = lineKey(product._id, size, color);
-            const existing = prev.find((l) => l.key === key);
-            if (existing) {
-              // map: bump the quantity of the matching line only (capped by stock and 10)
-              return prev.map((l) =>
-                l.key === key ? { ...l, quantity: Math.min(l.quantity + quantity, MAX_QTY, product.stock) } : l
-              );
-            }
-            return [
-              ...prev,
-              {
-                key, productId: product._id, name: product.name, slug: product.slug, fabric: product.fabric,
-                image: product.images[0], price: product.price, oldPrice: product.oldPrice,
-                stock: product.stock, size, color, quantity: Math.min(quantity, product.stock),
-              },
-            ];
-          });
+          // guests cannot add to the bag: ask them to log in or create an account
+          askLogin('add items to your bag');
+          return { ok: false, message: 'Please log in to add items to your bag' };
         }
         setIsOpen(true);
         return { ok: true };
@@ -138,7 +124,7 @@ export function CartProvider({ children }) {
         setBusy(false);
       }
     },
-    [user, applyServer]
+    [user, applyServer, askLogin]
   );
 
   const updateQuantity = useCallback(
