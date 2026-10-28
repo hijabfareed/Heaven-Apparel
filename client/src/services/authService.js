@@ -9,6 +9,9 @@ export const signupRequest = async (payload) => (await api.post('/auth/signup', 
 export const loginRequest = async (payload) => (await api.post('/auth/login', payload)).data.data;
 export const meRequest = async () => (await api.get('/auth/me')).data.data;
 
+// Google Sign-In: sends the ID token Google gave the browser; the server checks it and returns { user, token }
+export const googleLoginRequest = async (credential) => (await api.post('/auth/google', { credential })).data.data;
+
 // Logged-in user changes their own password. Returns { user, token }: the NEW token
 // replaces the old one (every other session is signed out by the server).
 export const changePasswordRequest = async (payload) => (await api.put('/auth/change-password', payload)).data.data;

@@ -18,7 +18,15 @@ const userSchema = new mongoose.Schema(
       trim: true,
     },
     // select:false means queries do NOT return the hash unless asked with .select('+password')
-    password: { type: String, required: [true, 'Password is required'], minlength: 8, select: false },
+    // Required unless the account was created with Google (those have no password)
+    password: {
+      type: String,
+      required: [function requiredWithoutGoogle() { return !this.googleId; }, 'Password is required'],
+      minlength: 8,
+      select: false,
+    },
+    // Google account id (the token's 'sub'). Sparse: most accounts have none.
+    googleId: { type: String, unique: true, sparse: true, select: false },
     role: { type: String, enum: ['user', 'admin'], default: 'user' },
     // A super admin is an admin who may also create and remove other admins (Day 20)
     isSuperAdmin: { type: Boolean, default: false },
@@ -41,6 +49,8 @@ userSchema.pre('save', async function hashPassword() {
 
 // Compare a plain password with the stored hash (used at login)
 userSchema.methods.comparePassword = function comparePassword(plain) {
+  // Google-only accounts have no password, so they can never match a typed one
+  if (!this.password) return false;
   return bcrypt.compare(plain, this.password);
 };
 
