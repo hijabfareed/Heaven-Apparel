@@ -176,7 +176,7 @@ export const resetAdminPassword = asyncHandler(async (req, res) => {
 // and what they have spent (sum of all their orders).
 // ---------------------------------------------------------------------------
 export const getCustomers = asyncHandler(async (req, res) => {
-  const customers = await User.find({ role: 'user' }).select('name email createdAt').sort({ createdAt: -1 }).limit(500).lean();
+  const customers = await User.find({ role: 'user' }).select('name email createdAt googleId').sort({ createdAt: -1 }).limit(500).lean();
   const stats = await Order.aggregate([
     { $match: { user: { $in: customers.map((c) => c._id) } } },
     { $group: { _id: '$user', orderCount: { $sum: 1 }, totalSpent: { $sum: '$total' }, lastOrderAt: { $max: '$createdAt' } } },
@@ -189,6 +189,8 @@ export const getCustomers = asyncHandler(async (req, res) => {
       _id: c._id,
       name: c.name,
       email: c.email,
+      // how the account was created: Google sign-in or email and password
+      signInMethod: c.googleId ? 'google' : 'password',
       joinedAt: c.createdAt,
       orderCount: s?.orderCount || 0,
       totalSpent: s?.totalSpent || 0,
