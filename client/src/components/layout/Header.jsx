@@ -132,14 +132,8 @@ export default function Header() {
               className={`h-7 w-[23px] shrink-0 sm:h-9 sm:w-[30px] lg:h-11 lg:w-[37px] ${overlay ? 'bg-gold' : 'bg-maroon'}`}
               style={{ WebkitMaskImage: "url(/assets/brand/heaven-apparel-mark.png)", maskImage: "url(/assets/brand/heaven-apparel-mark.png)", WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', maskPosition: 'center' }}
             />
-            {/* Two-line lockup: HEAVEN large, APPAREL small and spaced out in gold */}
-            <span className="flex flex-col items-start whitespace-nowrap leading-none">
-              <span className="font-hero text-[14px] uppercase tracking-[0.18em] sm:text-[22px] sm:tracking-[0.22em] lg:text-[26px]">
-                {site.brandName.split(' ')[0]}
-              </span>
-              <span className="mt-1 font-sans text-[7px] uppercase tracking-[0.6em] text-gold sm:text-[9px] lg:text-[10px]">
-                {site.brandName.split(' ').slice(1).join(' ')}
-              </span>
+            <span className="block whitespace-nowrap font-logo text-[13px] font-medium uppercase tracking-[0.1em] sm:text-2xl sm:tracking-[0.2em] lg:text-[28px]">
+              {site.brandName}
             </span>
           </Link>
 
