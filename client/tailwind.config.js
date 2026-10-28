@@ -26,7 +26,7 @@ export default {
       fontFamily: {
         serif: ['Marcellus', 'Georgia', 'serif'], // headings, product names
         sans: ['Jost', 'system-ui', 'sans-serif'], // body text
-        logo: ['Cinzel', 'Georgia', 'serif'], // brand name (Roman capitals)
+        logo: ['"Cormorant Garamond"', 'Cinzel', 'Georgia', 'serif'], // brand name (high-contrast Roman capitals)
         hero: ['"Tenor Sans"', 'system-ui', 'sans-serif'], // big "SHOP NOW" text
         script: ['Allura', 'cursive'], // handwritten accents
       },
