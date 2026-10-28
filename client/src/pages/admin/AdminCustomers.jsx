@@ -40,6 +40,7 @@ export default function AdminCustomers() {
           <thead className="border-b border-ivory-200 bg-ivory-100 text-[11px] uppercase tracking-widest text-ink-muted">
             <tr>
               <th className="px-4 py-3">Customer</th>
+              <th className="px-3 py-3">Signed in with</th>
               <th className="px-3 py-3">Joined</th>
               <th className="px-3 py-3 text-right">Orders</th>
               <th className="px-3 py-3 text-right">Total spent</th>
@@ -48,11 +49,11 @@ export default function AdminCustomers() {
           </thead>
           <tbody>
             {loading && (
-              <tr><td colSpan={5} className="px-4 py-3"><Skeleton className="h-14 w-full" /></td></tr>
+              <tr><td colSpan={6} className="px-4 py-3"><Skeleton className="h-14 w-full" /></td></tr>
             )}
-            {error && <tr><td colSpan={5} className="px-4 py-6 text-sale">{error}</td></tr>}
+            {error && <tr><td colSpan={6} className="px-4 py-6 text-sale">{error}</td></tr>}
             {!loading && !error && shown.length === 0 && (
-              <tr><td colSpan={5} className="px-4 py-6 text-ink-soft">No customers match your search.</td></tr>
+              <tr><td colSpan={6} className="px-4 py-6 text-ink-soft">No customers match your search.</td></tr>
             )}
             {shown.map((c) => (
               <tr key={c._id} className="border-b border-ivory-200 last:border-0">
@@ -60,6 +61,7 @@ export default function AdminCustomers() {
                   <p className="font-medium">{c.name}</p>
                   <p className="text-xs text-ink-muted">{c.email}</p>
                 </td>
+                <td className="whitespace-nowrap px-3 py-3">{c.signInMethod === 'google' ? 'Google' : 'Email'}</td>
                 <td className="whitespace-nowrap px-3 py-3">{formatDate(c.joinedAt)}</td>
                 <td className="px-3 py-3 text-right">{c.orderCount}</td>
                 <td className="whitespace-nowrap px-3 py-3 text-right">{formatPrice(c.totalSpent)}</td>
