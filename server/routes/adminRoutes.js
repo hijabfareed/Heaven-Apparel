@@ -4,7 +4,7 @@
 // ---------------------------------------------------------------------------
 import { Router } from 'express';
 import {
-  getStats, getAdminOrders, getAdminOrder, updateOrderStatus, getCustomers, listAdmins, createAdmin, removeAdmin, resetAdminPassword,
+  getStats, getAdminOrders, getAdminOrder, updateOrderStatus, getCustomers, deleteCustomer, listAdmins, createAdmin, removeAdmin, resetAdminPassword,
 } from '../controllers/adminController.js';
 import { deleteReview } from '../controllers/reviewController.js';
 import { validate } from '../middleware/validate.js';
@@ -22,6 +22,7 @@ router.put('/orders/:id/status', orderStatusRules, validate, updateOrderStatus);
 
 // Customers: accounts that shop (not admins) with their order totals
 router.get('/customers', getCustomers);
+router.delete('/customers/:id', deleteCustomer);
 
 // Review moderation
 router.delete('/reviews/:id', deleteReview);
