@@ -126,7 +126,8 @@ export default function Header() {
 
           {/* Centre: brand name in a Roman-capitals display face */}
           <Link to="/" className="flex items-center justify-center gap-2 text-center sm:gap-3" aria-label={`${site.brandName} home`}>
-            <img src="/assets/brand/heaven-apparel-mark.png" alt="" className="h-7 w-auto shrink-0 sm:h-9 lg:h-11" />
+            {/* On the light (solid) header the gold mark is turned black; over the dark hero it stays gold */}
+            <img src="/assets/brand/heaven-apparel-mark.png" alt="" className={`h-7 w-auto shrink-0 sm:h-9 lg:h-11 ${overlay ? '' : 'brightness-0'}`} />
             <span className="block whitespace-nowrap font-logo text-[13px] font-medium uppercase tracking-[0.1em] sm:text-2xl sm:tracking-[0.2em] lg:text-[28px]">
               {site.brandName}
             </span>

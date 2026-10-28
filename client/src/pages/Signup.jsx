@@ -73,13 +73,18 @@ export default function Signup() {
 
   return (
     <Container className="py-14 sm:py-20">
-      <div className="mx-auto max-w-md border border-ivory-200 bg-white p-8 sm:p-10">
-        <h1 className="text-center text-2xl uppercase tracking-luxe">Create account</h1>
+      <div className="mx-auto max-w-md border border-ivory-200 border-t-4 border-t-maroon bg-white p-8 shadow-soft sm:p-10">
+        <p className="text-center font-script text-3xl leading-none text-gold">Welcome</p>
+        <h1 className="mt-2 text-center text-2xl uppercase tracking-luxe text-maroon">Create account</h1>
         <span className="gold-rule" />
         {GOOGLE_CLIENT_ID && (
           <div className="mt-8">
             <GoogleSignInButton onCredential={onGoogle} onError={setServerError} />
-            <p className="my-6 text-center text-xs uppercase tracking-widest text-ink-muted">or</p>
+            <div className="my-6 flex items-center gap-4" aria-hidden="true">
+              <span className="h-px flex-1 bg-ivory-200" />
+              <span className="text-[11px] uppercase tracking-[0.25em] text-ink-muted">or</span>
+              <span className="h-px flex-1 bg-ivory-200" />
+            </div>
           </div>
         )}
         <form onSubmit={onSubmit} noValidate className="mt-8 space-y-5">
