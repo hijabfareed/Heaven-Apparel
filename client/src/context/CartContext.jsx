@@ -30,7 +30,6 @@ const readGuest = () => {
 };
 
 // Same line (product + size + colour) is the same cart row
-const lineKey = (productId, size = '', color = '') => `${productId}|${size}|${color}`;
 
 // Turn the server response into the shape the UI uses
 const fromServer = (cart) => ({
