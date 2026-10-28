@@ -118,7 +118,7 @@ export const googleLogin = asyncHandler(async (req, res) => {
   let user = await User.findOne({ $or: [{ googleId: info.sub }, { email }] });
 
   if (user && user.role === 'admin') {
-    throw new ApiError(403, 'This is an admin account. Admins sign in with email and password.');
+    throw new ApiError(403, 'This account already registered');
   }
   if (user && !user.googleId) {
     // first Google sign-in for an existing customer: link it (updateOne skips password checks)
