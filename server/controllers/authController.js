@@ -18,7 +18,7 @@ export const signup = asyncHandler(async (req, res) => {
   const { name, email, password } = req.body;
 
   const exists = await User.findOne({ email });
-  if (exists) throw new ApiError(409, 'An account with this email already exists');
+  if (exists) throw new ApiError(409, 'This email is already registered. Try with a different email.');
 
   // role is NOT read from the body: nobody can sign up as admin
   const user = await User.create({ name, email, password, role: 'user' });
