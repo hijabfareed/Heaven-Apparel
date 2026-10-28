@@ -50,7 +50,9 @@ export default function GoogleSignInButton({ onCredential, onError }) {
           theme: 'outline',
           size: 'large',
           text: 'continue_with',
-          width: 320,
+          shape: 'rectangular',
+          logo_alignment: 'left',
+          width: container.current.offsetWidth,
         });
       })
       .catch(() => handlers.current.onError?.('Could not load Google sign-in. Please try again.'));
