@@ -10,7 +10,7 @@
 import Cart from '../models/Cart.js';
 import Product from '../models/Product.js';
 import { ApiError, asyncHandler, sendSuccess } from '../utils/apiResponse.js';
-import { FREE_SHIPPING_THRESHOLD, MAX_ITEM_QUANTITY, SHIPPING_FEE } from '../utils/constants.js';
+import { FREE_SHIPPING_THRESHOLD, MAX_ITEM_QUANTITY, SHIPPING_FEE, TAX_RATE } from '../utils/constants.js';
 
 // Finds (or creates) the cart that belongs to this user
 const getOrCreateCart = async (userId) =>
@@ -52,8 +52,9 @@ export const buildCartResponse = async (cart) => {
   const subtotal = lines.reduce((sum, l) => sum + l.lineTotal, 0); // reduce: adds all line totals
   const itemCount = lines.reduce((sum, l) => sum + l.quantity, 0);
   const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+  const tax = Math.round(subtotal * TAX_RATE); // same rule as the order (currently 0%)
 
-  return { items: lines, itemCount, subtotal, shipping, total: subtotal + shipping };
+  return { items: lines, itemCount, subtotal, shipping, tax, total: subtotal + shipping + tax };
 };
 
 // Validates product, size, colour and stock; returns the product document

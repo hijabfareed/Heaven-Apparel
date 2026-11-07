@@ -11,9 +11,19 @@ import { CheckIcon } from '../ui/Icons.jsx';
 import { formatDate, formatPrice } from '../../utils/format.js';
 
 export const STATUSES = ['Pending', 'Processing', 'Shipped', 'Delivered'];
-const TONES = { Pending: 'warning', Processing: 'gold', Shipped: 'maroon', Delivered: 'success' };
+const TONES = { Pending: 'warning', Processing: 'gold', Shipped: 'maroon', Delivered: 'success', Cancelled: 'danger' };
 
 export const StatusBadge = ({ status }) => <Badge tone={TONES[status] || 'neutral'}>{status}</Badge>;
+
+// Payment labels and badges (payment status is kept separate from the order status)
+export const PAYMENT_LABELS = { COD: 'Cash on Delivery', STRIPE: 'Credit / Debit Card (Stripe)', EASYPAISA: 'Easypaisa' };
+const PAYMENT_TONES = { Pending: 'warning', Processing: 'gold', Paid: 'success', Failed: 'danger', Cancelled: 'neutral', Refunded: 'maroon' };
+
+// Cash on Delivery is collected on delivery, so its open state reads "Due on delivery"
+export const PaymentBadge = ({ status, method = 'COD' }) => {
+  if (method === 'COD' && status === 'Pending') return <Badge tone="neutral">Due on delivery</Badge>;
+  return <Badge tone={PAYMENT_TONES[status] || 'neutral'}>{status}</Badge>;
+};
 
 // `order.statusHistory` holds the date each status was reached
 export function StatusTimeline({ order }) {

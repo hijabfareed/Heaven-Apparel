@@ -45,6 +45,22 @@ export const config = {
   },
   // Resend sends email over HTTPS, so it works on hosts that block SMTP ports
   resendApiKey: env.RESEND_API_KEY,
+  // Online payments. A gateway is offered only when its credentials are present (see services/payments).
+  stripe: {
+    secretKey: env.STRIPE_SECRET_KEY || '',
+    webhookSecret: env.STRIPE_WEBHOOK_SECRET || '',
+    // Currency sent to Stripe Checkout. Prices are stored in PKR; a non-PKR currency needs STRIPE_PKR_PER_UNIT.
+    currency: (env.STRIPE_CURRENCY || 'usd').toLowerCase(),
+    // PKR per 1 unit of STRIPE_CURRENCY (e.g. 280 when 1 USD = 280 PKR)
+    pkrPerUnit: Number(env.STRIPE_PKR_PER_UNIT) || 0,
+  },
+  easypaisa: {
+    enabled: env.EASYPAISA_ENABLED === 'true',
+    storeId: env.EASYPAISA_STORE_ID || '',
+    hashKey: env.EASYPAISA_HASH_KEY || '',
+    checkoutUrl: env.EASYPAISA_CHECKOUT_URL || '',
+    statusUrl: env.EASYPAISA_STATUS_URL || '',
+  },
   cloudinary: {
     cloudName: env.CLOUDINARY_CLOUD_NAME,
     apiKey: env.CLOUDINARY_API_KEY,

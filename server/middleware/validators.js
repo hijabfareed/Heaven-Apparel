@@ -4,7 +4,7 @@
 // `validate` middleware in the route file.
 // ---------------------------------------------------------------------------
 import { body } from 'express-validator';
-import { ORDER_STATUSES } from '../utils/constants.js';
+import { ORDER_STATUS_ALL, PAYMENT_METHODS } from '../utils/constants.js';
 
 const PK_PHONE = /^(\+92|0092|92|0)3\d{9}$/;
 
@@ -54,7 +54,7 @@ export const orderRules = [
   body('shippingAddress.city').isString().trim().isLength({ min: 2, max: 40 }).withMessage('City is required'),
   body('shippingAddress.address').isString().trim().isLength({ min: 8, max: 250 }).withMessage('Enter your full address'),
   body('shippingAddress.postalCode').optional({ values: 'falsy' }).isString().trim().isLength({ max: 10 }),
-  body('paymentMethod').optional().equals('COD').withMessage('Only Cash on Delivery is available right now'),
+  body('paymentMethod').optional().isIn(PAYMENT_METHODS).withMessage(`Payment method must be one of: ${PAYMENT_METHODS.join(', ')}`),
   body('notes').optional({ values: 'falsy' }).isString().trim().isLength({ max: 300 }),
   // Guests are not allowed; items come from the server cart, but the client may
   // also send items (used when the cart has not synced yet).
@@ -85,7 +85,7 @@ export const productUpdateRules = [
 
 // ---- Admin: change an order's status ----
 export const orderStatusRules = [
-  body('status').isIn(ORDER_STATUSES).withMessage(`Status must be one of: ${ORDER_STATUSES.join(', ')}`),
+  body('status').isIn(ORDER_STATUS_ALL).withMessage(`Status must be one of: ${ORDER_STATUS_ALL.join(', ')}`),
 ];
 
 // ---- Admin: categories (multipart form, so numbers arrive as strings) ----

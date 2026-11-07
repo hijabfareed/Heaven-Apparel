@@ -17,7 +17,9 @@ import User from '../models/User.js';
 import Cart from '../models/Cart.js';
 import Wishlist from '../models/Wishlist.js';
 import { ApiError, asyncHandler, sendSuccess } from '../utils/apiResponse.js';
-import { ORDER_STATUSES } from '../utils/constants.js';
+import { ORDER_STATUSES, ORDER_STATUS_ALL, PAYMENT_METHODS, PAYMENT_STATUSES } from '../utils/constants.js';
+import { refundPaymentIntent, expireSession } from '../services/payments/stripeService.js';
+import { markCancelled, markRefunded } from '../services/payments/paymentService.js';
 import { sendOrderStatusEmail } from '../utils/orderEmail.js';
 import mongoose from 'mongoose';
 
@@ -51,7 +53,10 @@ export const getAdminOrders = asyncHandler(async (req, res) => {
   const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 10, 1), 50);
 
   const filter = {};
-  if (ORDER_STATUSES.includes(req.query.status)) filter.status = req.query.status;
+  if (ORDER_STATUS_ALL.includes(req.query.status)) filter.status = req.query.status;
+  // Payment filters: payment status (Paid, Pending, Failed ...) and gateway (COD, STRIPE, EASYPAISA)
+  if (PAYMENT_STATUSES.includes(req.query.paymentStatus)) filter['payment.status'] = req.query.paymentStatus;
+  if (PAYMENT_METHODS.includes(req.query.gateway)) filter.paymentMethod = req.query.gateway;
 
   // Search: order number, customer name or phone (case-insensitive "contains")
   const q = String(req.query.q || '').trim().slice(0, 60);
@@ -69,7 +74,13 @@ export const getAdminOrders = asyncHandler(async (req, res) => {
     Order.countDocuments(filter),
   ]);
 
-  sendSuccess(res, { orders, pagination: { page, limit, total, pages: Math.ceil(total / limit) } });
+  // Totals per gateway and payment status (all orders), for the Payments overview
+  const breakdown = await Order.aggregate([
+    { $group: { _id: { gateway: '$paymentMethod', paymentStatus: '$payment.status' }, count: { $sum: 1 }, amount: { $sum: '$total' } } },
+  ]);
+  const payments = breakdown.map((b) => ({ gateway: b._id.gateway, paymentStatus: b._id.paymentStatus, count: b.count, amount: b.amount }));
+
+  sendSuccess(res, { orders, payments, pagination: { page, limit, total, pages: Math.ceil(total / limit) } });
 });
 
 // GET /api/admin/orders/:id
@@ -90,6 +101,20 @@ export const updateOrderStatus = asyncHandler(async (req, res) => {
   if (!order) throw new ApiError(404, 'Order not found');
 
   const { status } = req.body;
+  if (order.status === 'Cancelled') throw new ApiError(400, 'A cancelled order cannot be changed');
+  if (status === 'Cancelled') {
+    // Cancelling a paid order must go through a refund first, so the money is never left behind
+    if (order.payment.status === 'Paid') throw new ApiError(400, 'This order is paid. Refund the payment first, then cancel it.');
+    if (order.payment.stripeSessionId && ['Pending', 'Processing'].includes(order.payment.status)) {
+      try { await expireSession(order.payment.stripeSessionId); } catch { /* already closed */ }
+    }
+    order.status = 'Cancelled';
+    order.statusHistory.push({ status: 'Cancelled', at: new Date() });
+    await order.save();
+    await markCancelled(order._id, 'Order cancelled by admin'); // gives the stock back and marks the payment Cancelled
+    const cancelled = await Order.findById(order._id).populate('user', 'name email');
+    return sendSuccess(res, { order: cancelled }, 'Order cancelled');
+  }
   let movedForward = false;
   if (status !== order.status) {
     const newIndex = ORDER_STATUSES.indexOf(status);
@@ -219,4 +244,21 @@ export const getCustomers = asyncHandler(async (req, res) => {
     };
   });
   sendSuccess(res, { customers: rows });
+});
+
+// POST /api/admin/orders/:id/refund
+// Refunds a PAID card payment in full through Stripe. The payment status becomes Refunded
+// only after Stripe accepts the refund. Stock is not put back (the goods may already be out).
+export const refundOrder = asyncHandler(async (req, res) => {
+  if (!mongoose.isValidObjectId(req.params.id)) throw new ApiError(404, 'Order not found');
+  const order = await Order.findById(req.params.id);
+  if (!order) throw new ApiError(404, 'Order not found');
+  if (order.paymentMethod !== 'STRIPE') throw new ApiError(400, 'Only card payments can be refunded here. Refund other methods manually.');
+  if (order.payment.status !== 'Paid') throw new ApiError(400, 'Only a paid order can be refunded');
+  if (!order.payment.stripePaymentIntentId) throw new ApiError(400, 'No Stripe payment reference is stored for this order');
+
+  const refund = await refundPaymentIntent(order.payment.stripePaymentIntentId, String(order._id));
+  await markRefunded(order._id, refund.id);
+  const updated = await Order.findById(order._id).populate('user', 'name email');
+  sendSuccess(res, { order: updated, refund: { id: refund.id, status: refund.status } }, 'Refund issued');
 });
