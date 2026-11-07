@@ -5,13 +5,19 @@
 // ---------------------------------------------------------------------------
 import api from './api.js';
 
-// params: { q, status, page, limit } -> { orders, pagination }
-export const fetchAdminOrders = async ({ q, status, page = 1, limit = 10 } = {}) => {
+// params: { q, status, paymentStatus, gateway, page, limit } -> { orders, payments, pagination }
+// payments: totals per gateway and payment status (all orders), for the payments overview
+export const fetchAdminOrders = async ({ q, status, paymentStatus, gateway, page = 1, limit = 10 } = {}) => {
   const params = { page, limit };
   if (q) params.q = q;
   if (status) params.status = status;
+  if (paymentStatus) params.paymentStatus = paymentStatus;
+  if (gateway) params.gateway = gateway;
   return (await api.get('/admin/orders', { params })).data.data;
 };
+
+// Refunds a PAID card payment in full through Stripe. Returns the updated order.
+export const refundOrder = async (id) => (await api.post(`/admin/orders/${id}/refund`)).data.data.order;
 
 export const fetchAdminOrder = async (id) => (await api.get(`/admin/orders/${id}`)).data.data.order;
 

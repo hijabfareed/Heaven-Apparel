@@ -45,7 +45,7 @@ export default function OrderConfirmation() {
         <dl className="mt-2 space-y-2 border-t border-ivory-200 pt-4 text-sm">
           <div className="flex justify-between"><dt>Subtotal</dt><dd>{formatPrice(order.subtotal)}</dd></div>
           <div className="flex justify-between"><dt>Delivery</dt><dd>{order.shippingFee === 0 ? 'Free' : formatPrice(order.shippingFee)}</dd></div>
-          <div className="flex justify-between text-base font-medium"><dt>Total (Cash on Delivery)</dt><dd>{formatPrice(order.total)}</dd></div>
+          <div className="flex justify-between text-base font-medium"><dt>Total</dt><dd>{formatPrice(order.total)}</dd></div>
         </dl>
       </Card>
 

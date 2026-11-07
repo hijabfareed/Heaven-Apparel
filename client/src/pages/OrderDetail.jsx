@@ -2,19 +2,39 @@
 // OrderDetail.jsx  (route: /orders/:id, logged-in users only)
 // One order with its status tracking timeline, items, address and totals.
 // ---------------------------------------------------------------------------
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { fetchOrder } from '../services/orderService.js';
+import { retryPayment } from '../services/paymentService.js';
 import useFetch from '../hooks/useFetch.js';
-import { formatDate, formatPrice } from '../utils/format.js';
+import { errorMessage, formatDate, formatPrice } from '../utils/format.js';
 import Container from '../components/ui/Container.jsx';
 import Card from '../components/ui/Card.jsx';
 import Button from '../components/ui/Button.jsx';
 import { Spinner } from '../components/ui/Skeleton.jsx';
-import { StatusBadge, StatusTimeline, OrderItems } from '../components/orders/OrderParts.jsx';
+import { StatusBadge, StatusTimeline, OrderItems, PaymentBadge, PAYMENT_LABELS } from '../components/orders/OrderParts.jsx';
 
 export default function OrderDetail() {
   const { id } = useParams();
   const { data: order, loading, error } = useFetch(() => fetchOrder(id), [id]);
+  const [paying, setPaying] = useState(false);
+  const [payError, setPayError] = useState('');
+
+  // Card orders that are not paid yet can be paid from here (a fresh secure Stripe page)
+  const canPayNow = order && order.paymentMethod === 'STRIPE' && order.status !== 'Cancelled'
+    && ['Pending', 'Failed', 'Cancelled'].includes(order.payment?.status);
+  const payNow = async () => {
+    setPaying(true);
+    setPayError('');
+    try {
+      const { paymentUrl } = await retryPayment(id);
+      if (paymentUrl) window.location.assign(paymentUrl);
+      else setPaying(false);
+    } catch (err) {
+      setPayError(errorMessage(err, 'Could not start the payment'));
+      setPaying(false);
+    }
+  };
 
   if (loading) return <div className="flex min-h-[50vh] items-center justify-center"><Spinner className="h-8 w-8" /></div>;
   if (error || !order) {
@@ -60,7 +80,19 @@ export default function OrderDetail() {
           </Card>
           <Card className="text-sm">
             <h2 className="text-sm uppercase tracking-luxe">Payment</h2>
-            <p className="mt-3 text-ink-soft">Cash on Delivery</p>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <span className="text-ink-soft">{PAYMENT_LABELS[order.paymentMethod] || order.paymentMethod}</span>
+              <PaymentBadge status={order.payment?.status || 'Pending'} method={order.paymentMethod} />
+            </div>
+            {order.payment?.transactionId && (
+              <p className="mt-2 break-all text-xs text-ink-muted">Reference: {order.payment.transactionId}</p>
+            )}
+            {canPayNow && (
+              <div className="mt-4">
+                <Button fullWidth onClick={payNow} loading={paying}>Pay now</Button>
+                {payError && <p className="mt-2 text-xs text-sale" role="alert">{payError}</p>}
+              </div>
+            )}
             <dl className="mt-3 space-y-1.5 border-t border-ivory-200 pt-3">
               <div className="flex justify-between"><dt>Subtotal</dt><dd>{formatPrice(order.subtotal)}</dd></div>
               <div className="flex justify-between"><dt>Delivery</dt><dd>{order.shippingFee === 0 ? 'Free' : formatPrice(order.shippingFee)}</dd></div>

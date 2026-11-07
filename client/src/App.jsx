@@ -31,6 +31,9 @@ const Checkout = lazy(() => import('./pages/Checkout.jsx'));
 const OrderConfirmation = lazy(() => import('./pages/OrderConfirmation.jsx'));
 const Orders = lazy(() => import('./pages/Orders.jsx'));
 const OrderDetail = lazy(() => import('./pages/OrderDetail.jsx'));
+const PaymentSuccess = lazy(() => import('./pages/PaymentSuccess.jsx'));
+const PaymentFailed = lazy(() => import('./pages/PaymentFailed.jsx'));
+const PaymentCancelled = lazy(() => import('./pages/PaymentCancelled.jsx'));
 const AdminLogin = lazy(() => import('./pages/admin/AdminLogin.jsx'));
 const Dashboard = lazy(() => import('./pages/admin/Dashboard.jsx'));
 const Products = lazy(() => import('./pages/admin/Products.jsx'));
@@ -83,6 +86,9 @@ export default function App() {
                   <Route path="/order-confirmation/:id" element={<OrderConfirmation />} />
                   <Route path="/orders" element={<Orders />} />
                   <Route path="/orders/:id" element={<OrderDetail />} />
+                  <Route path="/payment/success/:id" element={<PaymentSuccess />} />
+                  <Route path="/payment/failed/:id" element={<PaymentFailed />} />
+                  <Route path="/payment/cancelled/:id" element={<PaymentCancelled />} />
                 </Route>
 
                 <Route path="*" element={<NotFound />} />
