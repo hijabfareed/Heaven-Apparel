@@ -21,6 +21,8 @@ const cartSchema = new mongoose.Schema(
   {
     user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, unique: true },
     items: { type: [cartItemSchema], default: [] },
+    // Short lock taken while an order is being placed, so a double click cannot create two orders
+    checkoutLockUntil: { type: Date, default: null },
   },
   { timestamps: true }
 );

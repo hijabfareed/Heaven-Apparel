@@ -40,6 +40,13 @@ const escapeHtml = (value) =>
 
 const formatPrice = (amount) => `Rs. ${Number(amount).toLocaleString('en-PK')}`;
 
+// How the customer paid, for the email text
+const paymentText = (order) => {
+  if (order.paymentMethod === 'STRIPE') return order.payment?.status === 'Paid' ? 'Paid by card' : 'Card payment';
+  if (order.paymentMethod === 'EASYPAISA') return 'Paid by Easypaisa';
+  return 'Cash on Delivery';
+};
+
 const recipientOf = (order) => order.shippingAddress?.email || order.user?.email || '';
 
 const itemLine = (item) => {
@@ -63,7 +70,7 @@ export const sendOrderStatusEmail = async (order) => {
     `${order.items.map(itemLine).join('\n')}\n\n` +
     `Subtotal: ${formatPrice(order.subtotal)}\n` +
     `Shipping: ${order.shippingFee ? formatPrice(order.shippingFee) : 'Free'}\n` +
-    `Total: ${formatPrice(order.total)} (Cash on Delivery)\n\n` +
+    `Total: ${formatPrice(order.total)} (${paymentText(order)})\n\n` +
     `Track your order: ${trackUrl}\n\nHeaven Apparel`;
 
   const itemRows = order.items
@@ -81,7 +88,7 @@ export const sendOrderStatusEmail = async (order) => {
     `<table style="width:100%;border-collapse:collapse;font-size:14px">${itemRows}</table>` +
     `<p style="text-align:right;margin-top:12px">Subtotal: ${formatPrice(order.subtotal)}<br>` +
     `Shipping: ${order.shippingFee ? formatPrice(order.shippingFee) : 'Free'}<br>` +
-    `<strong>Total: ${formatPrice(order.total)}</strong> (Cash on Delivery)</p>` +
+    `<strong>Total: ${formatPrice(order.total)}</strong> (${escapeHtml(paymentText(order))})</p>` +
     `<p><a href="${trackUrl}" style="background:${BRAND_COLOR};color:#fff;padding:12px 22px;text-decoration:none;display:inline-block">Track your order</a></p>` +
     '<p>Heaven Apparel</p>';
 

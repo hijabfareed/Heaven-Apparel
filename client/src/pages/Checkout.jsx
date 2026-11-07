@@ -4,12 +4,13 @@
 // order summary and "Place order" (Cash on Delivery). On success the cart is
 // emptied and the customer lands on the confirmation page.
 // ---------------------------------------------------------------------------
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { useCart } from '../context/CartContext.jsx';
 import { placeOrder } from '../services/orderService.js';
+import { fetchPaymentMethods } from '../services/paymentService.js';
 import { cities } from '../data/site.js';
 import { PK_PHONE_REGEX } from '../data/constants.js';
 import { formatPrice, errorMessage } from '../utils/format.js';
@@ -39,6 +40,19 @@ export default function Checkout() {
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  // Step 3: payment method. Methods come from the server, so only switched-on gateways can be chosen.
+  const [paymentMethod, setPaymentMethod] = useState('COD');
+  const [methods, setMethods] = useState([]);
+
+  useEffect(() => {
+    let stop = false;
+    fetchPaymentMethods()
+      .then((list) => !stop && setMethods(list))
+      .catch(() => !stop && setMethods([{ id: 'COD', label: 'Cash on Delivery', enabled: true }]));
+    return () => {
+      stop = true;
+    };
+  }, []);
 
   // Wait for the server cart to load before deciding the cart is empty
   if (!ready) return <div className="flex min-h-[40vh] items-center justify-center"><Spinner className="h-8 w-8" /></div>;
@@ -70,7 +84,8 @@ export default function Checkout() {
     setSubmitting(true);
     setServerError('');
     try {
-      const order = await placeOrder({
+      // The amount is calculated on the server; only the address and the chosen method are sent
+      const { order, paymentUrl } = await placeOrder({
         shippingAddress: {
           fullName: form.fullName.trim(),
           phone: `+92${form.phone}`,
@@ -79,9 +94,14 @@ export default function Checkout() {
           address: form.address.trim(),
           postalCode: form.postalCode.trim(),
         },
-        paymentMethod: 'COD',
+        paymentMethod,
         notes: form.notes.trim(),
       });
+      if (paymentUrl) {
+        // Card payment: the cart stays until Stripe confirms the payment. Send the customer to Stripe's secure page.
+        window.location.assign(paymentUrl);
+        return;
+      }
       resetLocal(); // the server already emptied the cart; clear the local copy
       show('Thank you! Your order has been placed.');
       navigate(`/order-confirmation/${order._id}`, { replace: true });
@@ -123,13 +143,31 @@ export default function Checkout() {
           <Input label="Complete address" name="address" value={form.address} onChange={onChange} error={errors.address} placeholder="House / flat, street, area" autoComplete="street-address" />
           <Input label="Order notes (optional)" name="notes" value={form.notes} onChange={onChange} placeholder="Delivery instructions" />
 
-          <div className="border border-ivory-200 bg-white p-4">
-            <p className="text-xs font-semibold uppercase tracking-widest">Payment</p>
-            <label className="mt-3 flex items-center gap-3 text-sm">
-              <input type="radio" checked readOnly className="accent-maroon" />
-              Cash on Delivery (pay when your order arrives)
-            </label>
-          </div>
+          <fieldset className="border border-ivory-200 bg-white p-4">
+            <legend className="px-1 text-xs font-semibold uppercase tracking-widest">Payment method</legend>
+            <div className="mt-3 space-y-3">
+              {methods.map((m) => {
+                const hint = m.id === 'COD' ? 'Pay in cash when your order arrives' : m.id === 'STRIPE' ? 'Secure hosted checkout by Stripe. Visa, Mastercard and other supported cards' : '';
+                return (
+                  <label key={m.id} className={`flex items-start gap-3 text-sm ${m.enabled ? 'cursor-pointer' : 'cursor-not-allowed opacity-60'}`}>
+                    <input
+                      type="radio"
+                      name="paymentMethod"
+                      value={m.id}
+                      checked={paymentMethod === m.id}
+                      disabled={!m.enabled}
+                      onChange={() => setPaymentMethod(m.id)}
+                      className="mt-1 accent-maroon"
+                    />
+                    <span>
+                      <span className="font-medium">{m.label}</span>
+                      <span className="block text-xs text-ink-soft">{m.enabled ? hint : m.note || 'Not available right now'}</span>
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
         </div>
 
         {/* ---- Summary ---- */}
@@ -156,8 +194,11 @@ export default function Checkout() {
               <dt>Total</dt><dd>{formatPrice(total)}</dd>
             </div>
           </dl>
+          <p className="mt-4 text-xs text-ink-soft">
+            Payment: <span className="font-medium text-ink">{methods.find((m) => m.id === paymentMethod)?.label || 'Cash on Delivery'}</span>
+          </p>
           {serverError && <p className="mt-4 text-sm text-sale" role="alert">{serverError}</p>}
-          <div className="mt-6"><Button type="submit" fullWidth size="lg" loading={submitting}>Place order</Button></div>
+          <div className="mt-6"><Button type="submit" fullWidth size="lg" loading={submitting}>{paymentMethod === 'COD' ? 'Place order' : 'Proceed to payment'}</Button></div>
           <Link to="/cart" className="mt-3 block text-center text-xs uppercase tracking-widest underline">Back to cart</Link>
         </Card>
       </form>
