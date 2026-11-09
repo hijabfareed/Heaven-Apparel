@@ -90,6 +90,9 @@ export const createCheckoutSession = async (order, attempt) => {
   const params = {
     mode: 'payment',
     line_items: lines,
+    // Charge only in the configured currency. Without this, Stripe can show and charge the
+    // customer in their local currency (e.g. PKR), which the server would not accept as paid.
+    adaptive_pricing: { enabled: false },
     // Stripe replaces {CHECKOUT_SESSION_ID} with the real id on redirect
     success_url: `${config.clientUrl}/payment/success/${orderId}?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${config.clientUrl}/payment/cancelled/${orderId}`,
