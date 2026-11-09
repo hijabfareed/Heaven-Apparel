@@ -93,6 +93,8 @@ export const createCheckoutSession = async (order, attempt) => {
     // Charge only in the configured currency. Without this, Stripe can show and charge the
     // customer in their local currency (e.g. PKR), which the server would not accept as paid.
     adaptive_pricing: { enabled: false },
+    // Card only: no bank, Klarna or other test options that Pakistani customers cannot use
+    payment_method_types: ['card'],
     // Shows the PKR total on Stripe's page, next to the amount actually charged in USD
     custom_text: {
       submit: {
