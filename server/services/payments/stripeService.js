@@ -93,6 +93,12 @@ export const createCheckoutSession = async (order, attempt) => {
     // Charge only in the configured currency. Without this, Stripe can show and charge the
     // customer in their local currency (e.g. PKR), which the server would not accept as paid.
     adaptive_pricing: { enabled: false },
+    // Shows the PKR total on Stripe's page, next to the amount actually charged in USD
+    custom_text: {
+      submit: {
+        message: `Total: Rs. ${Math.round(order.total).toLocaleString('en-PK')}, charged as ${(amount / 100).toFixed(2)} ${currency.toUpperCase()} at today's rate.`,
+      },
+    },
     // Stripe replaces {CHECKOUT_SESSION_ID} with the real id on redirect
     success_url: `${config.clientUrl}/payment/success/${orderId}?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${config.clientUrl}/payment/cancelled/${orderId}`,
