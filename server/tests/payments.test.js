@@ -231,6 +231,11 @@ test('Payments: Stripe Checkout is locked to the configured currency (no local-c
   const session = sessions.get(created.body.data.order.payment.stripeSessionId);
   assert.equal(session.currency, 'usd');
   assert.deepEqual(lastCreateParams.adaptive_pricing, { enabled: false });
+  // The note shows the PKR total and the USD amount actually charged
+  const order = created.body.data.order;
+  const note = lastCreateParams.custom_text.submit.message;
+  assert.match(note, new RegExp(`^Total: Rs\\. ${order.total.toLocaleString('en-PK')},`));
+  assert.match(note, new RegExp(`charged as ${(order.payment.chargedAmount / 100).toFixed(2)} USD`));
 });
 
 test('Payments: the amount is taken from the server, not from the browser', async () => {
