@@ -29,10 +29,12 @@ const realStripe = new Stripe('sk_test_not_used_for_network');
 const sessions = new Map();
 const refunds = new Map();
 let sessionSeq = 0;
+let lastCreateParams = null; // the parameters of the most recent Checkout Session request
 const stripeStub = {
   checkout: {
     sessions: {
       create: async (params) => {
+        lastCreateParams = params;
         sessionSeq += 1;
         const id = `cs_test_${sessionSeq}`;
         const amount = params.line_items.reduce((sum, l) => sum + l.price_data.unit_amount * l.quantity, 0);
@@ -220,6 +222,15 @@ test('Payments: a card order reserves stock, keeps the cart, and returns a Strip
   ctx.firstOrderId = order._id;
   ctx.firstSession = order.payment.stripeSessionId;
   ctx.productId = p._id;
+});
+
+test('Payments: Stripe Checkout is locked to the configured currency (no local-currency conversion)', async () => {
+  await clearPendingCardOrders();
+  const created = await createStripeOrder();
+  assert.equal(created.status, 201, JSON.stringify(created.body));
+  const session = sessions.get(created.body.data.order.payment.stripeSessionId);
+  assert.equal(session.currency, 'usd');
+  assert.deepEqual(lastCreateParams.adaptive_pricing, { enabled: false });
 });
 
 test('Payments: the amount is taken from the server, not from the browser', async () => {
