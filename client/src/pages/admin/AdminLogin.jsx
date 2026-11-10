@@ -17,7 +17,7 @@ import AdminAuthShell from '../../components/admin/AdminAuthShell.jsx';
 const EMAIL_REGEX = /^\S+@\S+\.\S+$/;
 
 export default function AdminLogin() {
-  const { user, loading, isAdmin, login, logout } = useAuth();
+  const { loading, isAdmin, login, logout } = useAuth();
   const navigate = useNavigate();
   // After a password reset we arrive here with a success flag in the router state
   const resetDone = useLocation().state?.passwordReset;
@@ -68,12 +68,6 @@ export default function AdminLogin() {
           Your password was updated. Sign in with the new password.
         </p>
       )}
-      {user && !isAdmin && (
-        <p className="mt-5 bg-gold-50 px-3 py-2 text-xs text-ink-soft">
-          You are signed in as a customer ({user.email}). Sign in with an admin account to continue.
-        </p>
-      )}
-
       <form onSubmit={onSubmit} noValidate className="mt-6 space-y-5">
         <Input label="Admin email" type="email" name="email" autoComplete="username" value={form.email} onChange={onChange} error={errors.email} />
         <PasswordInput label="Password" name="password" autoComplete="current-password" value={form.password} onChange={onChange} error={errors.password} />
